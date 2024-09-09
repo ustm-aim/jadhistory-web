@@ -8,6 +8,7 @@ import aimLogo from "../../assets/images/aim-logo.svg";
 import "../../assets/styles/styles_auth.css";
 import { useNavigate } from "react-router-dom";
 import axiosCustom from "../../axios";
+import Swal from "sweetalert2";
 
 
 // NEW
@@ -87,7 +88,12 @@ function SignIn() {
         console.log(response.data);
       }
     } catch (error) {
-      console.log(error); // Error related to API response or client side
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response?.data?.error || "Something went wrong!",
+      });
+      console.log(error);
     }
   };
 
