@@ -8,10 +8,13 @@ const SideBarMenu = [
     title: "Repot Individu",
     path: "/repot-individu",
     icon: (
-      <FaSearch size={15} style={{ marginRight: "10px", marginLeft: "3px" }} />
+      <FaSearch 
+        size={15} 
+        style={{ marginRight: "10px", marginLeft: "3px" }} 
+      />
     ),
+    roles: [1, 2],
   },
-
   {
     title: "Laporan",
     path: "/laporan",
@@ -21,20 +24,29 @@ const SideBarMenu = [
         style={{ marginRight: "10px", marginLeft: "3px" }}
       />
     ),
+    roles: [1, 2],
   },
   {
     title: "Tetapan Pengguna",
     path: "/tetapanpengguna",
     icon: (
-      <FaUsers size={15} style={{ marginRight: "10px", marginLeft: "3px" }} />
+      <FaUsers 
+        size={15} 
+        style={{ marginRight: "10px", marginLeft: "3px" }} 
+      />
     ),
+    roles: [2],
   },
   {
     title: "Tetapan Kriteria",
     path: "/kriteriaketidakpatuhan",
     icon: (
-      <FaTools size={15} style={{ marginRight: "10px", marginLeft: "3px" }} />
+      <FaTools 
+        size={15} 
+        style={{ marginRight: "10px", marginLeft: "3px" }} 
+      />
     ),
+    roles: [2],
   },
 ];
 
