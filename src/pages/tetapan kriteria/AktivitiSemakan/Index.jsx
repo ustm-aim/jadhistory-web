@@ -8,7 +8,7 @@ function IndexAktivitSemakan() {
       <div className='page-title'>
         <h2>Tetapan Aktiviti Semakan</h2>
         <hr />
-        <h3>Tambah Aktiviti Semakan</h3>
+        <h3>Cari Aktiviti Semakan</h3>
       </div>
 
       <div className='page-content'>
