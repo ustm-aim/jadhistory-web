@@ -1,7 +1,4 @@
-import { FaSearch } from "react-icons/fa";
-import { FaChartLine } from "react-icons/fa";
-import { FaUsers } from "react-icons/fa";
-import { FaTools } from "react-icons/fa";
+import { FaSearch, FaChartLine, FaUsers, FaTools, FaSignOutAlt } from "react-icons/fa";
 
 const SideBarMenu = [
   {
@@ -35,6 +32,11 @@ const SideBarMenu = [
     icon: (
       <FaTools size={15} style={{ marginRight: "10px", marginLeft: "3px" }} />
     ),
+  },
+  {
+    title: "Log Keluar",
+    signOut: true, // Special flag to identify the sign-out action
+    icon: <FaSignOutAlt size={15} style={{ marginRight: "10px", marginLeft: "3px" }} />,
   },
 ];
 

@@ -178,6 +178,14 @@
     text-decoration: underline;
 }
 
+.list-group-item.sign-out-mobile {
+  color: #ffffff !important;
+}
+
+.list-group-item.sign-out:hover {
+  cursor: pointer;
+}
+
 /* ******************************************* */
 /* **************** SIDEBAR ****************** */
 /* **************TOGGLE SIDEBAR ************** */
@@ -220,6 +228,11 @@
     .nav-link {
         margin: 15px 15px 15px 5px;
         font-size: 12px;
+        color: #ffffff;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
     }
 }
 
