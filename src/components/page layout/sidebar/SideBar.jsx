@@ -4,35 +4,65 @@ import { NavDropdown, ListGroup } from "react-bootstrap";
 import { NavLink } from "react-router-dom";
 import SideBarMenu from "./SideBarMenu";
 import SubSideBar from "./SubSideBar";
+import { FaSignOutAlt } from "react-icons/fa";
 import "../../../assets/styles/styles_layout.css";
 import axiosCustom from "../../../axios";
 
 function SideBar({ onNavLinkClick }) {
+  // ----------- FE ------------
+  // To handle the toggle of the opening and closing of the sidebar
   const [isSideBarOpen, setSideBarOpen] = useState(true);
+
+  const toggleSideBar = () => {
+    setSideBarOpen(!isSideBarOpen);
+  };
+
+  // To handle the display of the sub-sidebar
   const [isTetapanKriteriaHovered, setIsTetapanKriteriaHovered] =
     useState(false);
+
   const tetapanKriteriaItem = SideBarMenu.find(
     (item) => item.path === "/kriteriaketidakpatuhan"
   );
-  const [isMobileView, setIsMobileView] = useState(window.innerWidth <= 768);
-  const [isNavDropdownOpen, setNavDropdownOpen] = useState(false);
-  const navigate = useNavigate();
 
-  const toggleSideBar = () => setSideBarOpen(!isSideBarOpen);
-  const checkMobileView = () => setIsMobileView(window.innerWidth <= 768);
+  // To check when the screen is equal to or less than 768px
+  const [isMobileView, setIsMobileView] = useState(window.innerWidth <= 768);
+
+  const checkMobileView = () => {
+    setIsMobileView(window.innerWidth <= 768);
+  };
 
   useEffect(() => {
     window.addEventListener("resize", checkMobileView);
-    return () => window.removeEventListener("resize", checkMobileView);
+
+    return () => {
+      window.removeEventListener("resize", checkMobileView);
+    };
   }, []);
 
-  const toggleNavDropdown = () => setNavDropdownOpen(!isNavDropdownOpen);
+  // To handle the dropdown of the sub-sidebar when on mobile
+  const [isNavDropdownOpen, setNavDropdownOpen] = useState(false);
 
+  const toggleNavDropdown = () => {
+    setNavDropdownOpen(!isNavDropdownOpen);
+  };
+
+  // To handle the closing and collapse of the hamburger navbar
+  const handleNavLinkClick = () => {
+    onNavLinkClick();
+  };
+
+  // ----------- BE ------------
+  const navigate = useNavigate();
+  
+  // Sign out user
   const handleSignOut = async () => {
     try {
       const response = await axiosCustom.post(`/auth/sign-out`);
+
       if (response.status === 200) {
         localStorage.removeItem("token");
+        
         navigate("/");
       } else {
         console.log(response.data);
@@ -41,8 +71,6 @@ function SideBar({ onNavLinkClick }) {
       console.log(error);
     }
   };
-
-  const handleNavLinkClick = () => onNavLinkClick();
 
   return (
     <div
@@ -54,51 +82,85 @@ function SideBar({ onNavLinkClick }) {
       <ListGroup variant="flush">
         {SideBarMenu.map((item, index) => (
           <ListGroup.Item
-          key={index}
-          className={`list-group-item ${item.signOut ? "sign-out" : ""} ${
-            item.signOut && isMobileView ? "sign-out-mobile" : ""
-          }`}
-          onMouseEnter={() => {
-            if (
-              !isMobileView &&
-              item.path === "/kriteriaketidakpatuhan" &&
-              isSideBarOpen
-            ) {
-              setIsTetapanKriteriaHovered(true);
-            }
-          }}
-          onMouseLeave={() => {
-            if (
-              !isMobileView &&
-              item.path === "/kriteriaketidakpatuhan" &&
-              isSideBarOpen
-            ) {
-              setIsTetapanKriteriaHovered(false);
-            }
-          }}
-        >
-          {item.signOut ? (
-            <div className="nav-link" onClick={handleSignOut}>
-              {item.icon}
-              {isSideBarOpen && <span>{item.title}</span>}
+            key={index}
+            className={`list-group-item ${
+              item.path === "/kriteriaketidakpatuhan" ? "tetapan-kriteria" : ""
+            }`}
+            onMouseEnter={() => {
+              if (
+                !isMobileView &&
+                item.path === "/kriteriaketidakpatuhan" &&
+                isSideBarOpen
+              ) {
+                setIsTetapanKriteriaHovered(true);
+              }
+            }}
+            onMouseLeave={() => {
+              if (
+                !isMobileView &&
+                item.path === "/kriteriaketidakpatuhan" &&
+                isSideBarOpen
+              ) {
+                setIsTetapanKriteriaHovered(false);
+              }
+            }}
+          >
+            <div>
+              <div className="tetapan-kriteria-group">
+                {item.isSignOut ? (
+                  <div className="nav-link" onClick={handleSignOut}>
+                    {isSideBarOpen || isMobileView ? (
+                      <>
+                        <span className="icon">{item.icon}</span>
+                        <span className="title">{item.title}</span>
+                      </>
+                    ) : (
+                      item.icon
+                    )}
+                  </div>
+                ) : item.path === "/kriteriaketidakpatuhan" && isMobileView ? (
+                  <NavDropdown
+                    title={
+                      isSideBarOpen || isMobileView ? (
+                        <>
+                          <span>{item.icon}</span>
+                          <span>{item.title}</span>
+                        </>
+                      ) : (
+                        item.icon
+                      )
+                    }
+                    id="basic-nav-dropdown"
+                    show={isNavDropdownOpen}
+                    onClick={toggleNavDropdown}
+                  >
+                    <NavDropdown.Item onClick={handleNavLinkClick}>
+                      <SubSideBar />
+                    </NavDropdown.Item>
+                  </NavDropdown>
+                ) : (
+                  <NavLink
+                    to={item.path}
+                    className="nav-link"
+                    onClick={handleNavLinkClick}
+                  >
+                    {isSideBarOpen || isMobileView ? (
+                      <>
+                        <span className="icon">{item.icon}</span>
+                        <span className="title">{item.title}</span>
+                      </>
+                    ) : (
+                      item.icon
+                    )}
+                  </NavLink>
+                )}
+              </div>
+              {isTetapanKriteriaHovered &&
+                item.path === "/kriteriaketidakpatuhan" &&
+                !isMobileView &&
+                isSideBarOpen && <SubSideBar />}
             </div>
-          ) : (
-            <NavLink
-              to={item.path}
-              className="nav-link"
-              onClick={handleNavLinkClick}
-            >
-              {isSideBarOpen || isMobileView ? (
-                <>
-                  <span className="icon">{item.icon}</span>
-                  <span className="title">{item.title}</span>
-                </>
-              ) : (
-                item.icon
-              )}
-            </NavLink>
-          )}
-        </ListGroup.Item>
+          </ListGroup.Item>
         ))}
       </ListGroup>
     </div>
