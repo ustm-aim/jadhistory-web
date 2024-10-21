@@ -53,16 +53,41 @@ function SideBar({ onNavLinkClick }) {
   };
 
   // ----------- BE ------------
-  const navigate = useNavigate();
-  
+  const [user, setUser] = useState([]);
+
+  const fetchUserData = async () => {
+    try {
+      const response = await axiosCustom.get(`user`);
+      if (response.status === 200) {
+        setUser(response.data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchUserData();
+  }, []);
+
+  // Generate filtered sidebar menu based on user's roles
+  const filteredSidebarMenu = user
+    ? SideBarMenu.filter(
+        (item) => item.roles.includes(Number(user.perananId)) // Match string and number for perananId value
+      )
+    : [];
+
+
   // Sign out user
+  const navigate = useNavigate();
+
   const handleSignOut = async () => {
     try {
-      const response = await axiosCustom.post(`/auth/sign-out`);
+      const response = await axiosCustom.post(`auth/sign-out`);
 
       if (response.status === 200) {
         localStorage.removeItem("token");
-        
+
         navigate("/");
       } else {
         console.log(response.data);
@@ -80,7 +105,7 @@ function SideBar({ onNavLinkClick }) {
       onClick={toggleSideBar}
     >
       <ListGroup variant="flush">
-        {SideBarMenu.map((item, index) => (
+        {filteredSidebarMenu.map((item, index) => (
           <ListGroup.Item
             key={index}
             className={`list-group-item ${
