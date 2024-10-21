@@ -132,8 +132,8 @@ function SideBar({ onNavLinkClick }) {
           >
             <div>
               <div className="tetapan-kriteria-group">
-                {item.isSignOut ? (
-                  <div className="nav-link" onClick={handleSignOut}>
+                {item.signOut ? (
+                  <div className="nav-link" onClick={handleSignOut} style={{ cursor: "pointer" }}>
                     {isSideBarOpen || isMobileView ? (
                       <>
                         <span className="icon">{item.icon}</span>
