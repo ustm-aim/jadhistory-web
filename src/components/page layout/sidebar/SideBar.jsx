@@ -9,21 +9,14 @@ import "../../../assets/styles/styles_layout.css";
 import axiosCustom from "../../../axios";
 
 function SideBar({ onNavLinkClick }) {
-  // ----------- FE ------------
-  // To handle the toggle of the opening and closing of the sidebar
   const [isSideBarOpen, setSideBarOpen] = useState(true);
+
+  // Handle the display of the sub-sidebar
+  const [isTetapanKriteriaHovered, setIsTetapanKriteriaHovered] = useState(false);
 
   const toggleSideBar = () => {
     setSideBarOpen(!isSideBarOpen);
   };
-
-  // To handle the display of the sub-sidebar
-  const [isTetapanKriteriaHovered, setIsTetapanKriteriaHovered] =
-    useState(false);
-
-  const tetapanKriteriaItem = SideBarMenu.find(
-    (item) => item.path === "/kriteriaketidakpatuhan"
-  );
 
   // To check when the screen is equal to or less than 768px
   const [isMobileView, setIsMobileView] = useState(window.innerWidth <= 768);
@@ -34,7 +27,6 @@ function SideBar({ onNavLinkClick }) {
 
   useEffect(() => {
     window.addEventListener("resize", checkMobileView);
-
     return () => {
       window.removeEventListener("resize", checkMobileView);
     };
@@ -47,12 +39,10 @@ function SideBar({ onNavLinkClick }) {
     setNavDropdownOpen(!isNavDropdownOpen);
   };
 
-  // To handle the closing and collapse of the hamburger navbar
   const handleNavLinkClick = () => {
     onNavLinkClick();
   };
 
-  // ----------- BE ------------
   const [user, setUser] = useState([]);
 
   const fetchUserData = async () => {
@@ -72,22 +62,18 @@ function SideBar({ onNavLinkClick }) {
 
   // Generate filtered sidebar menu based on user's roles
   const filteredSidebarMenu = user
-    ? SideBarMenu.filter(
-        (item) => item.roles.includes(Number(user.perananId)) // Match string and number for perananId value
+    ? SideBarMenu.filter((item) =>
+        item.roles.includes(Number(user.perananId))
       )
     : [];
 
-
-  // Sign out user
   const navigate = useNavigate();
 
   const handleSignOut = async () => {
     try {
       const response = await axiosCustom.post(`auth/sign-out`);
-
       if (response.status === 200) {
         localStorage.removeItem("token");
-
         navigate("/");
       } else {
         console.log(response.data);
@@ -102,19 +88,18 @@ function SideBar({ onNavLinkClick }) {
       className={`sidebar ${isMobileView ? "mobile-hidden" : ""} ${
         isSideBarOpen ? "open" : "closed"
       } ${isMobileView ? "" : "desktop-hover"}`}
-      onClick={toggleSideBar}
     >
       <ListGroup variant="flush">
         {filteredSidebarMenu.map((item, index) => (
           <ListGroup.Item
             key={index}
             className={`list-group-item ${
-              item.path === "/kriteriaketidakpatuhan" ? "tetapan-kriteria" : ""
+              item.path === "/kriteria-ketidakpatuhan" ? "tetapan-kriteria" : ""
             }`}
             onMouseEnter={() => {
               if (
                 !isMobileView &&
-                item.path === "/kriteriaketidakpatuhan" &&
+                item.path === "/kriteria-ketidakpatuhan" &&
                 isSideBarOpen
               ) {
                 setIsTetapanKriteriaHovered(true);
@@ -123,7 +108,7 @@ function SideBar({ onNavLinkClick }) {
             onMouseLeave={() => {
               if (
                 !isMobileView &&
-                item.path === "/kriteriaketidakpatuhan" &&
+                item.path === "/kriteria-ketidakpatuhan" &&
                 isSideBarOpen
               ) {
                 setIsTetapanKriteriaHovered(false);
@@ -133,7 +118,11 @@ function SideBar({ onNavLinkClick }) {
             <div>
               <div className="tetapan-kriteria-group">
                 {item.signOut ? (
-                  <div className="nav-link" onClick={handleSignOut} style={{ cursor: "pointer" }}>
+                  <div
+                    className="nav-link"
+                    onClick={handleSignOut}
+                    style={{ cursor: "pointer" }}
+                  >
                     {isSideBarOpen || isMobileView ? (
                       <>
                         <span className="icon">{item.icon}</span>
@@ -143,7 +132,7 @@ function SideBar({ onNavLinkClick }) {
                       item.icon
                     )}
                   </div>
-                ) : item.path === "/kriteriaketidakpatuhan" && isMobileView ? (
+                ) : item.path === "/kriteria-ketidakpatuhan" && isMobileView ? (
                   <NavDropdown
                     title={
                       isSideBarOpen || isMobileView ? (
@@ -180,10 +169,13 @@ function SideBar({ onNavLinkClick }) {
                   </NavLink>
                 )}
               </div>
+              {/* Display the SubSideBar if hovered and conditions are met */}
               {isTetapanKriteriaHovered &&
-                item.path === "/kriteriaketidakpatuhan" &&
+                item.path === "/kriteria-ketidakpatuhan" &&
                 !isMobileView &&
-                isSideBarOpen && <SubSideBar />}
+                isSideBarOpen && (
+                  <SubSideBar />
+                )}
             </div>
           </ListGroup.Item>
         ))}

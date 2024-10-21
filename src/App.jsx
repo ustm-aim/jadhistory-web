@@ -38,7 +38,7 @@ function App() {
           {/* ROUTE PROFIL */}
           <Route path="/" element={<Layout />}>
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/profil" element={<Profile />} />
 
             {/* ROUTE PELAPORAN */}
             <Route path="/laporan-individu" element={<LaporanIndividuIndividu />} />
