@@ -49,6 +49,7 @@ const SideBarMenu = [
     title: "Log Keluar",
     signOut: true, // Special flag to identify the sign-out action
     icon: <FaSignOutAlt size={15} style={{ marginRight: "10px", marginLeft: "3px" }} />,
+    roles: [1, 2],
   },
 ];
 
