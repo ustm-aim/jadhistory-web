@@ -213,7 +213,7 @@ function SignIn() {
           <p>
             Bagi pengguna baru, sila{" "}
             {
-              <Link to="/signup" className="auth-link">
+              <Link to="/sign-up" className="auth-link">
                 tekan di sini
               </Link>
             }
