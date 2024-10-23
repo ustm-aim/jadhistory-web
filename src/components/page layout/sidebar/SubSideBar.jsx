@@ -89,7 +89,7 @@ function SubSideBar() {
         </li>
         <li>
           <NavLink to="/skop-kriteria" className="sub-nav-link">
-            Skop Kriteria Ketidakpatuhan
+            Skop Kriteria
           </NavLink>
         </li>
         <li>
