@@ -3,7 +3,7 @@ import { useForm, useController } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { Form, Button, InputGroup } from "react-bootstrap";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import ForgotPasswordModal from "./ForgotPassword/ForgotPasswordModal";
+import Index from "./ForgotPassword/Index";
 import aimLogo from "../../assets/images/aim-logo.svg";
 import "../../assets/styles/styles_auth.css";
 import { useNavigate } from "react-router-dom";
@@ -43,8 +43,12 @@ const ControlledInput = ({ name, label, control, rules, type, placeholder, toggl
   );
 };
 
+<<<<<<< Updated upstream
 
 function SignIn() {
+=======
+function SignIn({onClose}) {
+>>>>>>> Stashed changes
   // -------------------- FE ---------------------------
   // Forgot Password Modal
   const [showModal, setShowModal] = useState(false);
@@ -58,16 +62,6 @@ function SignIn() {
   const closeModal = () => {
     setShowModal(false);
   };
-
-  // Form validation and submission
-  // const {
-  //   register,
-  //   formState: { errors },
-  //   handleSubmit,
-  // } = useForm();
-
-  // const [staffId,setstaffId]= useState("");
-  // const [staffPassword,setstaffPassword]= useState("");
 
   // -------------------- BE ---------------------------
   const navigate = useNavigate();
@@ -136,48 +130,11 @@ function SignIn() {
           handleToggle={() => setShowPassword(!showPassword)}
         />
 
-        {/* <Form.Group controlId="idAuditor" className="mb-3">
-          <Form.Label className="form-label">Id Kakitangan</Form.Label>
-          <Form.Control
-            type="text"
-            {...register("idAuditor", { required: true })}
-            aria-invalid={errors.idAuditor ? "true" : "false"}
-            placeholder="ID kakitangan anda"
-            onChange={(e) => setstaffId(e.target.value)}
-          />
-          {errors.idAuditor?.type === "required" && (
-            <p role="alert" className="error-message">
-              ID kakitangan diperlukan
-            </p>
-          )}
-        </Form.Group>
-
-        <Form.Group className="mb-3" controlId="kataLaluanAuditor">
-          <Form.Label className="form-label">Kata Laluan</Form.Label>
-          <Form.Control
-            type="password"
-            {...register("kataLaluanAuditor", { required: true, minLength: 8 })}
-            aria-invalid={errors.kataLaluanAuditor ? "true" : "false"}
-            placeholder="Kata laluan anda"
-            onChange={(e) => setstaffPassword(e.target.value)}
-          />
-          {errors.kataLaluanAuditor?.type === "required" && (
-            <p role="alert" className="error-message">
-              Kata laluan diperlukan
-            </p>
-          )}
-          {errors.kataLaluanAuditor?.type === "minLength" && (
-            <p role="alert" className="error-message">
-              Minima 8 karakter
-            </p>
-          )}
-        </Form.Group> */}
-
         <div className="forgot-password">
           <Link to="" className="auth-link" onClick={openModal}>
             Lupa Kata Laluan?
           </Link>
-          {showModal && <ForgotPasswordModal onClose={closeModal} />}
+          {showModal && <Index onClose={closeModal} />}
         </div>
 
         <Button className="auth-btn" type="submit">
