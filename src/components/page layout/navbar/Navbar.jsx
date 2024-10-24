@@ -61,7 +61,9 @@ function NavBar() {
               className="d-inline-block align-top"
             />
             {""}
-            <h5 className="navbar-title">JAD</h5>
+            <h5 className="navbar-title">
+              {isMobile ? "JAD" : "Jabatan Audit Dalaman"}
+            </h5>
           </Navbar.Brand>
           <Navbar.Toggle
             aria-controls="basic-navbar-nav"
