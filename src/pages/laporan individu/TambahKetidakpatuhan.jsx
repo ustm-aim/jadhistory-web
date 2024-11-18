@@ -105,62 +105,51 @@ function TambahKetidakpatuhan() {
   }));
 
   useEffect(() => {
+    // Fetch options based on `selectedWilayah`
+    if (selectedWilayah) {
+      displayCawangans(selectedWilayah);
+    }
     displayWilayahs();
-    displayCawangans(selectedWilayah);
-
+  }, [selectedWilayah, displayWilayahs, displayCawangans]);
+  
+  useEffect(() => {
+    // Fetch options based on `selectedBahagian`
+    if (selectedBahagian) {
+      displayJabatans(selectedBahagian);
+    }
     displayBahagians();
-    displayJabatans(selectedBahagian);
-    displayUnits(selectedJabatan);
-
+  }, [selectedBahagian, displayBahagians, displayJabatans]);
+  
+  useEffect(() => {
+    // Fetch options based on `selectedJabatan`
+    if (selectedJabatan) {
+      displayUnits(selectedJabatan);
+    }
+  }, [selectedJabatan, displayUnits]);
+  
+  useEffect(() => {
+    // Fetch options for `selectedSkopSemakan` and `selectedSkopKriteria`
     displayJenisAudits();
     displaySkopSemakans();
-    displaySkopKriterias(selectedSkopSemakan);
-    displayAktivitiSemakans(selectedSkopKriteria);
-    displayKriteriaKetidakpatuhans(selectedAktivitiSemakan);
+    if (selectedSkopSemakan) {
+      displaySkopKriterias(selectedSkopSemakan);
+    }
+    if (selectedSkopKriteria) {
+      displayAktivitiSemakans(selectedSkopKriteria);
+    }
+    if (selectedAktivitiSemakan) {
+      displayKriteriaKetidakpatuhans(selectedAktivitiSemakan);
+    }
   }, [
-    displayWilayahs,
-    displayCawangans,
-    selectedWilayah,
-
-    displayBahagians,
-    displayJabatans,
-    selectedBahagian,
-    displayUnits,
-    selectedJabatan,
-
     displayJenisAudits,
     displaySkopSemakans,
-    displaySkopKriterias,
     selectedSkopSemakan,
-    displayAktivitiSemakans,
+    displaySkopKriterias,
     selectedSkopKriteria,
-    displayKriteriaKetidakpatuhans,
+    displayAktivitiSemakans,
     selectedAktivitiSemakan,
+    displayKriteriaKetidakpatuhans,
   ]);
-
-  // const createLaporanIndividu = async (laporanIndividuInput) => {
-  //   try {
-  //     const response = await axiosCustom.post(
-  //       `laporan-individu/ketidakpatuhan-kakitangan`,
-  //       laporanIndividuInput
-  //     );
-
-  //     if (response.status === 200) {
-  //       console.log('Berjaya')
-  //       Swal.fire({
-  //         icon: "success",
-  //         title: "Berjaya",
-  //         text: response.data.success,
-  //       });
-  //     }
-  //   } catch (error) {
-  //     Swal.fire({
-  //       icon: "error",
-  //       title: "Gagal",
-  //       text: error.response.data.error,
-  //     });
-  //   }
-  // };
 
   return (
     <>
