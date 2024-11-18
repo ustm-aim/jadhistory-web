@@ -8,7 +8,7 @@ function IndexBahagian() {
       <div className="page-title">
         <h2>Tetapan Bahagian</h2>
         <hr />
-        <h3>Tambah Bahagian</h3>
+        <h3>Cari Bahagian</h3>
       </div>
 
       <div className="page-content">

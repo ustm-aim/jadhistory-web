@@ -8,7 +8,7 @@ function IndexWilayah() {
       <div className="page-title">
         <h2>Tetapan Wilayah</h2>
         <hr />
-        <h3>Tambah Wilayah</h3>
+        <h3>Cari Wilayah</h3>
       </div>
 
       <div className="page-content">

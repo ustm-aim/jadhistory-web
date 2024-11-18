@@ -1,66 +1,29 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
-import useRepotIndividuStore from "../../store/repot-individu-store";
+import "../../assets/styles/styles_laporan_individu.css";
 import { useOptionStore } from "../../store/option-store";
-import "../../assets/styles/styles_repot_individu.css";
+import useLaporanIndividuStore from "../../store/laporan-individu-store";
 
-function TambahKetidakpatuhan() {
-  // ------- FE -------------
-  // Form validation
+function EditKetidakpatuhan() {
+  const location = useLocation();
+  const { namaKakitangan, idKakitangan, audits } = location.state || {};
+  const { handleEditLaporanIndividu } = useLaporanIndividuStore();
   const {
     handleSubmit,
     control,
-    reset,
-    setValue,
     formState: { errors },
+    setValue,
   } = useForm();
-
-  // handle create of ketidakpatuhan kakitangan
-  const { handleCreateRepotIndividu } = useRepotIndividuStore();
-
-  const onSubmit = (data) => {
-    handleCreateRepotIndividu(data);
-  }
-
-  // navigate to the previous page
   const navigate = useNavigate();
 
-  const handleCancel = () => {
-    navigate(-1);
-  };
-
-  // display maklumat kakitangan
-  const location = useLocation();
-  const { id, namaKakitangan, idKakitangan } = location.state || {};
-
-  // set kakitanganId value when the component mounts
-  useEffect(() => {
-    setValue("kakitanganId", id);
-  }, [id, setValue]);
-
-  // ___________________________________ Backend __________________________________
-  const [selectedWilayah, setSelectedWilayah] = useState("");
-  const [selectedCawangan, setSelectedCawangan] = useState("");
-
-  const [selectedBahagian, setSelectedBahagian] = useState("");
-  const [selectedJabatan, setSelectedJabatan] = useState("");
-  const [selectedUnit, setSelectedUnit] = useState("");
-
-  const [selectedJenisAudit, setSelectedJenisAudit] = useState("");
-  const [selectedSkopSemakan, setSelectedSkopSemakan] = useState("");
-  const [selectedSkopKriteria, setSelectedSkopKriteria] = useState("");
-  const [selectedAktivitiSemakan, setSelectedAktivitiSemakan] = useState("");
-  const [selectedKriteriaKetidakpatuhan, setSelectedKriteriaKetidakpatuhan] =
-    useState("");
-
-  // Display options
   const {
     wilayahOptions,
     displayWilayahs,
-    cawanganOptions,
     displayCawangans,
+    filteredCawanganOptions,
+    filterCawangansByWilayah,
 
     bahagianOptions,
     displayBahagians,
@@ -68,9 +31,14 @@ function TambahKetidakpatuhan() {
     displayJabatans,
     unitOptions,
     displayUnits,
+    filteredJabatanOptions,
+    filterJabatansByBahagian,
+    filteredUnitOptions,
+    filterUnitsByJabatan,
 
     jenisAuditOptions,
     displayJenisAudits,
+
     skopSemakanOptions,
     displaySkopSemakans,
     skopKriteriaOptions,
@@ -79,11 +47,18 @@ function TambahKetidakpatuhan() {
     displayAktivitiSemakans,
     kriteriaKetidakpatuhanOptions,
     displayKriteriaKetidakpatuhans,
+    filteredSkopKriteriaOptions,
+    filterSkopKriteriasBySkopSemakan,
+    filteredAktivitiSemakanOptions,
+    filterAktivitiSemakansBySkopKriteria,
+    filteredKriteriaKetidakpatuhanOptions,
+    filterKriteriaKetidakpatuhansByAktivitiSemakan,
   } = useOptionStore((state) => ({
     wilayahOptions: state.wilayahOptions,
     displayWilayahs: state.displayWilayahs,
-    cawanganOptions: state.cawanganOptions,
     displayCawangans: state.displayCawangans,
+    filteredCawanganOptions: state.filteredCawanganOptions,
+    filterCawangansByWilayah: state.filterCawangansByWilayah,
 
     bahagianOptions: state.bahagianOptions,
     displayBahagians: state.displayBahagians,
@@ -91,9 +66,14 @@ function TambahKetidakpatuhan() {
     displayJabatans: state.displayJabatans,
     unitOptions: state.unitOptions,
     displayUnits: state.displayUnits,
+    filteredJabatanOptions: state.filteredJabatanOptions,
+    filterJabatansByBahagian: state.filterJabatansByBahagian,
+    filteredUnitOptions: state.filteredUnitOptions,
+    filterUnitsByJabatan: state.filterUnitsByJabatan,
 
     jenisAuditOptions: state.jenisAuditOptions,
     displayJenisAudits: state.displayJenisAudits,
+
     skopSemakanOptions: state.skopSemakanOptions,
     displaySkopSemakans: state.displaySkopSemakans,
     skopKriteriaOptions: state.skopKriteriaOptions,
@@ -102,74 +82,129 @@ function TambahKetidakpatuhan() {
     displayAktivitiSemakans: state.displayAktivitiSemakans,
     kriteriaKetidakpatuhanOptions: state.kriteriaKetidakpatuhanOptions,
     displayKriteriaKetidakpatuhans: state.displayKriteriaKetidakpatuhans,
+    filteredSkopKriteriaOptions: state.filteredSkopKriteriaOptions,
+    filterSkopKriteriasBySkopSemakan: state.filterSkopKriteriasBySkopSemakan,
+    filteredAktivitiSemakanOptions: state.filteredAktivitiSemakanOptions,
+    filterAktivitiSemakansBySkopKriteria:
+      state.filterAktivitiSemakansBySkopKriteria,
+    filteredKriteriaKetidakpatuhanOptions:
+      state.filteredKriteriaKetidakpatuhanOptions,
+    filterKriteriaKetidakpatuhansByAktivitiSemakan:
+      state.filterKriteriaKetidakpatuhansByAktivitiSemakan,
   }));
+
+  const onSubmit = (data) => {
+    handleEditLaporanIndividu(data, audits.id);
+  };
+
+  const handleCancel = () => {
+    navigate(-1);
+  };
 
   useEffect(() => {
     displayWilayahs();
-    displayCawangans(selectedWilayah);
+    displayCawangans();
 
     displayBahagians();
-    displayJabatans(selectedBahagian);
-    displayUnits(selectedJabatan);
+    displayJabatans();
+    displayUnits();
 
     displayJenisAudits();
     displaySkopSemakans();
-    displaySkopKriterias(selectedSkopSemakan);
-    displayAktivitiSemakans(selectedSkopKriteria);
-    displayKriteriaKetidakpatuhans(selectedAktivitiSemakan);
+    displaySkopKriterias();
+    displayAktivitiSemakans();
+    displayKriteriaKetidakpatuhans();
+
+    if (audits) {
+      setValue("wilayahId", audits.wilayah?.id);
+      setValue("cawanganId", audits.cawangan?.id);
+      filterCawangansByWilayah(audits.wilayah?.id);
+
+      setValue("bahagianId", audits.bahagian?.id);
+      setValue("jabatanId", audits.jabatan?.id);
+      setValue("unitId", audits.unit?.id);
+      filterJabatansByBahagian(audits.bahagian?.id);
+      filterUnitsByJabatan(audits.jabatan?.id);
+
+      setValue("skopSemakanId", audits.skop_semakan?.id);
+      setValue("skopKriteriaId", audits.skop_kriteria?.id);
+      setValue("aktivitiSemakanId", audits.aktiviti_semakan?.id);
+      setValue("kriteriaKetidakpatuhanId", audits.kriteria_ketidakpatuhan?.id);
+
+      filterSkopKriteriasBySkopSemakan(audits.skop_semakan?.id);
+      filterAktivitiSemakansBySkopKriteria(audits.skop_kriteria?.id);
+      filterKriteriaKetidakpatuhansByAktivitiSemakan(
+        audits.aktiviti_semakan?.id
+      );
+
+      setValue("jenisAuditId", audits.jenis_audit?.id);
+      setValue("jawatanKakitangan", audits.jawatanKakitangan);
+      setValue("tarikhAudit", audits.tarikhAudit);
+      setValue("catatanAudit", audits.catatanAudit);
+      setValue("tahapRisikoAudit", audits.tahapRisikoAudit);
+      setValue("kesalahanBerulang", audits.kesalahanBerulang);
+    }
   }, [
+    audits,
+    setValue,
     displayWilayahs,
     displayCawangans,
-    selectedWilayah,
-
+    filterCawangansByWilayah,
     displayBahagians,
     displayJabatans,
-    selectedBahagian,
     displayUnits,
-    selectedJabatan,
-
-    displayJenisAudits,
+    filterJabatansByBahagian,
+    filterUnitsByJabatan,
     displaySkopSemakans,
-    displaySkopKriterias,
-    selectedSkopSemakan,
-    displayAktivitiSemakans,
-    selectedSkopKriteria,
-    displayKriteriaKetidakpatuhans,
-    selectedAktivitiSemakan,
+    filterSkopKriteriasBySkopSemakan,
+    filterAktivitiSemakansBySkopKriteria,
+    filterKriteriaKetidakpatuhansByAktivitiSemakan,
   ]);
 
-  // const createRepotIndividu = async (repotIndividuInput) => {
-  //   try {
-  //     const response = await axiosCustom.post(
-  //       `repot-individu/ketidakpatuhan-kakitangan`,
-  //       repotIndividuInput
-  //     );
+  const handleWilayahChange = (e) => {
+    const selectedWilayahId = e.target.value;
+    setValue("wilayahId", selectedWilayahId);
+    filterCawangansByWilayah(selectedWilayahId);
+  };
 
-  //     if (response.status === 200) {
-  //       console.log('Berjaya')
-  //       Swal.fire({
-  //         icon: "success",
-  //         title: "Berjaya",
-  //         text: response.data.success,
-  //       });
-  //     }
-  //   } catch (error) {
-  //     Swal.fire({
-  //       icon: "error",
-  //       title: "Gagal",
-  //       text: error.response.data.error,
-  //     });
-  //   }
-  // };
+  const handleBahagianChange = (e) => {
+    const selectedBahagianId = e.target.value;
+    setValue("bahagianId", selectedBahagianId);
+    filterJabatansByBahagian(selectedBahagianId);
+  };
+
+  const handleJabatanChange = (e) => {
+    const selectedJabatanId = e.target.value;
+    setValue("jabatanId", selectedJabatanId);
+    filterUnitsByJabatan(selectedJabatanId);
+  };
+
+  const handleSkopSemakanChange = (e) => {
+    const selectedSkopSemakanId = e.target.value;
+    setValue("skopSemakanId", selectedSkopSemakanId);
+    filterSkopKriteriasBySkopSemakan(selectedSkopSemakanId);
+  };
+
+  const handleSkopKriteriaChange = (e) => {
+    const selectedSkopKriteriaId = e.target.value;
+    setValue("skopKriteriaId", selectedSkopKriteriaId);
+    filterAktivitiSemakansBySkopKriteria(selectedSkopKriteriaId);
+  };
+
+  const handleAktivitiSemakanChange = (e) => {
+    const selectedAktivitiSemakanId = e.target.value;
+    setValue("aktivitiSemakanId", selectedAktivitiSemakanId);
+    filterKriteriaKetidakpatuhansByAktivitiSemakan(selectedAktivitiSemakanId);
+  };
 
   return (
     <>
       <div className="page-title">
-        <h2>Repot Individu</h2>
+        <h2>Laporan Individu</h2>
         <hr />
-        <h3>Tambah Ketidakpatuhan Kakitangan</h3>
+        <h3>Edit Ketidakpatuhan Kakitangan</h3>
       </div>
-      <div className="tambah-ketidakpatuhan-form-container">
+      <div className="edit-ketidakpatuhan-form-container">
         <Container>
           <div>
             <h4>Maklumat Kakitangan</h4>
@@ -196,10 +231,7 @@ function TambahKetidakpatuhan() {
           <div>
             <h4>Lokasi</h4>
             <hr />
-            <Form
-              onSubmit={handleSubmit(onSubmit)}
-              onReset={reset}
-            >
+            <Form onSubmit={handleSubmit(onSubmit)}>
               <Row>
                 <Col xs={12} xl={6}>
                   <Form.Group>
@@ -214,7 +246,7 @@ function TambahKetidakpatuhan() {
                           <Form.Select
                             onChange={(e) => {
                               onChange(e);
-                              setSelectedWilayah(e.target.value);
+                              handleWilayahChange(e);
                             }}
                             value={value}
                           >
@@ -246,25 +278,20 @@ function TambahKetidakpatuhan() {
                       id="cawanganId"
                       name="cawanganId"
                       control={control}
-                      defaultValue=""
                       rules={{ required: "Sila pilih cawangan" }}
                       render={({ field: { onChange, value } }) => (
                         <>
                           <Form.Select
                             onChange={(e) => {
                               onChange(e);
-                              setSelectedCawangan(e.target.value);
+                              setValue("cawanganId", e.target.value);
                             }}
                             value={value}
                           >
-                            <option value="" disabled>
-                              Pilih cawangan
-                            </option>
-                            {cawanganOptions
-                              .filter(
-                                (cawangan) =>
-                                  cawangan.wilayahId ===
-                                  parseInt(selectedWilayah)
+                            <option value="">Pilih cawangan</option>
+                            {filteredCawanganOptions
+                              .sort((a, b) =>
+                                a.namaCawangan.localeCompare(b.namaCawangan)
                               )
                               .map((cawangan) => (
                                 <option key={cawangan.id} value={cawangan.id}>
@@ -293,26 +320,24 @@ function TambahKetidakpatuhan() {
                         <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
                         <Controller
                           name="jawatanKakitangan"
-                          id="jawatanKakitangan"
                           control={control}
                           defaultValue=""
                           rules={{
                             required:
                               "Sila sertakan jawatan kakitangan sewaktu diaudit",
                           }}
-                          render={({ field: { onChange, value } }) => (
+                          render={({ field }) => (
                             <>
                               <Form.Control
                                 type="text"
-                                onChange={onChange}
-                                value={value}
                                 placeholder="Jawatan kakitangan"
+                                {...field}
+                                isInvalid={!!errors.jawatanKakitangan}
                               />
-                              {errors.jawatanKakitangan && (
-                                <span className="error-message">
-                                  {errors.jawatanKakitangan.message}
-                                </span>
-                              )}
+                              <Form.Control.Feedback type="invalid">
+                                {errors.jawatanKakitangan &&
+                                  errors.jawatanKakitangan.message}
+                              </Form.Control.Feedback>
                             </>
                           )}
                         />
@@ -325,14 +350,13 @@ function TambahKetidakpatuhan() {
                           id="bahagianId"
                           name="bahagianId"
                           control={control}
-                          defaultValue=""
                           rules={{ required: "Sila pilih bahagian" }}
                           render={({ field: { onChange, value } }) => (
                             <>
                               <Form.Select
                                 onChange={(e) => {
                                   onChange(e);
-                                  setSelectedBahagian(e.target.value);
+                                  handleBahagianChange(e);
                                 }}
                                 value={value}
                               >
@@ -369,23 +393,20 @@ function TambahKetidakpatuhan() {
                           id="jabatanId"
                           name="jabatanId"
                           control={control}
-                          defaultValue=""
                           rules={{ required: "Sila pilih jabatan" }}
                           render={({ field: { onChange, value } }) => (
                             <>
                               <Form.Select
                                 onChange={(e) => {
                                   onChange(e);
-                                  setSelectedJabatan(e.target.value);
+                                  handleJabatanChange(e);
                                 }}
                                 value={value}
                               >
                                 <option value="">Pilih jabatan</option>
-                                {jabatanOptions
-                                  .filter(
-                                    (jabatan) =>
-                                      jabatan.bahagianId ===
-                                      parseInt(selectedBahagian)
+                                {filteredJabatanOptions
+                                  .sort((a, b) =>
+                                    a.namaJabatan.localeCompare(b.namaJabatan)
                                   )
                                   .map((jabatan) => (
                                     <option key={jabatan.id} value={jabatan.id}>
@@ -410,23 +431,20 @@ function TambahKetidakpatuhan() {
                           id="unitId"
                           name="unitId"
                           control={control}
-                          defaultValue=""
                           rules={{ required: "Sila pilih unit" }}
                           render={({ field: { onChange, value } }) => (
                             <>
                               <Form.Select
                                 onChange={(e) => {
                                   onChange(e);
-                                  setSelectedUnit(e.target.value);
+                                  setValue("unitId", e.target.value);
                                 }}
                                 value={value}
                               >
                                 <option value="">Pilih unit</option>
-                                {unitOptions
-                                  .filter(
-                                    (unit) =>
-                                      unit.jabatanId ===
-                                      parseInt(selectedJabatan)
+                                {filteredUnitOptions
+                                  .sort((a, b) =>
+                                    a.namaUnit.localeCompare(b.namaUnit)
                                   )
                                   .map((unit) => (
                                     <option key={unit.id} value={unit.id}>
@@ -454,28 +472,26 @@ function TambahKetidakpatuhan() {
                   <Row>
                     <Col>
                       <Form.Group>
-                        <Form.Label>Tahun Diaudit</Form.Label>
+                        <Form.Label>Tarikh Mesyuarat Penutup</Form.Label>
                         <Controller
-                          id="tarikhAudit"
                           name="tarikhAudit"
                           control={control}
                           defaultValue=""
                           rules={{
-                            required: "Sila sertakan tahun staff diaudit",
+                            required: "Sila sertakan tarikh mesyuarat penutup",
                           }}
-                          render={({ field: { onChange, value } }) => (
+                          render={({ field }) => (
                             <>
                               <Form.Control
                                 type="date"
-                                onChange={onChange}
-                                value={value}
-                                placeholder="Tahun"
+                                placeholder="Tarikh audit"
+                                {...field}
+                                isInvalid={!!errors.tarikhAudit}
                               />
-                              {errors.tarikhAudit && (
-                                <span className="error-message">
-                                  {errors.tarikhAudit.message}
-                                </span>
-                              )}
+                              <Form.Control.Feedback type="invalid">
+                                {errors.tarikhAudit &&
+                                  errors.tarikhAudit.message}
+                              </Form.Control.Feedback>
                             </>
                           )}
                         />
@@ -488,14 +504,13 @@ function TambahKetidakpatuhan() {
                           id="jenisAuditId"
                           name="jenisAuditId"
                           control={control}
-                          defaultValue=""
-                          rules={{ required: "Sila pilih jenis audit" }}
+                          rules={{ required: "Sila pilih jenisAudit" }}
                           render={({ field: { onChange, value } }) => (
                             <>
                               <Form.Select
                                 onChange={(e) => {
                                   onChange(e);
-                                  setSelectedJenisAudit(e.target.value);
+                                  setValue("jenisAuditId", e.target.value);
                                 }}
                                 value={value}
                               >
@@ -526,7 +541,6 @@ function TambahKetidakpatuhan() {
                       </Form.Group>
                     </Col>
                   </Row>
-
                   <Row>
                     <Col>
                       <Form.Group>
@@ -535,14 +549,13 @@ function TambahKetidakpatuhan() {
                           id="skopSemakanId"
                           name="skopSemakanId"
                           control={control}
-                          defaultValue=""
                           rules={{ required: "Sila pilih skop semakan" }}
                           render={({ field: { onChange, value } }) => (
                             <>
                               <Form.Select
                                 onChange={(e) => {
                                   onChange(e);
-                                  setSelectedSkopSemakan(e.target.value);
+                                  handleSkopSemakanChange(e);
                                 }}
                                 value={value}
                               >
@@ -579,27 +592,22 @@ function TambahKetidakpatuhan() {
                           id="skopKriteriaId"
                           name="skopKriteriaId"
                           control={control}
-                          defaultValue=""
-                          rules={{
-                            required: "Sila pilih skop kriteria ketidakpatuhan",
-                          }}
+                          rules={{ required: "Sila pilih skop kriteria" }}
                           render={({ field: { onChange, value } }) => (
                             <>
                               <Form.Select
                                 onChange={(e) => {
                                   onChange(e);
-                                  setSelectedSkopKriteria(e.target.value);
+                                  handleSkopKriteriaChange(e);
                                 }}
                                 value={value}
                               >
-                                <option value="">
-                                  Pilih skop kriteria ketidakpatuhan
-                                </option>
-                                {skopKriteriaOptions
-                                  .filter(
-                                    (skopKriteria) =>
-                                      skopKriteria.skopSemakanId ===
-                                      parseInt(selectedSkopSemakan)
+                                <option value="">Pilih skop kriteria</option>
+                                {filteredSkopKriteriaOptions
+                                  .sort((a, b) =>
+                                    a.namaSkopKriteria.localeCompare(
+                                      b.namaSkopKriteria
+                                    )
                                   )
                                   .map((skopKriteria) => (
                                     <option
@@ -627,23 +635,22 @@ function TambahKetidakpatuhan() {
                           id="aktivitiSemakanId"
                           name="aktivitiSemakanId"
                           control={control}
-                          defaultValue=""
                           rules={{ required: "Sila pilih aktiviti semakan" }}
                           render={({ field: { onChange, value } }) => (
                             <>
                               <Form.Select
                                 onChange={(e) => {
                                   onChange(e);
-                                  setSelectedAktivitiSemakan(e.target.value);
+                                  handleAktivitiSemakanChange(e);
                                 }}
                                 value={value}
                               >
                                 <option value="">Pilih aktiviti semakan</option>
-                                {aktivitiSemakanOptions
-                                  .filter(
-                                    (aktivitiSemakan) =>
-                                      aktivitiSemakan.skopKriteriaId ===
-                                      parseInt(selectedSkopKriteria)
+                                {filteredAktivitiSemakanOptions
+                                  .sort((a, b) =>
+                                    a.namaAktivitiSemakan.localeCompare(
+                                      b.namaAktivitiSemakan
+                                    )
                                   )
                                   .map((aktivitiSemakan) => (
                                     <option
@@ -672,7 +679,6 @@ function TambahKetidakpatuhan() {
                         id="kriteriaKetidakpatuhanId"
                         name="kriteriaKetidakpatuhanId"
                         control={control}
-                        defaultValue=""
                         rules={{
                           required: "Sila pilih kriteria ketidakpatuhan",
                         }}
@@ -681,7 +687,8 @@ function TambahKetidakpatuhan() {
                             <Form.Select
                               onChange={(e) => {
                                 onChange(e);
-                                setSelectedKriteriaKetidakpatuhan(
+                                setValue(
+                                  "kriteriaKetidakpatuhanId",
                                   e.target.value
                                 );
                               }}
@@ -690,11 +697,11 @@ function TambahKetidakpatuhan() {
                               <option value="">
                                 Pilih kriteria ketidakpatuhan
                               </option>
-                              {kriteriaKetidakpatuhanOptions
-                                .filter(
-                                  (kriteriaKetidakpatuhan) =>
-                                    kriteriaKetidakpatuhan.aktivitiSemakanId ===
-                                    parseInt(selectedAktivitiSemakan)
+                              {filteredKriteriaKetidakpatuhanOptions
+                                .sort((a, b) =>
+                                  a.namaKriteriaKetidakpatuhan.localeCompare(
+                                    b.namaKriteriaKetidakpatuhan
+                                  )
                                 )
                                 .map((kriteriaKetidakpatuhan) => (
                                   <option
@@ -721,21 +728,20 @@ function TambahKetidakpatuhan() {
                     <Form.Group>
                       <Form.Label>Tahap Risiko</Form.Label>
                       <div>
-                        <Row className="radio-tambah-ketidakpatuhan">
+                        <Row className="radio-edit-ketidakpatuhan">
                           <Col>
                             <Controller
                               name="tahapRisikoAudit"
                               control={control}
                               rules={{ required: true }}
-                              defaultValue="Biasa"
                               render={({ field }) => (
                                 <Form.Check
                                   {...field}
                                   type="radio"
-                                  label="Penipuan"
-                                  value="PENIPUAN"
-                                  id="radioFraud"
-                                  checked={field.value === "PENIPUAN"}
+                                  label="Tinggi"
+                                  value="TINGGI"
+                                  id="radioHigh"
+                                  checked={field.value === "TINGGI"}
                                 />
                               )}
                             />
@@ -749,10 +755,10 @@ function TambahKetidakpatuhan() {
                                 <Form.Check
                                   {...field}
                                   type="radio"
-                                  label="Serah Dokumen"
-                                  value="SERAH DOKUMEN"
-                                  id="radioSerahDoc"
-                                  checked={field.value === "SERAH DOKUMEN"}
+                                  label="Sederhana"
+                                  value="SEDERHANA"
+                                  id="radioMid"
+                                  checked={field.value === "SEDERHANA"}
                                 />
                               )}
                             />
@@ -766,10 +772,10 @@ function TambahKetidakpatuhan() {
                                 <Form.Check
                                   {...field}
                                   type="radio"
-                                  label="Biasa"
-                                  value="BIASA"
-                                  id="radioBiasa"
-                                  checked={field.value === "BIASA"}
+                                  label="Rendah"
+                                  value="RENDAH"
+                                  id="radioLow"
+                                  checked={field.value === "RENDAH"}
                                 />
                               )}
                             />
@@ -790,7 +796,6 @@ function TambahKetidakpatuhan() {
                             <Controller
                               name="kesalahanBerulang"
                               control={control}
-                              defaultValue="Tidak"
                               rules={{ required: true }}
                               render={({ field }) => (
                                 <Form.Check
@@ -832,22 +837,20 @@ function TambahKetidakpatuhan() {
                         name="catatanAudit"
                         control={control}
                         defaultValue=""
-                        render={({ field: { onChange, value } }) => (
-                          <Form.Control
-                            as="textarea"
-                            rows={3}
-                            value={value}
-                            onChange={onChange}
-                          />
+                        render={({ field }) => (
+                          <>
+                            <Form.Control
+                              as="textarea"
+                              placeholder="Catatan audit"
+                              {...field}
+                            />
+                          </>
                         )}
                       />
                     </Form.Group>
                   </Row>
-                  <div className="tambah-ketidakpatuhan-actions">
-                    <Button
-                      type="submit"
-                      className="tambah-ketidakpatuhan-btn"
-                    >
+                  <div className="edit-ketidakpatuhan-actions">
+                    <Button type="submit" className="tambah-ketidakpatuhan-btn">
                       Simpan
                     </Button>{" "}
                     <Button onClick={handleCancel} className="cancel-btn">
@@ -864,4 +867,4 @@ function TambahKetidakpatuhan() {
   );
 }
 
-export default TambahKetidakpatuhan;
+export default EditKetidakpatuhan;

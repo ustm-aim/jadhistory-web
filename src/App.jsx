@@ -8,10 +8,10 @@ import SignUp from "./views/auth/SignUp";
 import NotFound from "./pages/http request/NotFound";
 import Profile from "./pages/profil/Index";
 import Dashboard from "./pages/dashboard/Index";
-import RepotIndividu from "./pages/repot individu/Index";
-import TambahKetidakpatuhan from "./pages/repot individu/TambahKetidakpatuhan";
-import EditKetidakpatuhan from "./pages/repot individu/EditKetidakpatuhan";
-import Laporan from "./pages/laporan/Index";
+import LaporanIndividuIndividu from "./pages/laporan individu/Index";
+import TambahKetidakpatuhan from "./pages/laporan individu/TambahKetidakpatuhan";
+import EditKetidakpatuhan from "./pages/laporan individu/EditKetidakpatuhan";
+import LaporanKumulatif from "./pages/laporan kumulatif/Index";
 import IndexKriteriaKetidakpatuhan from "./pages/tetapan kriteria/Kriteria Ketidakpatuhan/Index";
 import IndexKakitangan from "./pages/tetapan kriteria/Kakitangan/Index";
 import IndexJenisAudit from "./pages/tetapan kriteria/JenisAudit/Index";
@@ -33,37 +33,37 @@ function App() {
         <Routes>
           {/* ROUTE AUTHENTICATION */}
           <Route index element={<SignIn />} />
-          <Route path="/signup" element={<SignUp />} />
+          <Route path="/sign-up" element={<SignUp />} />
 
           {/* ROUTE PROFIL */}
           <Route path="/" element={<Layout />}>
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/profil" element={<Profile />} />
 
             {/* ROUTE PELAPORAN */}
-            <Route path="/repot-individu" element={<RepotIndividu />} />
+            <Route path="/laporan-individu" element={<LaporanIndividuIndividu />} />
             <Route
-              path="/tambahketidakpatuhan"
+              path="/tambah-ketidakpatuhan"
               element={<TambahKetidakpatuhan />}
             />
             <Route
-              path="/editketidakpatuhan"
+              path="/edit-ketidakpatuhan"
               element={<EditKetidakpatuhan />}
             />
 
             {/* ROUTE LAPORAN */}
-            <Route path="/laporan" element={<Laporan />} />
+            <Route path="/laporan-kumulatif" element={<LaporanKumulatif />} />
 
             {/* TETAPAN SELENGGARA AUDIT */}
             <Route
-              path="/kriteriaketidakpatuhan"
+              path="/kriteria-ketidakpatuhan"
               element={<IndexKriteriaKetidakpatuhan />}
             />
             <Route path="/kakitangan" element={<IndexKakitangan />} />
-            <Route path="/jenisaudit" element={<IndexJenisAudit />} />
-            <Route path="/aktivitisemakan" element={<IndexAktivitSemakan />}/>
-            <Route path="/skopkriteria" element={<IndexSkopKriteria />} />
-            <Route path="/skopsemakan" element={<IndexSkopSemakan />} />
+            <Route path="/jenis-audit" element={<IndexJenisAudit />} />
+            <Route path="/aktiviti-semakan" element={<IndexAktivitSemakan />}/>
+            <Route path="/skop-kriteria" element={<IndexSkopKriteria />} />
+            <Route path="/skop-semakan" element={<IndexSkopSemakan />} />
 
             {/* TETAPAN JAWATAN */}
             <Route path="/bahagian" element={<IndexBahagian />} />
@@ -75,7 +75,7 @@ function App() {
             <Route path="/cawangan" element={<IndexCawangan />} />
 
             {/*  TETAPAN PENGGUNA ROUTE */}
-            <Route path="/tetapanpengguna" element={<IndexTetapanPengguna />} />
+            <Route path="/tetapan-pengguna" element={<IndexTetapanPengguna />} />
             <Route path="/listStaff" element={<ListStaff />} />
           </Route>
 

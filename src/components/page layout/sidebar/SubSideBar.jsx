@@ -15,27 +15,27 @@ function SubSideBar() {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/jenisaudit" className="sub-nav-link">
+          <NavLink to="/jenis-audit" className="sub-nav-link">
             Jenis Audit
           </NavLink>
         </li>
         <li>
-          <NavLink to="/skopsemakan" className="sub-nav-link">
+          <NavLink to="/skop-semakan" className="sub-nav-link">
             Skop Semakan
           </NavLink>
         </li>
         <li>
-          <NavLink to="/skopkriteria" className="sub-nav-link">
-            Skop Kriteria Ketidakpatuhan
+          <NavLink to="/skop-kriteria" className="sub-nav-link">
+            Skop Kriteria
           </NavLink>
         </li>
         <li>
-          <NavLink to="/aktivitisemakan" className="sub-nav-link">
+          <NavLink to="/aktiviti-semakan" className="sub-nav-link">
             Aktiviti Semakan
           </NavLink>
         </li>
         <li>
-          <NavLink to="/kriteriaketidakpatuhan" className="sub-nav-link">
+          <NavLink to="/kriteria-ketidakpatuhan" className="sub-nav-link">
             Kriteria Ketidakpatuhan
           </NavLink>
         </li>
@@ -78,27 +78,27 @@ function SubSideBar() {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/jenisaudit" className="sub-nav-link">
+          <NavLink to="/jenis-audit" className="sub-nav-link">
             Jenis Audit
           </NavLink>
         </li>
         <li>
-          <NavLink to="/skopsemakan" className="sub-nav-link">
+          <NavLink to="/skop-semakan" className="sub-nav-link">
             Skop Semakan
           </NavLink>
         </li>
         <li>
-          <NavLink to="/skopkriteria" className="sub-nav-link">
-            Skop Kriteria Ketidakpatuhan
+          <NavLink to="/skop-kriteria" className="sub-nav-link">
+            Skop Kriteria
           </NavLink>
         </li>
         <li>
-          <NavLink to="/aktivitisemakan" className="sub-nav-link">
+          <NavLink to="/aktiviti-semakan" className="sub-nav-link">
             Aktiviti Semakan
           </NavLink>
         </li>
         <li>
-          <NavLink to="/kriteriaketidakpatuhan" className="sub-nav-link">
+          <NavLink to="/kriteria-ketidakpatuhan" className="sub-nav-link">
             Kriteria Ketidakpatuhan
           </NavLink>
         </li>

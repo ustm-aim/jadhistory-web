@@ -1,22 +1,17 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Table, Row, Col, Form, Button, Container } from "react-bootstrap";
+import { Row, Col, Form, Button, Container } from "react-bootstrap";
+import TableComponent from "../../components/TableComponent";
 import ExportButton from "../../components/functional buttons/ExportBtn";
 import ImportButton from "../../components/functional buttons/ImportBtn";
-import useRepotIndividuStore from "../../store/repot-individu-store";
-import Pagination from "../../components/page layout/Pagination";
-import "../../assets/styles/styles_repot_individu.css";
-import {
-  useReactTable,
-  getCoreRowModel,
-  flexRender,
-  getPaginationRowModel,
-  getSortedRowModel,
-} from "@tanstack/react-table";
+import useLaporanIndividuStore from "../../store/laporan-individu-store";
+import "../../assets/styles/styles_laporan_individu.css";
+import * as FileSaver from "file-saver";
+import * as Papa from "papaparse";
 
-function SearchResultUntukRepotIndividu({ searchResults }) {
+function SearchResultUntukLaporanIndividu({ searchResults }) {
   const { maklumatKakitangan, senaraiKetidakpatuhanKakitangan } = searchResults;
-  const { handleDeleteRepotIndividu } = useRepotIndividuStore();
+  const { handleDeleteLaporanIndividu } = useLaporanIndividuStore();
 
   const data = useMemo(
     () => senaraiKetidakpatuhanKakitangan,
@@ -38,7 +33,7 @@ function SearchResultUntukRepotIndividu({ searchResults }) {
         accessorKey: "kesalahanBerulang",
       },
       {
-        header: "Tarikh Audit",
+        header: "Tarikh Mesyuarat Penutup",
         accessorKey: "tarikhAudit",
       },
       {
@@ -94,7 +89,7 @@ function SearchResultUntukRepotIndividu({ searchResults }) {
         cell: ({ row }) => (
           <>
             <Link
-              to="/editketidakpatuhan"
+              to="/edit-ketidakpatuhan"
               state={{
                 id: maklumatKakitangan.id,
                 namaKakitangan: maklumatKakitangan.namaKakitangan,
@@ -105,7 +100,7 @@ function SearchResultUntukRepotIndividu({ searchResults }) {
               <Button className="edit-ketidakpatuhan-btn">Edit</Button>
             </Link>
             <Button
-              onClick={() => handleDeleteRepotIndividu(row.original.id)}
+              onClick={() => handleDeleteLaporanIndividu(row.original.id)}
               className="delete-btn"
             >
               Padam
@@ -115,7 +110,7 @@ function SearchResultUntukRepotIndividu({ searchResults }) {
       },
     ],
     [
-      handleDeleteRepotIndividu,
+      handleDeleteLaporanIndividu,
       maklumatKakitangan.id,
       maklumatKakitangan.namaKakitangan,
       maklumatKakitangan.idKakitangan,
@@ -125,16 +120,38 @@ function SearchResultUntukRepotIndividu({ searchResults }) {
   // SORTING AND FILTERING
   const [sorting, setSorting] = useState([]);
 
-  // TABLE DECLARATION
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    state: { sorting: sorting  },
-    onSortingChange: setSorting,
-  });
+  // HANDLE EXPORT UNIT
+  const handleExportReportIndividu = () => {
+    // PREPARE CSV DATA
+    const csvData = data.map((reportIndividu, index) => ({
+      Bil: index + 1,
+      Risiko: reportIndividu.tahapRisikoAudit,
+      "Kesalahan Berulang": reportIndividu.kesalahanBerulang,
+      "Tarikh Mesyuarat Penutup": reportIndividu.tarikhAudit,
+      Wilayah: reportIndividu.wilayah?.namaWilayah || "",
+      Cawangan: reportIndividu.cawangan?.namaCawangan || "",
+      Jawatan: reportIndividu.jawatanKakitangan,
+      Bahagian: reportIndividu.bahagian?.namaBahagian || "",
+      Jabatan: reportIndividu.jabatan?.namaJabatan || "",
+      Unit: reportIndividu.unit?.namaUnit || "",
+      "Jenis Audit": reportIndividu.jenis_audit?.namaJenisAudit || "",
+      "Skop Semakan": reportIndividu.skop_semakan?.namaSkopSemakan || "",
+      "Skop Kriteria": reportIndividu.skop_kriteria?.namaSkopKriteria || "",
+      "Aktiviti Semakan":
+        reportIndividu.aktiviti_semakan?.namaAktivitiSemakan || "",
+      "Kriteria Ketidakpatuhan":
+        reportIndividu.kriteria_ketidakpatuhan?.namaKriteriaKetidakpatuhan ||
+        "",
+      Catatan: reportIndividu.catatanAudit,
+    }));
+
+    // CONVERT TO CSV FORMAT
+    const csv = Papa.unparse(csvData);
+
+    // CREATE A BLOB & SAVE AS CSV
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    FileSaver.saveAs(blob, "SENARAI KETIDAKPATUHAN KAKITANGAN.csv");
+  };
 
   return (
     <>
@@ -173,17 +190,17 @@ function SearchResultUntukRepotIndividu({ searchResults }) {
       </div>
       {/* BAHAGIAN JADUAL AUDIT KETIDAKPATUHAN KAKITANGAN */}
       <Container fluid>
-        <div className="repot-table">
+        <div className="laporan-individu-table">
           <Row>
             <Col md={8}>
-              <h3 className="repot-table-title">
-                Senarai Ketidakpatuhan Kakitangan
+              <h3 className="laporan-individu-table-title">
+                Senarai Laporan Ketidakpatuhan Kakitangan
               </h3>
             </Col>
             <Col md={4}>
               {/* ACTION: TAMBAH KETIDAKPATUHAN KAKITANGAN */}
               <Link
-                to="/tambahketidakpatuhan"
+                to="/tambah-ketidakpatuhan"
                 state={{
                   id: maklumatKakitangan.id,
                   namaKakitangan: maklumatKakitangan.namaKakitangan,
@@ -200,54 +217,17 @@ function SearchResultUntukRepotIndividu({ searchResults }) {
         <hr />
         <div>
           {/* JADUAL AUDIT KETIDAKPATUHAN KAKITANGAN */}
-          <Table responsive>
-            <thead>
-              {table.getHeaderGroups().map((headerGroup) => (
-                <tr key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
-                    <th
-                      key={header.id}
-                      onClick={header.column.getToggleSortingHandler()}
-                    >
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
-                      {
-                        { asc: " 🔼", desc: " 🔽" }[
-                          header.column.getIsSorted() ?? null
-                        ]
-                      }
-                    </th>
-                  ))}
-                </tr>
-              ))}
-            </thead>
-            <tbody>
-              {table.getRowModel().rows.map((row) => (
-                <tr key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </div>
-
-        {/* PAGINATION */}
-        <div className="pagination">
-          <Pagination table={table}/> 
+          <TableComponent
+            data={data}
+            columns={columns}
+            sorting={sorting}
+            setSorting={setSorting}
+          />
         </div>
 
         {/* IMPORT DAN EKSPORT */}
         <div className="functional-btns-container">
-          <ExportButton />
+          <ExportButton onClick={handleExportReportIndividu} />
           <ImportButton />
         </div>
       </Container>
@@ -255,4 +235,4 @@ function SearchResultUntukRepotIndividu({ searchResults }) {
   );
 }
 
-export default SearchResultUntukRepotIndividu;
+export default SearchResultUntukLaporanIndividu;

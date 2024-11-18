@@ -21,7 +21,7 @@ const UserIconMenu = ({ closeMobileNav }) => {
 
   const handleUserIconClick = () => {
     if (isMobileView) {
-      navigate("/profile");
+      navigate("/profil");
       closeMobileNav();
     } else {
       toggleMenu();
@@ -32,7 +32,7 @@ const UserIconMenu = ({ closeMobileNav }) => {
   const navigate = useNavigate();
 
   const ProfilePageButton = React.forwardRef(({ children, onClick }, ref) => (
-    <Link to="/profile" ref={ref}>
+    <Link to="/profil" ref={ref}>
       <button
         className="btn-update-profile"
         onClick={(e) => {

@@ -57,11 +57,17 @@ function NavBar() {
             <Image
               src={aimLogo}
               alt="logo-aim"
-              height={40}
+              height={isMobile ? 25 : 40}
               className="d-inline-block align-top"
             />
             {""}
-            <h5 className="navbar-title">Jabatan Audit Dalaman</h5>
+            <h5 className="navbar-title"
+              style={{
+                marginTop: isMobile ? "5px" : "8px", 
+              }}
+            >
+              {isMobile ? "JAD" : "Jabatan Audit Dalaman"}
+            </h5>
           </Navbar.Brand>
           <Navbar.Toggle
             aria-controls="basic-navbar-nav"

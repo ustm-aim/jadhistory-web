@@ -3,7 +3,7 @@ import { Container, Table, Form, Row, Col } from "react-bootstrap";
 import ExportButton from "../../components/functional buttons/ExportBtn";
 import ImportButton from "../../components/functional buttons/ImportBtn";
 import Pagination from "../../components/page layout/Pagination";
-import useLaporanStore from "../../store/laporan-store";
+import useLaporanKumulatifStore from "../../store/laporan-kumulatif-store";
 import {
   useReactTable,
   getCoreRowModel,
@@ -13,7 +13,9 @@ import {
   getFilteredRowModel,
 } from "@tanstack/react-table";
 import { rankItem } from "@tanstack/match-sorter-utils";
-import "../../assets/styles/styles_laporan.css";
+import "../../assets/styles/styles_laporan_kumulatif.css";
+import * as FileSaver from "file-saver";
+import * as Papa from "papaparse";
 
 // FILTER COMPONENTS TO ALLOW DIFFERENT WAYS OF FILTERING
 function Filter({ column }) {
@@ -31,10 +33,10 @@ function Filter({ column }) {
       onChange={(e) => column.setFilterValue(e.target.value)}
       value={columnFilterValue || ""}
     >
-      <option value="">Tiada Risiko</option>
-      <option value="BIASA">Biasa</option>
-      <option value="SERAH DOKUMEN">Serah Dokumen</option>
-      <option value="PENIPUAN">Penipuan</option>
+      <option value="">Pilih Risiko</option>
+      <option value="RENDAH">Rendah</option>
+      <option value="SEDERHANA">Sederhana</option>
+      <option value="TINGGI">Tinggi</option>
     </select>
   ) : (
     <input
@@ -47,9 +49,9 @@ function Filter({ column }) {
   );
 }
 
-function SearchResultLaporan() {
+function SearchResultLaporanKumulatif() {
   // USE OF LAPORAN STORE
-  const { audits, fetchAudits, columns } = useLaporanStore();
+  const { audits, fetchAudits, columns } = useLaporanKumulatifStore();
 
   // FETCH FROM STORE: AUDIT
   useEffect(() => {
@@ -57,8 +59,8 @@ function SearchResultLaporan() {
   }, [fetchAudits]);
 
   // FILTER BY START DATE AND END DATE
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
   const filteredData = useMemo(() => {
     return audits.filter((row) => {
@@ -95,34 +97,66 @@ function SearchResultLaporan() {
     },
   });
 
+  // HANDLE EXPORT LAPORAN
+  const handleExportLaporan = () => {
+    // PREPARE CSV DATA
+    const csvData = filteredData.map((laporan, index) => ({
+      Bil: index + 1,
+      "TARIKH MESYUARAT PENUTUP": laporan.tarikhAudit,
+      "TAHAP RISIKO": laporan.tahapRisikoAudit,
+      WILAYAH: laporan.wilayah?.namaWilayah,
+      CAWANGAN: laporan.cawangan?.namaCawangan,
+      "KESALAHAN BERULANG": laporan.kesalahanBerulang,
+      "JENIS AUDIT": laporan.jenis_audit?.namaJenisAudit,
+      "SKOP SEMAKAN": laporan.skop_semakan?.namaSkopSemakan,
+      "SKOP KRITERIA": laporan.skop_kriteria?.namaSkopKriteria,
+      "AKTIVITI SEMAKAN": laporan.aktiviti_semakan?.namaAktivitiSemakan,
+      "KRITERIA KETIDAKPATUHAN":
+        laporan.kriteria_ketidakpatuhan?.namaKriteriaKetidakpatuhan,
+      "ID KAKITANGAN": laporan.kakitangan?.idKakitangan,
+      "NAMA KAKITANGAN": laporan.kakitangan?.namaKakitangan,
+      "JAWATAN KAKITANGAN": laporan.jawatanKakitangan,
+      BAHAGIAN: laporan.bahagian?.namaBahagian,
+      JABATAN: laporan.jabatan?.namaJabatan,
+      UNIT: laporan.unit?.namaUnit,
+    }));
+
+    // CONVERT TO CSV FORMAT
+    const csv = Papa.unparse(csvData);
+
+    // CREATE A BLOB AND SAVE AS CSV
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    FileSaver.saveAs(blob, "LAPORAN KETIDAKPATUHAN.csv");
+  };
+
   return (
     <Container fluid>
-      <div className="laporan-search-container">
+      <div className="laporan-kumulatif-search-container">
         <Form>
           <Row>
             <Col xs={12} xl={6}>
-            <Form.Group>
-            <Form.Label className="laporan-filter-header">
-              Tarikh Mula
-            </Form.Label>
-            <Form.Control
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-            ></Form.Control>
-            </Form.Group>
+              <Form.Group>
+                <Form.Label className="laporan-kumulatif-filter-header">
+                  Tarikh Mula
+                </Form.Label>
+                <Form.Control
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                ></Form.Control>
+              </Form.Group>
             </Col>
             <Col xs={12} xl={6}>
-            <Form.Group>
-            <Form.Label className="laporan-filter-header">
-              Tarikh Tamat
-            </Form.Label>
-            <Form.Control
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-            ></Form.Control>
-            </Form.Group>
+              <Form.Group>
+                <Form.Label className="laporan-kumulatif-filter-header">
+                  Tarikh Tamat
+                </Form.Label>
+                <Form.Control
+                  type="date"
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                ></Form.Control>
+              </Form.Group>
             </Col>
           </Row>
         </Form>
@@ -195,11 +229,11 @@ function SearchResultLaporan() {
       </div>
 
       <div className="functional-btns-container">
-        <ExportButton />
+        <ExportButton onClick={handleExportLaporan} />
         <ImportButton />
       </div>
     </Container>
   );
 }
 
-export default SearchResultLaporan;
+export default SearchResultLaporanKumulatif;
