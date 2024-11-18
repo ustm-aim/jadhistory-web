@@ -111,7 +111,7 @@ function TambahKetidakpatuhan() {
     }
     displayWilayahs();
   }, [selectedWilayah, displayWilayahs, displayCawangans]);
-  
+
   useEffect(() => {
     // Fetch options based on `selectedBahagian`
     if (selectedBahagian) {
@@ -119,37 +119,40 @@ function TambahKetidakpatuhan() {
     }
     displayBahagians();
   }, [selectedBahagian, displayBahagians, displayJabatans]);
-  
+
   useEffect(() => {
     // Fetch options based on `selectedJabatan`
     if (selectedJabatan) {
       displayUnits(selectedJabatan);
     }
   }, [selectedJabatan, displayUnits]);
-  
+
+  // Fetch `JenisAudits` and `SkopSemakans` - These do not depend on user selections.
   useEffect(() => {
-    // Fetch options for `selectedSkopSemakan` and `selectedSkopKriteria`
     displayJenisAudits();
     displaySkopSemakans();
+  }, [displayJenisAudits, displaySkopSemakans]);
+
+  // Fetch `SkopKriterias` when `selectedSkopSemakan` changes.
+  useEffect(() => {
     if (selectedSkopSemakan) {
       displaySkopKriterias(selectedSkopSemakan);
     }
+  }, [selectedSkopSemakan, displaySkopKriterias]);
+
+  // Fetch `AktivitiSemakans` when `selectedSkopKriteria` changes.
+  useEffect(() => {
     if (selectedSkopKriteria) {
       displayAktivitiSemakans(selectedSkopKriteria);
     }
+  }, [selectedSkopKriteria, displayAktivitiSemakans]);
+
+  // Fetch `KriteriaKetidakpatuhans` when `selectedAktivitiSemakan` changes.
+  useEffect(() => {
     if (selectedAktivitiSemakan) {
       displayKriteriaKetidakpatuhans(selectedAktivitiSemakan);
     }
-  }, [
-    displayJenisAudits,
-    displaySkopSemakans,
-    selectedSkopSemakan,
-    displaySkopKriterias,
-    selectedSkopKriteria,
-    displayAktivitiSemakans,
-    selectedAktivitiSemakan,
-    displayKriteriaKetidakpatuhans,
-  ]);
+  }, [selectedAktivitiSemakan, displayKriteriaKetidakpatuhans]);
 
   return (
     <>
