@@ -64,7 +64,7 @@ function CreateKriteriaKetidakpatuhan({aktivitiSemakanOptions, onAddSuccess}) {
                   <>
                     <Form.Select aria-label="aktivitiSemakanSelect" onChange={onChange} value={value}>
                       <option value="">
-                        Pilih Skop Semakan
+                        Pilih Aktiviti Semakan
                       </option>
                       {aktivitiSemakanOptions.map((aktivitiSemakan) => (
                         <option key={aktivitiSemakan.value} value={aktivitiSemakan.value}>

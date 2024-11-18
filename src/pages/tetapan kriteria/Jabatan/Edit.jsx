@@ -50,7 +50,7 @@ function EditJabatan({jabatan, bahagianOptions, onUpdateSuccess}) {
         keyboard={false}
       >
         <Modal.Header closeButton>
-          <Modal.Title>Tambah Jabatan</Modal.Title>
+          <Modal.Title>Kemaskini Jabatan</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>

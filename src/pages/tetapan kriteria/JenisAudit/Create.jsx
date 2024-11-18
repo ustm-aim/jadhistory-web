@@ -63,7 +63,7 @@ function CreateJenisAudit({ onAddSuccess }) {
                     type="text"
                     onChange={onChange}
                     value={value}
-                    placeholder="Masukkan jenis audit baru"
+                    placeholder="Masukkan nama jenis audit"
                     autoFocus
                   />
                 )}

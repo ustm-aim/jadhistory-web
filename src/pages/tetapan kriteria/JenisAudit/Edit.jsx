@@ -44,7 +44,7 @@ function EditJenisAudit({jenisAudit, onUpdateSuccess }) {
         keyboard={false}
       >
         <Modal.Header closeButton>
-          <Modal.Title>Tambah Jenis Audit</Modal.Title>
+          <Modal.Title>Kemaskini Jenis Audit</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form onSubmit={handleSubmit(onSubmit)}>
