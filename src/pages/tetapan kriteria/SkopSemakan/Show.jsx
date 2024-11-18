@@ -102,7 +102,7 @@ function ShowSkopSemakanList() {
         {/* IMPORT AND EXPORT */}
         <div className="functional-btns-container">
           <ExportButton onClick={handleExportSkopSemakan} />
-          <ImportButton />
+          <ImportButton disabled={true} />
         </div>
       </Container>
     </>

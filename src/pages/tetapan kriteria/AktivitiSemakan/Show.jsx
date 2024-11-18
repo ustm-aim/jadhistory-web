@@ -107,10 +107,10 @@ function ShowAktivitiSemakanList() {
       <SearchAktivitiSemakan filterValue={filtering} onFilterChange={setFiltering} />
         <div className="table-section">
           <Row>
-            <div className="col-md-9">
+            <div className="col-md-8">
               <h3 className="table-title">Senarai Aktiviti Semakan</h3>
             </div>
-            <div className="col-md-3">
+            <div className="col-md-4">
               <CreateAktivitiSemakan skopKriteriaOptions={namaSkopKriteriaOptions} onAddSuccess={fetchAktivitiSemakans} />
             </div>
           </Row>
@@ -128,7 +128,7 @@ function ShowAktivitiSemakanList() {
         {/* IMPORT AND EXPORT */}
         <div className="functional-btns-container">
           <ExportButton onClick={handleExportAktivitiSemakan} />
-          <ImportButton />
+          <ImportButton disabled={true} />
         </div>
       </Container>
     </>

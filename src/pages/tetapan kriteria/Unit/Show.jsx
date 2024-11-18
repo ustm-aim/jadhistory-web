@@ -128,7 +128,7 @@ function ShowUnitList() {
         {/* IMPORT AND EXPORT */}
         <div className="functional-btns-container">
           <ExportButton onClick={handleExportUnit} />
-          <ImportButton />
+          <ImportButton disabled={true} />
         </div>
       </Container>
     </>

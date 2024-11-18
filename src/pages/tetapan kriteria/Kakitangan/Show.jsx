@@ -111,7 +111,7 @@ function ShowKakitanganList() {
       {/* IMPORT AND EXPORT */}
       <div className="functional-btns-container">
         <ExportButton onClick={handleExportKakitangan}/>
-        <ImportButton />
+        <ImportButton disabled={true} />
       </div>
     </Container>
   );

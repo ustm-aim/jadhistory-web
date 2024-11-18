@@ -128,7 +128,7 @@ function ShowCawanganList() {
         {/* IMPORT AND EXPORT */}
         <div className="functional-btns-container">
           <ExportButton onClick={handleExportCawangan} />
-          <ImportButton />
+          <ImportButton disabled={true} />
         </div>
       </Container>
     </>

@@ -125,7 +125,7 @@ function ShowSkopKriteriaList() {
         {/* IMPORT AND EXPORT */}
         <div className="functional-btns-container">
           <ExportButton onClick={handleExportSkopKriteria}/>
-          <ImportButton />
+          <ImportButton disabled={true} />
         </div>
       </Container>
     </>

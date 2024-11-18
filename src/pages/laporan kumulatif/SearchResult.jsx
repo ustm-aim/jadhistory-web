@@ -230,7 +230,7 @@ function SearchResultLaporanKumulatif() {
 
       <div className="functional-btns-container">
         <ExportButton onClick={handleExportLaporan} />
-        <ImportButton />
+        <ImportButton disabled={true} />
       </div>
     </Container>
   );

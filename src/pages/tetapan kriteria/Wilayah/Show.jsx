@@ -87,10 +87,10 @@ function ShowWilayahList() {
       <SearchWilayah filterValue={filtering} onFilterChange={setFiltering} />
       <div className="table-section">
         <Row>
-          <div className="col-md-10">
+          <div className="col-md-9">
             <h3 className="table-title">Senarai Wilayah</h3>
           </div>
-          <div className="col-md-2">
+          <div className="col-md-3">
             <CreateWilayah onAddSuccess={fetchWilayahs} />
           </div>
         </Row>
@@ -108,7 +108,7 @@ function ShowWilayahList() {
       {/* IMPORT AND EXPORT */}
       <div className="functional-btns-container">
         <ExportButton onClick={handleExportWilayah} />
-        <ImportButton />
+        <ImportButton disabled={true} />
       </div>
     </Container>
   );

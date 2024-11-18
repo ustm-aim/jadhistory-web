@@ -101,7 +101,7 @@ function ShowJenisAuditList() {
         {/* IMPORT AND EXPORT */}
         <div className="functional-btns-container">
           <ExportButton onClick={handleExportJenisAudit}/>
-          <ImportButton />
+          <ImportButton disabled={true} />
         </div>
       </Container>
     </>

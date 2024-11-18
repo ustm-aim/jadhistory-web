@@ -228,7 +228,7 @@ function SearchResultUntukLaporanIndividu({ searchResults }) {
         {/* IMPORT DAN EKSPORT */}
         <div className="functional-btns-container">
           <ExportButton onClick={handleExportReportIndividu} />
-          <ImportButton />
+          <ImportButton disabled={true} />
         </div>
       </Container>
     </>

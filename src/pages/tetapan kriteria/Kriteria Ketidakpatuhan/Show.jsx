@@ -134,7 +134,7 @@ function ShowKriteriaKetidakpatuhanList() {
         {/* IMPORT AND EXPORT */}
         <div className="functional-btns-container">
           <ExportButton onClick={handleExportKriteriaKetidakpatuhan}/>
-          <ImportButton />
+          <ImportButton disabled={true} />
         </div>
       </Container>
     </>

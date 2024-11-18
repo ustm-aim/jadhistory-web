@@ -100,10 +100,10 @@ function Show() {
       <SearchJabatan filterValue={filtering} onFilterChange={setFiltering} />
       <div className="table-section">
         <Row>
-          <div className="col-md-10">
+          <div className="col-md-9">
             <h3 className="table-title">Senarai Jabatan</h3>
           </div>
-          <div className="col-md-2">
+          <div className="col-md-3">
             <CreateJabatan bahagianOptions={namaBahagianOptions} onAddSuccess={fetchJabatans} />
           </div>
         </Row>
@@ -121,7 +121,7 @@ function Show() {
       {/* IMPORT AND EXPORT */}
       <div className="functional-btns-container">
         <ExportButton onClick={handleExportJabatan}/>
-        <ImportButton />
+        <ImportButton disabled={true} />
       </div>
     </Container>
   );
