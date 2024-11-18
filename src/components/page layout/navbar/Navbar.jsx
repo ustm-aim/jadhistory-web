@@ -58,7 +58,7 @@ function NavBar() {
               src={aimLogo}
               alt="logo-aim"
               height={isMobile ? 25 : 40}
-              className="d-inline-block align-top"
+              className="d-inline-block align-top logo-cursor"
             />
             {""}
             <h5 className="navbar-title"
