@@ -30,6 +30,7 @@ const ControlledInput = ({
     name === "idAuditor"
       ? { borderTopRightRadius: "5px", borderBottomRightRadius: "5px" }
       : {};
+      
 
   return (
     <Form.Group controlId={name} className="mb-3">
@@ -60,6 +61,7 @@ const ControlledInput = ({
 
 function SignIn() {
   // -------------------- FE ---------------------------
+  const [isDisabled, setIsDisabled] = useState(true); // Example: initially disabled
   // Forgot Password Modal
   const [showModal, setShowModal] = useState(false);
   // State to manage password visibility
@@ -72,16 +74,6 @@ function SignIn() {
   const closeModal = () => {
     setShowModal(false);
   };
-
-  // Form validation and submission
-  // const {
-  //   register,
-  //   formState: { errors },
-  //   handleSubmit,
-  // } = useForm();
-
-  // const [staffId,setstaffId]= useState("");
-  // const [staffPassword,setstaffPassword]= useState("");
 
   // -------------------- BE ---------------------------
   const navigate = useNavigate();
@@ -160,45 +152,18 @@ function SignIn() {
           handleToggle={() => setShowPassword(!showPassword)}
         />
 
-        {/* <Form.Group controlId="idAuditor" className="mb-3">
-          <Form.Label className="form-label">Id Kakitangan</Form.Label>
-          <Form.Control
-            type="text"
-            {...register("idAuditor", { required: true })}
-            aria-invalid={errors.idAuditor ? "true" : "false"}
-            placeholder="ID kakitangan anda"
-            onChange={(e) => setstaffId(e.target.value)}
-          />
-          {errors.idAuditor?.type === "required" && (
-            <p role="alert" className="error-message">
-              ID kakitangan diperlukan
-            </p>
-          )}
-        </Form.Group>
-
-        <Form.Group className="mb-3" controlId="kataLaluanAuditor">
-          <Form.Label className="form-label">Kata Laluan</Form.Label>
-          <Form.Control
-            type="password"
-            {...register("kataLaluanAuditor", { required: true, minLength: 8 })}
-            aria-invalid={errors.kataLaluanAuditor ? "true" : "false"}
-            placeholder="Kata laluan anda"
-            onChange={(e) => setstaffPassword(e.target.value)}
-          />
-          {errors.kataLaluanAuditor?.type === "required" && (
-            <p role="alert" className="error-message">
-              Kata laluan diperlukan
-            </p>
-          )}
-          {errors.kataLaluanAuditor?.type === "minLength" && (
-            <p role="alert" className="error-message">
-              Minima 8 karakter
-            </p>
-          )}
-        </Form.Group> */}
-
         <div className="forgot-password">
-          <Link to="" className="auth-link" onClick={openModal}>
+          <Link
+            to=""
+            className={`auth-link ${isDisabled ? "disabled" : ""}`}
+            onClick={(e) => {
+              if (isDisabled) {
+                e.preventDefault(); // Prevent the default click action
+                return;
+              }
+              openModal(); // Open modal only if not disabled
+            }}
+          >
             Lupa Kata Laluan?
           </Link>
           {showModal && <ForgotPasswordModal onClose={closeModal} />}

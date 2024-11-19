@@ -4,7 +4,7 @@ import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
 import "../../../assets/styles/styles_modal.css";
 
-function ForgotPasswordModal({ onClose }) {
+function ForgotPasswordModal({ onClose, disabled }) {
   const [step, setStep] = useState(1); // initialize to one as step begins at 1
   const [email, setEmail] = useState("");
   const [verificationCode, setVerificationCode] = useState("");
@@ -41,7 +41,7 @@ function ForgotPasswordModal({ onClose }) {
   };
 
   return (
-    <Modal show={true} onHide={onClose} centered>
+    <Modal show={true} onHide={onClose} disabled={disabled} centered>
       <Modal.Header closeButton>
         <Modal.Title>
           {step === 1 && "Verify Your Email"}
