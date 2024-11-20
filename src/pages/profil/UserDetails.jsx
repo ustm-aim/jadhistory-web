@@ -16,7 +16,7 @@ function UserDetails({ userInfo }) {
         <Col xs={12}>
           <Form.Group>
             <Form.Label>ID Kakitangan</Form.Label>
-            <Form.Control type="text" defaultValue={userInfo?.emelAuditor} disabled />
+            <Form.Control type="text" defaultValue={userInfo?.idAuditor} disabled />
           </Form.Group>
         </Col>
       </Row>
