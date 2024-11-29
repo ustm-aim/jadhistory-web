@@ -108,14 +108,14 @@ function SignIn() {
   };
 
   return (
-    <div className="pg-container">
+    <div className="pg-container mobile-signin-pg-container">
       <Form
         className="signin-container form-container"
         onSubmit={handleSubmit(handleSignIn)}
       >
         <div className="form-header">
           <img className="aim-logo" src={aimLogo} alt="aim-logo" />
-          <h1>Sistem Jabatan Audit Dalaman</h1>
+          <h1>Sistem Kesalahan Berulang</h1>
           <p>Masukkan maklumat log masuk anda</p>
         </div>
 
@@ -141,9 +141,9 @@ function SignIn() {
             },
             pattern: {
               value:
-                /^(?=.*[A-Za-z])(?=.*\d)(?=.*[\$@\$!%*?&])[A-Za-z\d\$@\$!%*?&]{8,}$/,
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&\.])[A-Za-z\d@$!%*?&\.]{8,}$/,
               message:
-                "Kata laluan mesti mengandungi sekurang-kurangnya satu huruf, satu nombor, dan satu simbol khas",
+                "Kata laluan mesti mengandungi sekurang-kurangnya satu huruf besar, satu huruf kecil, satu nombor, dan satu simbol khas.",
             },
           }}
           type={showPassword ? "text" : "password"}
