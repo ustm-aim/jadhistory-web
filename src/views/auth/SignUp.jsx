@@ -63,14 +63,15 @@ function SignUp() {
   };
 
   return (
-    <div className="pg-container">
+    <div className="pg-container mobile-signup-pg-container">
       <Form
         className="signup-form-container form-container"
         onSubmit={handleSubmit(handleSignUp)}
       >
         <div className="form-header">
           <img className="aim-logo" src={aimLogo} alt="aim-logo" />
-          <p>Isi ruangan di bawah untuk bina akaun baharu</p>
+          <h1>Sistem Kesalahan Berulang</h1>
+          <p>Mohon akses sistem dengan membina akaun baharu.</p>
         </div>
 
         <div>
@@ -91,7 +92,7 @@ function SignUp() {
 
           <div>
             <Row>
-              <Col xs={6}>
+              <Col xs={12} xl={6}>
                 <Form.Group className="mb-3" controlId="idAuditor">
                   <Form.Label className="form-label">Id Kakitangan</Form.Label>
                   <Form.Control
@@ -109,7 +110,7 @@ function SignUp() {
                   )}
                 </Form.Group>
               </Col>
-              <Col xs={6}>
+              <Col xs={12} xl={6}>
                 <Form.Group className="mb-3" controlId="emelAuditor">
                   <Form.Label className="form-label">
                     Emel Kakitangan
@@ -143,7 +144,7 @@ function SignUp() {
 
           <div className="mb-3">
             <Row>
-              <Col xs={6}>
+              <Col xs={12} xl={6}>
                 <Form.Group controlId="kataLaluanAuditor">
                   <Form.Label className="form-label">Kata Laluan</Form.Label>
                   <InputGroup>
@@ -191,7 +192,7 @@ function SignUp() {
                   )}
                 </Form.Group>
               </Col>
-              <Col xs={6}>
+              <Col xs={12} xl={6}>
                 <Form.Group controlId="kataLaluanAuditor_confirmation">
                   <Form.Label className="form-label">
                     Ulang Kata Laluan
