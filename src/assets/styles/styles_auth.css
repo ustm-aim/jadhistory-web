@@ -2,15 +2,17 @@
 /* *******FOR PAGE'S BACKGROUND****** */
 /* ********************************** */
 
-.pg-container {
-  background-image: url("../../assets/images/aim-background-img.png");
-  background-size: cover;
-  background-position: center center;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+@media (min-width:767px) {
+  .pg-container {
+    background-image: url("../../assets/images/aim-background-img.png");
+    background-size: cover;
+    background-position: center center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* ********************************** */
@@ -47,8 +49,8 @@
 }
 
 .signup-form-container {
-  padding: 30px 40px 10px; 
-  max-width: 400px;
+  padding: 25px 40px 10px; 
+  max-width: 500px;
   margin: 0 auto; 
 }
 
@@ -59,6 +61,32 @@
 
 .sign-up-show-password {
   background-color: #fff;
+}
+
+@media (max-width: 767px) {
+  .mobile-signin-pg-container {
+    background-image: url("../../assets/images/aim-background-img.png");
+    background-size: cover;
+    background-position: center center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-signup-pg-container {
+    background-color: #071b53; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .signup-form-container {
+    margin: 20px auto;
+    max-width: 400px;
+  }
 }
 
 /* ********************************** */

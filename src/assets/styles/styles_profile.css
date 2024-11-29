@@ -21,6 +21,14 @@
 /********************* TABS ***********************/
 /**************************************************/
 
+#profile-tabs-tab-change-password.nav-link, #profile-tabs-tab-user-details.nav-link {
+    color: #000;
+}
+
+#profile-tabs-tab-change-password.nav-link:hover, #profile-tabs-tab-user-details.nav-link:hover {
+    color: var(--darkblue);
+}
+
 .tabs-container {
     font-size: 14px;
     margin-top: 20px;
