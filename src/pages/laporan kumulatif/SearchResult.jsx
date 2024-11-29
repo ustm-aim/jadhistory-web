@@ -99,32 +99,37 @@ function SearchResultLaporanKumulatif() {
 
   // HANDLE EXPORT LAPORAN
   const handleExportLaporan = () => {
-    // PREPARE CSV DATA
-    const csvData = filteredData.map((laporan, index) => ({
-      Bil: index + 1,
-      "TARIKH MESYUARAT PENUTUP": laporan.tarikhAudit,
-      "TAHAP RISIKO": laporan.tahapRisikoAudit,
-      WILAYAH: laporan.wilayah?.namaWilayah,
-      CAWANGAN: laporan.cawangan?.namaCawangan,
-      "KESALAHAN BERULANG": laporan.kesalahanBerulang,
-      "JENIS AUDIT": laporan.jenis_audit?.namaJenisAudit,
-      "SKOP SEMAKAN": laporan.skop_semakan?.namaSkopSemakan,
-      "SKOP KRITERIA": laporan.skop_kriteria?.namaSkopKriteria,
-      "AKTIVITI SEMAKAN": laporan.aktiviti_semakan?.namaAktivitiSemakan,
-      "KRITERIA KETIDAKPATUHAN":
-        laporan.kriteria_ketidakpatuhan?.namaKriteriaKetidakpatuhan,
-      "ID KAKITANGAN": laporan.kakitangan?.idKakitangan,
-      "NAMA KAKITANGAN": laporan.kakitangan?.namaKakitangan,
-      "JAWATAN KAKITANGAN": laporan.jawatanKakitangan,
-      BAHAGIAN: laporan.bahagian?.namaBahagian,
-      JABATAN: laporan.jabatan?.namaJabatan,
-      UNIT: laporan.unit?.namaUnit,
-    }));
-
-    // CONVERT TO CSV FORMAT
+    // Get the filtered rows from react-table (with all applied filters)
+    const filteredRows = table.getFilteredRowModel().rows;
+  
+    // Map the filtered rows into the desired CSV format
+    const csvData = filteredRows.map((row, index) => {
+      const data = row.original; // Access the original data of the row
+      return {
+        Bil: index + 1,
+        "TARIKH MESYUARAT PENUTUP": data.tarikhAudit,
+        "TAHAP RISIKO": data.tahapRisikoAudit,
+        WILAYAH: data.wilayah?.namaWilayah,
+        CAWANGAN: data.cawangan?.namaCawangan,
+        "KESALAHAN BERULANG": data.kesalahanBerulang,
+        "JENIS AUDIT": data.jenis_audit?.namaJenisAudit,
+        "SKOP SEMAKAN": data.skop_semakan?.namaSkopSemakan,
+        "SKOP KRITERIA": data.skop_kriteria?.namaSkopKriteria,
+        "AKTIVITI SEMAKAN": data.aktiviti_semakan?.namaAktivitiSemakan,
+        "KRITERIA KETIDAKPATUHAN": data.kriteria_ketidakpatuhan?.namaKriteriaKetidakpatuhan,
+        "ID KAKITANGAN": data.kakitangan?.idKakitangan,
+        "NAMA KAKITANGAN": data.kakitangan?.namaKakitangan,
+        "JAWATAN KAKITANGAN": data.jawatanKakitangan,
+        BAHAGIAN: data.bahagian?.namaBahagian,
+        JABATAN: data.jabatan?.namaJabatan,
+        UNIT: data.unit?.namaUnit,
+      };
+    });
+  
+    // Convert the filtered data to CSV format using PapaParse
     const csv = Papa.unparse(csvData);
-
-    // CREATE A BLOB AND SAVE AS CSV
+  
+    // Create a Blob and trigger the download as a CSV file
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     FileSaver.saveAs(blob, "LAPORAN KETIDAKPATUHAN.csv");
   };
