@@ -20,6 +20,15 @@
   margin-bottom: 10px;
 }
 
+.limit-btn {
+  font-size: 0.75em;
+  font-weight: 700;
+  border-color: var(--edit_yellow);
+  background-color: var(--edit_yellow);
+  margin-right: 5px;
+  margin-bottom: 10px;
+}
+
 .btn:disabled {
   background-color: #929292;
   border-color: #929292;

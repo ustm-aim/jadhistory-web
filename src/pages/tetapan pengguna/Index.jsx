@@ -121,6 +121,7 @@ function IndexTetapanPengguna() {
           title: "Berjaya",
           text: response.data.success,
         });
+        fetchSenaraiPengguna();
       }
 
     } catch (error) {
@@ -254,7 +255,7 @@ function IndexTetapanPengguna() {
                       className="delete-btn"
                       onClick={() => handleDeleteUser(senaraiPenggunaData.id)}
                     >
-                      Padam Akses
+                      Padam Pengguna
                     </Button>
                   </td>
                 </tr>
