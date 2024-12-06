@@ -76,6 +76,10 @@ const useLaporanKumulatifStore = create((set) => ({
           header: "Unit",
           accessorKey: "unit.namaUnit",
         },
+        {
+          header: "Catatan",
+          accessorKey: "catatanAudit",
+        },
       ],
 
     // FETCH AUDITS FOR LAPORAN
