@@ -15,10 +15,14 @@ export default function VerifyEmail({ onClose, onSubmit, disabled }) {
         <Modal.Title>Sahkan Emel Kakitangan Anda</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>Isi ruangan di bawah dengan emel kakitangan yang anda gunakan sewaktu memohon akses sistem.</p>
+        <p>
+          Isi ruangan di bawah dengan emel kakitangan yang anda gunakan sewaktu
+          memohon akses sistem.
+        </p>
         <Form
           onSubmit={(e) => {
             e.preventDefault(); // Prevent default form submission
+            e.stopPropagation();
             handleSubmit(onSubmit)(e); // Use react-hook-form's submit handler
           }}
         >

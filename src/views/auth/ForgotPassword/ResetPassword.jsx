@@ -17,7 +17,13 @@ export default function ResetPassword({ onClose, onSubmit, disabled }) {
       </Modal.Header>
       <Modal.Body>
         <p>Isi ruangan di bawah dengan kata laluan anda yang baharu.</p>
-        <Form onSubmit={handleSubmit(onSubmit)}>
+        <Form
+          onSubmit={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            handleSubmit(onSubmit)(e);
+          }}
+        >
           <Row>
             <Col>
               <Form.Group>
@@ -29,8 +35,10 @@ export default function ResetPassword({ onClose, onSubmit, disabled }) {
                   rules={{
                     required: "Kata laluan baharu diperlukan",
                     pattern: {
-                      value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-                      message: "Kata laluan mesti mengandungi sekurang-kurangnya 8 aksara, huruf besar, huruf kecil, nombor, dan simbol.",
+                      value:
+                        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+                      message:
+                        "Kata laluan mesti mengandungi sekurang-kurangnya 8 aksara, huruf besar, huruf kecil, nombor, dan simbol.",
                     },
                   }}
                   render={({ field: { onChange, value } }) => (
@@ -44,7 +52,9 @@ export default function ResetPassword({ onClose, onSubmit, disabled }) {
                   )}
                 />
                 {errors.kataLaluanAuditor && (
-                  <p className="text-danger">{errors.kataLaluanAuditor.message}</p>
+                  <p className="text-danger">
+                    {errors.kataLaluanAuditor.message}
+                  </p>
                 )}
               </Form.Group>
             </Col>

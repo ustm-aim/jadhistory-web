@@ -16,8 +16,17 @@ export default function VerifyCode({ onClose, onSubmit, disabled }) {
         <Modal.Title>Masukkan Kod Pengesahan Yang Diterima</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>Isi ruangan di bawah dengan kod yang dinyatakan dalam emel yang baru dihantar ke emel kakitangan anda.</p>
-        <Form onSubmit={handleSubmit(onSubmit)}>
+        <p>
+          Isi ruangan di bawah dengan kod yang dinyatakan dalam emel yang baru
+          dihantar ke emel kakitangan anda.
+        </p>
+        <Form
+          onSubmit={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            handleSubmit(onSubmit)(e);
+          }}
+        >
           <Row>
             <Col>
               <Form.Group>
@@ -44,7 +53,9 @@ export default function VerifyCode({ onClose, onSubmit, disabled }) {
                   )}
                 />
                 {errors.verificationCode && (
-                  <p className="text-danger">{errors.verificationCode.message}</p>
+                  <p className="text-danger">
+                    {errors.verificationCode.message}
+                  </p>
                 )}
               </Form.Group>
             </Col>
