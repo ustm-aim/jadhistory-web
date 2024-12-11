@@ -3,7 +3,7 @@ import { useForm, Controller } from "react-hook-form";
 import { Modal, Button, Form, Row, Col } from "react-bootstrap";
 import "../../../assets/styles/styles_modal.css";
 
-export default function VerifyCode({ onClose, onSubmit, disabled }) {
+export default function VerifyCode({ onClose, onSubmit }) {
   const {
     handleSubmit,
     control,
@@ -13,17 +13,13 @@ export default function VerifyCode({ onClose, onSubmit, disabled }) {
   return (
     <Modal show={true} onHide={onClose} centered>
       <Modal.Header closeButton>
-        <Modal.Title>Masukkan Kod Pengesahan Yang Diterima</Modal.Title>
+        <Modal.Title>Verifikasi Kod Pengesahan</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>
-          Isi ruangan di bawah dengan kod yang dinyatakan dalam emel yang baru
-          dihantar ke emel kakitangan anda.
-        </p>
         <Form
           onSubmit={(e) => {
             e.preventDefault();
-            e.stopPropagation();
+            e.stopPropagation(); // Ensure login submit button doesn't execute when we click submit button in modal
             handleSubmit(onSubmit)(e);
           }}
         >
@@ -39,7 +35,7 @@ export default function VerifyCode({ onClose, onSubmit, disabled }) {
                     required: "Kod pengesahan diperlukan",
                     pattern: {
                       value: /^[0-9]{6}$/,
-                      message: "Sila masukkan kod pengesahan yang betul.",
+                      message: "Sila masukkan kod pengesahan yang betul",
                     },
                   }}
                   render={({ field: { onChange, value } }) => (
@@ -47,7 +43,7 @@ export default function VerifyCode({ onClose, onSubmit, disabled }) {
                       type="text"
                       onChange={onChange}
                       value={value}
-                      placeholder="Kod pengesahan sewaktu mohon akses."
+                      placeholder="Isi ruangan dengan kod pengesahan yang diterima di emel"
                       autoFocus
                     />
                   )}
@@ -60,14 +56,11 @@ export default function VerifyCode({ onClose, onSubmit, disabled }) {
               </Form.Group>
             </Col>
           </Row>
-          <Button
-            type="submit"
-            variant="primary"
-            disabled={disabled}
-            className="mt-3"
-          >
-            Sahkan Kod Verifikasi
-          </Button>
+          <div className="d-flex justify-content-end mt-3">
+            <Button type="submit" variant="primary">
+              Sahkan Kod
+            </Button>
+          </div>
         </Form>
       </Modal.Body>
     </Modal>

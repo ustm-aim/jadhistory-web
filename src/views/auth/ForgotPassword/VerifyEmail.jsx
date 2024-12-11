@@ -2,7 +2,7 @@ import React from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Modal, Button, Form, Row, Col } from "react-bootstrap";
 
-export default function VerifyEmail({ onClose, onSubmit, disabled }) {
+export default function VerifyEmail({ onClose, onSubmit }) {
   const {
     handleSubmit,
     control,
@@ -15,14 +15,10 @@ export default function VerifyEmail({ onClose, onSubmit, disabled }) {
         <Modal.Title>Sahkan Emel Kakitangan Anda</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>
-          Isi ruangan di bawah dengan emel kakitangan yang anda gunakan sewaktu
-          memohon akses sistem.
-        </p>
         <Form
           onSubmit={(e) => {
-            e.preventDefault(); // Prevent default form submission
-            e.stopPropagation();
+            e.preventDefault(); 
+            e.stopPropagation(); // Ensure login submit button doesn't execute when we click submit button in modal
             handleSubmit(onSubmit)(e); // Use react-hook-form's submit handler
           }}
         >
@@ -46,7 +42,7 @@ export default function VerifyEmail({ onClose, onSubmit, disabled }) {
                       type="email"
                       onChange={onChange}
                       value={value}
-                      placeholder="Emel kakitangan sewaktu mohon akses."
+                      placeholder="Isi ruangan dengan emel kakitangan sewaktu mohon akses"
                       autoFocus
                     />
                   )}
@@ -57,14 +53,11 @@ export default function VerifyEmail({ onClose, onSubmit, disabled }) {
               </Form.Group>
             </Col>
           </Row>
-          <Button
-            type="submit"
-            variant="primary"
-            disabled={disabled}
-            className="mt-3"
-          >
-            Sahkan Emel Kakitangan
-          </Button>
+          <div className="d-flex justify-content-end mt-3">
+            <Button type="submit" variant="primary">
+              Sahkan Emel
+            </Button>
+          </div>
         </Form>
       </Modal.Body>
     </Modal>

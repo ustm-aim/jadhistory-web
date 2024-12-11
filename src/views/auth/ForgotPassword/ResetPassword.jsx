@@ -3,7 +3,7 @@ import { useForm, Controller } from "react-hook-form";
 import { Modal, Button, Form, Row, Col } from "react-bootstrap";
 import "../../../assets/styles/styles_modal.css";
 
-export default function ResetPassword({ onClose, onSubmit, disabled }) {
+export default function ResetPassword({ onClose, onSubmit }) {
   const {
     handleSubmit,
     control,
@@ -16,11 +16,10 @@ export default function ResetPassword({ onClose, onSubmit, disabled }) {
         <Modal.Title>Set Semula Kata Laluan</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>Isi ruangan di bawah dengan kata laluan anda yang baharu.</p>
         <Form
           onSubmit={(e) => {
             e.preventDefault();
-            e.stopPropagation();
+            e.stopPropagation(); // Ensure login submit button doesn't execute when we click submit button in modal
             handleSubmit(onSubmit)(e);
           }}
         >
@@ -38,7 +37,7 @@ export default function ResetPassword({ onClose, onSubmit, disabled }) {
                       value:
                         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
                       message:
-                        "Kata laluan mesti mengandungi sekurang-kurangnya 8 aksara, huruf besar, huruf kecil, nombor, dan simbol.",
+                        "Kata laluan mesti mengandungi sekurang-kurangnya 8 aksara, huruf besar, huruf kecil, nombor, dan simbol unik",
                     },
                   }}
                   render={({ field: { onChange, value } }) => (
@@ -46,7 +45,7 @@ export default function ResetPassword({ onClose, onSubmit, disabled }) {
                       type="password"
                       onChange={onChange}
                       value={value}
-                      placeholder="Masukkan kata laluan baharu anda."
+                      placeholder="Isi ruangan dengan kata laluan baharu"
                       autoFocus
                     />
                   )}
@@ -59,14 +58,11 @@ export default function ResetPassword({ onClose, onSubmit, disabled }) {
               </Form.Group>
             </Col>
           </Row>
-          <Button
-            type="submit"
-            variant="primary"
-            disabled={disabled}
-            className="mt-3"
-          >
-            Set Semula Kata Laluan
-          </Button>
+          <div className="d-flex justify-content-end mt-3">
+            <Button type="submit" variant="primary">
+              Set Semula Kata Laluan
+            </Button>
+          </div>
         </Form>
       </Modal.Body>
     </Modal>

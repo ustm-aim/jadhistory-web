@@ -60,7 +60,6 @@ const ControlledInput = ({
 
 function SignIn() {
   // -------------------- FE ---------------------------
-  const [isDisabled, setIsDisabled] = useState(true); // Example: initially disabled
   // Forgot Password Modal
   const [showModal, setShowModal] = useState(false);
   // State to manage password visibility
