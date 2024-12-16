@@ -57,7 +57,7 @@ function ModalTerminateAccessSenaraiPengguna({ disableButtonSekat, userId, refet
   return (
     <>
       <Button
-        className="delete-btn"
+        className="limit-btn"
         onClick={handleShowModalTerminateAccessSenaraiPengguna}
         disabled={disableButtonSekat}
       >

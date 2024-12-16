@@ -18,6 +18,15 @@ function EditKetidakpatuhan() {
   } = useForm();
   const navigate = useNavigate();
 
+  const onSubmit = (data) => {
+    console.log('Clicked');
+    handleEditLaporanIndividu(data, audits.id);
+  };
+
+  const handleCancel = () => {
+    navigate(-1);
+  };
+
   const {
     wilayahOptions,
     displayWilayahs,
@@ -38,7 +47,6 @@ function EditKetidakpatuhan() {
 
     jenisAuditOptions,
     displayJenisAudits,
-
     skopSemakanOptions,
     displaySkopSemakans,
     skopKriteriaOptions,
@@ -73,7 +81,6 @@ function EditKetidakpatuhan() {
 
     jenisAuditOptions: state.jenisAuditOptions,
     displayJenisAudits: state.displayJenisAudits,
-
     skopSemakanOptions: state.skopSemakanOptions,
     displaySkopSemakans: state.displaySkopSemakans,
     skopKriteriaOptions: state.skopKriteriaOptions,
@@ -93,112 +100,154 @@ function EditKetidakpatuhan() {
       state.filterKriteriaKetidakpatuhansByAktivitiSemakan,
   }));
 
-  const onSubmit = (data) => {
-    handleEditLaporanIndividu(data, audits.id);
-  };
-
-  const handleCancel = () => {
-    navigate(-1);
-  };
-
   // Fetch initial display data
   useEffect(() => {
     displayWilayahs();
+    displayCawangans();
+
     displayBahagians();
+    displayJabatans();
+    displayUnits();
+
     displayJenisAudits();
     displaySkopSemakans();
+    displaySkopKriterias();
+    displayAktivitiSemakans();
+    displayKriteriaKetidakpatuhans();
   }, [
     displayWilayahs,
+    displayCawangans,
     displayBahagians,
+    displayJabatans,
+    displayUnits,
     displayJenisAudits,
     displaySkopSemakans,
+    displaySkopKriterias,
+    displayAktivitiSemakans,
+    displayKriteriaKetidakpatuhans,
   ]);
 
-  // Fetch dependent data when `audits` is provided
+  /* **
+
+    Fetch dependent data when `audits` is provided
+  
+  ** */
+  // Wilayah and Cawangan
+  useEffect(() => {
+    const fetchAndFilterCawangans = async () => {
+      if (audits?.wilayah?.id) {
+        console.log(
+          "Fetching and filtering cawangans for wilayahId:",
+          audits.wilayah.id
+        );
+        await displayCawangans(); // Fetch Cawangan data
+        filterCawangansByWilayah(audits.wilayah.id); // Filter based on Wilayah
+      }
+    };
+
+    fetchAndFilterCawangans();
+  }, [audits?.wilayah?.id, displayCawangans, filterCawangansByWilayah]);
+
+  // Bahagian, Jabatan and Unit
+  useEffect(() => {
+    const fetchAndFilterJabatans = async () => {
+      if (audits?.bahagian?.id) {
+        console.log(
+          "Fetching and filtering cawangans for bahagianId:",
+          audits.bahagian.id
+        );
+        await displayJabatans(); // Fetch Jabatan data
+        filterJabatansByBahagian(audits.bahagian.id); // Filter based on Wilayah
+      }
+    };
+
+    fetchAndFilterJabatans();
+  }, [audits?.bahagian?.id, displayJabatans, filterJabatansByBahagian]);
+
+  useEffect(() => {
+    const fetchAndFilterUnits = async () => {
+      if (audits?.jabatan?.id) {
+        console.log(
+          "Fetching and filtering cawangans for jabatanId:",
+          audits.jabatan.id
+        );
+        await displayUnits(); // Fetch Unit data
+        filterUnitsByJabatan(audits.jabatan.id); // Filter based on Wilayah
+      }
+    };
+
+    fetchAndFilterUnits();
+  }, [audits?.jabatan?.id, displayUnits, filterUnitsByJabatan]);
+
+  // Skop Semakan, Skop Kriteria, Aktiviti Semakan, Kriteria Ketidakpatuhan
+  useEffect(() => {
+    const fetchAndFilterSkopKriterias = async () => {
+      if (audits?.skop_semakan?.id) {
+        console.log(
+          "Fetching and filtering skopKriterias for skopSemakanId:",
+          audits.skop_semakan.id
+        );
+        await displaySkopKriterias(); // Fetch Cawangan data
+        filterSkopKriteriasBySkopSemakan(audits.skop_semakan.id); // Filter based on Wilayah
+      }
+    };
+
+    fetchAndFilterSkopKriterias();
+  }, [
+    audits?.skop_semakan?.id,
+    displaySkopKriterias,
+    filterSkopKriteriasBySkopSemakan,
+  ]);
+
+  useEffect(() => {
+    const fetchAndFilterAktivitiSemakans = async () => {
+      if (audits?.skop_kriteria?.id) {
+        console.log("Fetching and filtering aktivitiSemakans for skopKriteriaId:", audits.skop_kriteria.id);
+        await displayAktivitiSemakans(); // Fetch Cawangan data
+        filterAktivitiSemakansBySkopKriteria(audits.skop_kriteria.id); // Filter based on Wilayah
+      }
+    };
+
+    fetchAndFilterAktivitiSemakans();
+  }, [audits?.skop_kriteria?.id, displayAktivitiSemakans, filterAktivitiSemakansBySkopKriteria]);
+
+  useEffect(() => {
+    const fetchAndFilterKriteriaKetidakpatuhans = async () => {
+      if (audits?.aktiviti_semakan?.id) {
+        console.log("Fetching and filtering kriteriaKetidakpatuhans for aktivitiSemakanId:", audits.aktiviti_semakan.id);
+        await displayKriteriaKetidakpatuhans(); // Fetch Cawangan data
+        filterKriteriaKetidakpatuhansByAktivitiSemakan(audits.aktiviti_semakan.id); // Filter based on Wilayah
+      }
+    };
+
+    fetchAndFilterKriteriaKetidakpatuhans();
+  }, [audits?.aktiviti_semakan?.id, displayKriteriaKetidakpatuhans, filterKriteriaKetidakpatuhansByAktivitiSemakan]);
+
+  // Fetch dependent options for `Cawangans` when `audits.wilayah?.id` changes
   useEffect(() => {
     if (audits) {
-      // Set values for the fields
+      // Lokasi: Wilayah and Cawangan
       setValue("wilayahId", audits.wilayah?.id);
       setValue("cawanganId", audits.cawangan?.id);
+
+      // Maklumat Kakitangan Terperinci: Jawatan Kakitangan, Bahagian, Jabatan, Unit
+      setValue("jawatanKakitangan", audits.jawatanKakitangan);
       setValue("bahagianId", audits.bahagian?.id);
       setValue("jabatanId", audits.jabatan?.id);
       setValue("unitId", audits.unit?.id);
 
+      // Perincian Audit: Tarikh Audit, Jenis Audit, Skop Semakan, Skop Kriteria, Aktiviti Semakan, Kriteria Ketidakpatuhan, Tahap Risiko, Kesalahan Berulang, Catatan Audit
+      setValue("tarikhAudit", audits.tarikhAudit);
+      setValue("jenisAuditId", audits.jenis_audit?.id);
       setValue("skopSemakanId", audits.skop_semakan?.id);
       setValue("skopKriteriaId", audits.skop_kriteria?.id);
       setValue("aktivitiSemakanId", audits.aktiviti_semakan?.id);
       setValue("kriteriaKetidakpatuhanId", audits.kriteria_ketidakpatuhan?.id);
-
-      setValue("jenisAuditId", audits.jenis_audit?.id);
-      setValue("jawatanKakitangan", audits.jawatanKakitangan);
-      setValue("tarikhAudit", audits.tarikhAudit);
-      setValue("catatanAudit", audits.catatanAudit);
       setValue("tahapRisikoAudit", audits.tahapRisikoAudit);
       setValue("kesalahanBerulang", audits.kesalahanBerulang);
-
-      // Trigger dependent data fetching
-      filterCawangansByWilayah(audits.wilayah?.id);
-      filterJabatansByBahagian(audits.bahagian?.id);
-      filterUnitsByJabatan(audits.jabatan?.id);
-
-      filterSkopKriteriasBySkopSemakan(audits.skop_semakan?.id);
-      filterAktivitiSemakansBySkopKriteria(audits.skop_kriteria?.id);
-      filterKriteriaKetidakpatuhansByAktivitiSemakan(
-        audits.aktiviti_semakan?.id
-      );
+      setValue("catatanAudit", audits.catatanAudit);
     }
-  }, [
-    audits,
-    setValue,
-    filterCawangansByWilayah,
-    filterJabatansByBahagian,
-    filterUnitsByJabatan,
-    filterSkopKriteriasBySkopSemakan,
-    filterAktivitiSemakansBySkopKriteria,
-    filterKriteriaKetidakpatuhansByAktivitiSemakan,
-  ]);
-
-  // Fetch dependent options for `Cawangans` when `audits.wilayah?.id` changes
-  useEffect(() => {
-    if (audits?.wilayah?.id) {
-      displayCawangans(audits.wilayah.id);
-    }
-  }, [audits?.wilayah?.id, displayCawangans]);
-
-  // Fetch dependent options for `Jabatans` when `audits.bahagian?.id` changes
-  useEffect(() => {
-    if (audits?.bahagian?.id) {
-      displayJabatans(audits.bahagian.id);
-    }
-  }, [audits?.bahagian?.id, displayJabatans]);
-
-  // Fetch dependent options for `Units` when `audits.jabatan?.id` changes
-  useEffect(() => {
-    if (audits?.jabatan?.id) {
-      displayUnits(audits.jabatan.id);
-    }
-  }, [audits?.jabatan?.id, displayUnits]);
-
-  // Fetch dependent options for `SkopKriterias` when `audits.skop_semakan?.id` changes
-  useEffect(() => {
-    if (audits?.skop_semakan?.id) {
-      displaySkopKriterias(audits.skop_semakan.id);
-    }
-  }, [audits?.skop_semakan?.id, displaySkopKriterias]);
-
-  // Fetch dependent options for `AktivitiSemakans` when `audits.skop_kriteria?.id` changes
-  useEffect(() => {
-    if (audits?.skop_kriteria?.id) {
-      displayAktivitiSemakans(audits.skop_kriteria.id);
-    }
-  }, [audits?.skop_kriteria?.id, displayAktivitiSemakans]);
-
-  // Fetch dependent options for `KriteriaKetidakpatuhans` when `audits.aktiviti_semakan?.id` changes
-  useEffect(() => {
-    if (audits?.aktiviti_semakan?.id) {
-      displayKriteriaKetidakpatuhans(audits.aktiviti_semakan.id);
-    }
-  }, [audits?.aktiviti_semakan?.id, displayKriteriaKetidakpatuhans]);
+  }, [audits, setValue]);
 
   const handleWilayahChange = (e) => {
     const selectedWilayahId = e.target.value;
@@ -350,161 +399,158 @@ function EditKetidakpatuhan() {
                 </Col>
               </Row>
               <div className="maklumat-terperinci-container">
-                <h4>Maklumat Kakitangan Terperinci</h4>
-                <hr />
-                <div>
-                  <Row>
-                    <Col>
-                      <Form.Group>
-                        <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
-                        <Controller
-                          name="jawatanKakitangan"
-                          control={control}
-                          defaultValue=""
-                          rules={{
-                            required:
-                              "Sila sertakan jawatan kakitangan sewaktu diaudit",
-                          }}
-                          render={({ field }) => (
-                            <>
-                              <Form.Control
-                                type="text"
-                                placeholder="Jawatan kakitangan"
-                                {...field}
-                                isInvalid={!!errors.jawatanKakitangan}
-                              />
-                              <Form.Control.Feedback type="invalid">
-                                {errors.jawatanKakitangan &&
-                                  errors.jawatanKakitangan.message}
-                              </Form.Control.Feedback>
-                            </>
+            <h4>Maklumat Kakitangan Terperinci</h4>
+            <hr />
+            <div>
+              <Row>
+                <Col>
+                  <Form.Group>
+                    <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
+                    <Controller
+                      name="jawatanKakitangan"
+                      control={control}
+                      defaultValue=""
+                      rules={{
+                        required:
+                          "Sila sertakan jawatan kakitangan sewaktu diaudit",
+                      }}
+                      render={({ field }) => (
+                        <>
+                          <Form.Control
+                            type="text"
+                            placeholder="Jawatan kakitangan"
+                            {...field}
+                            isInvalid={!!errors.jawatanKakitangan}
+                          />
+                          <Form.Control.Feedback type="invalid">
+                            {errors.jawatanKakitangan &&
+                              errors.jawatanKakitangan.message}
+                          </Form.Control.Feedback>
+                        </>
+                      )}
+                    />
+                  </Form.Group>
+                </Col>
+                <Col>
+                  <Form.Group>
+                    <Form.Label>Bahagian</Form.Label>
+                    <Controller
+                      id="bahagianId"
+                      name="bahagianId"
+                      control={control}
+                      rules={{ required: "Sila pilih bahagian" }}
+                      render={({ field: { onChange, value } }) => (
+                        <>
+                          <Form.Select
+                            onChange={(e) => {
+                              onChange(e);
+                              handleBahagianChange(e);
+                            }}
+                            value={value}
+                          >
+                            <option value="">Pilih bahagian</option>
+                            {bahagianOptions
+                              .sort((a, b) =>
+                                a.namaBahagian.localeCompare(b.namaBahagian)
+                              )
+                              .map((bahagian) => (
+                                <option key={bahagian.id} value={bahagian.id}>
+                                  {bahagian.namaBahagian}
+                                </option>
+                              ))}
+                          </Form.Select>
+                          {errors.bahagianId && (
+                            <span className="error-message">
+                              {errors.bahagianId.message}
+                            </span>
                           )}
-                        />
-                      </Form.Group>
-                    </Col>
-                    <Col>
-                      <Form.Group>
-                        <Form.Label>Bahagian</Form.Label>
-                        <Controller
-                          id="bahagianId"
-                          name="bahagianId"
-                          control={control}
-                          rules={{ required: "Sila pilih bahagian" }}
-                          render={({ field: { onChange, value } }) => (
-                            <>
-                              <Form.Select
-                                onChange={(e) => {
-                                  onChange(e);
-                                  handleBahagianChange(e);
-                                }}
-                                value={value}
-                              >
-                                <option value="">Pilih bahagian</option>
-                                {bahagianOptions
-                                  .sort((a, b) =>
-                                    a.namaBahagian.localeCompare(b.namaBahagian)
-                                  )
-                                  .map((bahagian) => (
-                                    <option
-                                      key={bahagian.id}
-                                      value={bahagian.id}
-                                    >
-                                      {bahagian.namaBahagian}
-                                    </option>
-                                  ))}
-                              </Form.Select>
-                              {errors.bahagianId && (
-                                <span className="error-message">
-                                  {errors.bahagianId.message}
-                                </span>
-                              )}
-                            </>
+                        </>
+                      )}
+                    />
+                  </Form.Group>
+                </Col>
+              </Row>
+              <Row>
+                <Col>
+                  <Form.Group>
+                    <Form.Label>Jabatan</Form.Label>
+                    <Controller
+                      id="jabatanId"
+                      name="jabatanId"
+                      control={control}
+                      rules={{ required: "Sila pilih jabatan" }}
+                      render={({ field: { onChange, value } }) => (
+                        <>
+                          <Form.Select
+                            onChange={(e) => {
+                              onChange(e);
+                              handleJabatanChange(e);
+                            }}
+                            value={value}
+                          >
+                            <option value="">Pilih jabatan</option>
+                            {filteredJabatanOptions
+                              .sort((a, b) =>
+                                a.namaJabatan.localeCompare(b.namaJabatan)
+                              )
+                              .map((jabatan) => (
+                                <option key={jabatan.id} value={jabatan.id}>
+                                  {jabatan.namaJabatan}
+                                </option>
+                              ))}
+                          </Form.Select>
+                          {errors.jabatanId && (
+                            <span className="error-message">
+                              {errors.jabatanId.message}
+                            </span>
                           )}
-                        />
-                      </Form.Group>
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col>
-                      <Form.Group>
-                        <Form.Label>Jabatan</Form.Label>
-                        <Controller
-                          id="jabatanId"
-                          name="jabatanId"
-                          control={control}
-                          rules={{ required: "Sila pilih jabatan" }}
-                          render={({ field: { onChange, value } }) => (
-                            <>
-                              <Form.Select
-                                onChange={(e) => {
-                                  onChange(e);
-                                  handleJabatanChange(e);
-                                }}
-                                value={value}
-                              >
-                                <option value="">Pilih jabatan</option>
-                                {filteredJabatanOptions
-                                  .sort((a, b) =>
-                                    a.namaJabatan.localeCompare(b.namaJabatan)
-                                  )
-                                  .map((jabatan) => (
-                                    <option key={jabatan.id} value={jabatan.id}>
-                                      {jabatan.namaJabatan}
-                                    </option>
-                                  ))}
-                              </Form.Select>
-                              {errors.jabatanId && (
-                                <span className="error-message">
-                                  {errors.jabatanId.message}
-                                </span>
-                              )}
-                            </>
+                        </>
+                      )}
+                    />
+                  </Form.Group>
+                </Col>
+                <Col>
+                  <Form.Group>
+                    <Form.Label>Unit</Form.Label>
+                    <Controller
+                      id="unitId"
+                      name="unitId"
+                      control={control}
+                      rules={{ required: "Sila pilih unit" }}
+                      render={({ field: { onChange, value } }) => (
+                        <>
+                          <Form.Select
+                            onChange={(e) => {
+                              onChange(e);
+                              setValue("unitId", e.target.value);
+                            }}
+                            value={value}
+                          >
+                            <option value="">Pilih unit</option>
+                            {filteredUnitOptions
+                              .sort((a, b) =>
+                                a.namaUnit.localeCompare(b.namaUnit)
+                              )
+                              .map((unit) => (
+                                <option key={unit.id} value={unit.id}>
+                                  {unit.namaUnit}
+                                </option>
+                              ))}
+                          </Form.Select>
+                          {errors.unitId && (
+                            <span className="error-message">
+                              {errors.unitId.message}
+                            </span>
                           )}
-                        />
-                      </Form.Group>
-                    </Col>
-                    <Col>
-                      <Form.Group>
-                        <Form.Label>Unit</Form.Label>
-                        <Controller
-                          id="unitId"
-                          name="unitId"
-                          control={control}
-                          rules={{ required: "Sila pilih unit" }}
-                          render={({ field: { onChange, value } }) => (
-                            <>
-                              <Form.Select
-                                onChange={(e) => {
-                                  onChange(e);
-                                  setValue("unitId", e.target.value);
-                                }}
-                                value={value}
-                              >
-                                <option value="">Pilih unit</option>
-                                {filteredUnitOptions
-                                  .sort((a, b) =>
-                                    a.namaUnit.localeCompare(b.namaUnit)
-                                  )
-                                  .map((unit) => (
-                                    <option key={unit.id} value={unit.id}>
-                                      {unit.namaUnit}
-                                    </option>
-                                  ))}
-                              </Form.Select>
-                              {errors.unitId && (
-                                <span className="error-message">
-                                  {errors.unitId.message}
-                                </span>
-                              )}
-                            </>
-                          )}
-                        />
-                      </Form.Group>
-                    </Col>
-                  </Row>
-                </div>
-              </div>
-              <div className="audit-terperinci-container">
+                        </>
+                      )}
+                    />
+                  </Form.Group>
+                </Col>
+              </Row>
+            </div>
+          </div>
+          <div className="audit-terperinci-container">
                 <h4>Perincian Audit</h4>
                 <hr />
                 <div>
