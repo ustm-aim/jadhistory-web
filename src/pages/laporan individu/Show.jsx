@@ -119,6 +119,14 @@ function SearchResultUntukLaporanIndividu({ searchResults }) {
 
   // SORTING AND FILTERING
   const [sorting, setSorting] = useState([]);
+  const [filterValue, setFilterValue] = useState("");
+  const [filtering, setFiltering] = useState("");
+
+  // HANDLE FILTER CHANGE
+  const onFilterChange = (value) => {
+    setFilterValue(value); // UPDATE THE STATE
+    setFiltering(value); // UPDATE THE FILTERING PROP FOR TABLE COMPONENT
+  };
 
   // HANDLE EXPORT UNIT
   const handleExportReportIndividu = () => {
@@ -216,12 +224,30 @@ function SearchResultUntukLaporanIndividu({ searchResults }) {
         </div>
         <hr />
         <div>
+          <Container fluid className="search-bar-section mb-4">
+            <Form className="search-bar">
+              <Row>
+                <Form.Group className="col-md-12">
+                  <Form.Control
+                    type="text"
+                    placeholder="Carian melalui data ketidakpatuhan kakitangan . . ."
+                    value={filterValue}
+                    onChange={(e) => onFilterChange(e.target.value)}
+                  />
+                </Form.Group>
+              </Row>
+            </Form>
+          </Container>
+        </div>
+        <div>
           {/* JADUAL AUDIT KETIDAKPATUHAN KAKITANGAN */}
           <TableComponent
             data={data}
             columns={columns}
             sorting={sorting}
             setSorting={setSorting}
+            filtering={filtering}
+            setFiltering={setFiltering}
           />
         </div>
 
