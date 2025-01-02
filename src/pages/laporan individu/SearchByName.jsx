@@ -41,7 +41,7 @@ export default function SearchByName() {
     {
       header: "Tindakan",
       cell: ({ row }) => (
-        <Button onClick={() => handleView(row)}>Lihat</Button>
+        <Button className="view-btn" onClick={() => handleView(row)}>Lihat</Button>
       ),
     },
   ]);

@@ -45,6 +45,15 @@
   text-transform: uppercase;
 }
 
+.view-btn {
+  font-size: 0.75em;
+  font-weight: 700;
+  border-color: var(--edit_yellow);
+  background-color: var(--edit_yellow);
+  margin-bottom: 10px;
+  margin-right: 5px;
+}
+
 /********************************************************/
 /********************** INDEX ***************************/
 /*******************SEARCH RESULT ***********************/

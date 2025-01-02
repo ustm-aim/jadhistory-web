@@ -278,9 +278,10 @@ export default function ShowByName() {
           <div className="functional-btns-container">
             <ExportButton onClick={handleExportReportIndividu} />
             <ImportButton disabled={true} />
+            <Button className="ms-1 functional-btn" onClick={() => navigate(-1)}>Kembali</Button>
           </div>
         </Container>
-        <Button onClick={() => navigate(-1)}>Kembali</Button>
+        
       </div>
     </>
   );
