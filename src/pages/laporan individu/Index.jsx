@@ -1,5 +1,6 @@
 import React from "react";
 import SearchUntukLaporanIndividu from "./Search";
+import SearchByName from "./SearchByName";
 import "../../assets/styles/styles_laporan_individu.css";
 
 function LaporanIndividu() {
@@ -8,11 +9,12 @@ function LaporanIndividu() {
       <div className="page-title">
         <h2>Laporan Individu</h2>
         <hr />
-        <h3>Cari Laporan Individu Kakitangan</h3>
+        <h3>Carian Laporan Individu Kakitangan</h3>
       </div>
 
       <div className="page-content">
-        <SearchUntukLaporanIndividu />
+        <SearchByName/>
+        {/* <SearchUntukLaporanIndividu /> */}
       </div>
     </>
   );

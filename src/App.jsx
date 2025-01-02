@@ -8,7 +8,8 @@ import SignUp from "./views/auth/SignUp";
 import NotFound from "./pages/http request/NotFound";
 import Profile from "./pages/profil/Index";
 import Dashboard from "./pages/dashboard/Index";
-import LaporanIndividuIndividu from "./pages/laporan individu/Index";
+import LaporanIndividu from "./pages/laporan individu/Index";
+import ShowByName from "./pages/laporan individu/ShowByName";
 import TambahKetidakpatuhan from "./pages/laporan individu/TambahKetidakpatuhan";
 import EditKetidakpatuhan from "./pages/laporan individu/EditKetidakpatuhan";
 import LaporanKumulatif from "./pages/laporan kumulatif/Index";
@@ -41,7 +42,11 @@ function App() {
             <Route path="/profil" element={<Profile />} />
 
             {/* ROUTE PELAPORAN */}
-            <Route path="/laporan-individu" element={<LaporanIndividuIndividu />} />
+            <Route
+              path="/laporan-individu/hasil-carian"
+              element={<ShowByName />}
+            />
+            <Route path="/laporan-individu" element={<LaporanIndividu />} />
             <Route
               path="/tambah-ketidakpatuhan"
               element={<TambahKetidakpatuhan />}
@@ -61,7 +66,7 @@ function App() {
             />
             <Route path="/kakitangan" element={<IndexKakitangan />} />
             <Route path="/jenis-audit" element={<IndexJenisAudit />} />
-            <Route path="/aktiviti-semakan" element={<IndexAktivitSemakan />}/>
+            <Route path="/aktiviti-semakan" element={<IndexAktivitSemakan />} />
             <Route path="/skop-kriteria" element={<IndexSkopKriteria />} />
             <Route path="/skop-semakan" element={<IndexSkopSemakan />} />
 
@@ -75,7 +80,10 @@ function App() {
             <Route path="/cawangan" element={<IndexCawangan />} />
 
             {/*  TETAPAN PENGGUNA ROUTE */}
-            <Route path="/tetapan-pengguna" element={<IndexTetapanPengguna />} />
+            <Route
+              path="/tetapan-pengguna"
+              element={<IndexTetapanPengguna />}
+            />
             <Route path="/listStaff" element={<ListStaff />} />
           </Route>
 

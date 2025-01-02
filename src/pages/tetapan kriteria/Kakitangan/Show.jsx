@@ -5,7 +5,6 @@ import EditKakitangan from "./Edit";
 import SearchKakitangan from "./Search";
 import TableComponent from "../../../components/TableComponent";
 import showConfirmationDialog from "../showConfirmationDialog";
-import Pagination from "../../../components/page layout/Pagination";
 import ExportButton from "../../../components/functional buttons/ExportBtn";
 import ImportButton from "../../../components/functional buttons/ImportBtn";
 import useKakitanganStore from "../../../store/kakitangan-store";
