@@ -8,11 +8,13 @@ import Swal from "sweetalert2";
 export default function ResetPasswordIndex({ onClose }) {
   const [step, setStep] = useState("verifyEmail"); // Keeps track of the current step
   const [email, setEmail] = useState(""); // State to hold the email
+  const [resetToken, setResetToken] = useState(""); // State to hold the reset token
+  const [verificationCode, setVerificationCode] = useState("");
 
   const handleClose = () => {
     setStep("verifyEmail"); // reset the flow
     onClose();
-  }
+  };
 
   // Step 1: Handle email submission
   const handleEmailSubmit = async (data) => {
@@ -21,8 +23,8 @@ export default function ResetPasswordIndex({ onClose }) {
         emelAuditor: data.emelAuditor,
       });
 
-      // Store email in state after successful submission
-      setEmail(data.emelAuditor);
+      setEmail(data.emelAuditor); // Store email in state
+      setResetToken(response.data.resetToken); // Store reset token in state
 
       Swal.fire({
         title: "Berjaya",
@@ -31,8 +33,7 @@ export default function ResetPasswordIndex({ onClose }) {
         confirmButtonText: "Teruskan",
       });
 
-      // Move to the next step (verify code)
-      setStep("verifyCode");
+      setStep("verifyCode"); // Move to the next step
     } catch (error) {
       console.error("Error verifying email:", error.response?.data);
       Swal.fire({
@@ -47,8 +48,8 @@ export default function ResetPasswordIndex({ onClose }) {
   const handleCodeSubmit = async (data) => {
     try {
       const response = await axiosCustom.post("/auth/verify-reset-code", {
-        emelAuditor: data.emelAuditor, // Pass emelAuditor along with verification code
-        verificationCode: data.verificationCode,
+        emelAuditor: email, // Stored email
+        verificationCode: data.verificationCode, // User input
       });
 
       Swal.fire({
@@ -58,8 +59,11 @@ export default function ResetPasswordIndex({ onClose }) {
         confirmButtonText: "Teruskan",
       });
 
-      // Move to the next step (reset password)
-      setStep("resetPassword"); 
+      // Save the verification code to state
+      setVerificationCode(data.verificationCode);
+
+      // Move to the reset password step
+      setStep("resetPassword");
     } catch (error) {
       console.error("Error verifying code:", error.response?.data);
       Swal.fire({
@@ -71,10 +75,43 @@ export default function ResetPasswordIndex({ onClose }) {
   };
 
   // Step 3: Handle password reset
-  const handlePasswordSubmit = (data) => {
-    console.log("Password submitted:", data);
-    alert("Password reset successfully!");
-    setStep(""); // Close all modals or reset the flow
+  const resetPassword = async (data) => {
+    try {
+      console.log("Payload:", {
+        emelAuditor: email,
+        verificationCode: data.verificationCode,
+        resetToken: resetToken,
+        kataLaluanAuditorBaharu: data.kataLaluanAuditor,
+      });
+
+      const response = await axiosCustom.post(`/auth/forgot-password-reset`, {
+        emelAuditor: email,
+        verificationCode: data.verificationCode,
+        resetToken: resetToken,
+        kataLaluanAuditorBaharu: data.kataLaluanAuditor,
+      });
+
+      console.log("Response:", response);
+
+      if (response.status === 200) {
+        Swal.fire({
+          icon: "success",
+          title:
+            "Kata laluan berjaya diset semula. Log masuk dengan kata laluan baharu",
+          text: response.data.success,
+        });
+        onClose();
+      }
+    } catch (error) {
+      console.error("Error details:", error.response?.data);
+      Swal.fire({
+        icon: "error",
+        title: "Set semula kata laluan gagal",
+        text:
+          error.response?.data?.error ||
+          "Ralat tidak dijangka. Sila cuba semula.",
+      });
+    }
   };
 
   return (
@@ -86,12 +123,20 @@ export default function ResetPasswordIndex({ onClose }) {
         <VerifyCode
           onClose={handleClose}
           onSubmit={(data) => {
-            handleCodeSubmit({ ...data, emelAuditor: email }); // Pass email to the verify code function
+            handleCodeSubmit({ ...data, emelAuditor: email });
           }}
         />
       )}
       {step === "resetPassword" && (
-        <ResetPassword onClose={handleClose} onSubmit={handlePasswordSubmit} />
+        <ResetPassword
+          onClose={handleClose}
+          onSubmit={(data) =>
+            resetPassword({
+              verificationCode, // Use the stored verification code
+              kataLaluanAuditor: data.kataLaluanAuditor, // User input
+            })
+          }
+        />
       )}
     </>
   );
