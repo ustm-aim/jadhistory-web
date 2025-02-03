@@ -3,7 +3,7 @@ import { useForm, useController } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { Form, Button, InputGroup } from "react-bootstrap";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import ForgotPasswordModal from "./ForgotPassword/ForgotPasswordModal";
+import ResetPasswordIndex from "./ForgotPassword/Index";
 import aimLogo from "../../assets/images/aim-logo.svg";
 import "../../assets/styles/styles_auth.css";
 import { useNavigate } from "react-router-dom";
@@ -30,7 +30,6 @@ const ControlledInput = ({
     name === "idAuditor"
       ? { borderTopRightRadius: "5px", borderBottomRightRadius: "5px" }
       : {};
-      
 
   return (
     <Form.Group controlId={name} className="mb-3">
@@ -61,7 +60,6 @@ const ControlledInput = ({
 
 function SignIn() {
   // -------------------- FE ---------------------------
-  const [isDisabled, setIsDisabled] = useState(true); // Example: initially disabled
   // Forgot Password Modal
   const [showModal, setShowModal] = useState(false);
   // State to manage password visibility
@@ -153,20 +151,10 @@ function SignIn() {
         />
 
         <div className="forgot-password">
-          <Link
-            to=""
-            className={`auth-link ${isDisabled ? "disabled" : ""}`}
-            onClick={(e) => {
-              if (isDisabled) {
-                e.preventDefault(); // Prevent the default click action
-                return;
-              }
-              openModal(); // Open modal only if not disabled
-            }}
-          >
+          <Link to="" className="auth-link" onClick={openModal}>
             Lupa Kata Laluan?
           </Link>
-          {showModal && <ForgotPasswordModal onClose={closeModal} />}
+          {showModal && <ResetPasswordIndex onClose={closeModal} />}
         </div>
 
         <Button className="auth-btn" type="submit">
