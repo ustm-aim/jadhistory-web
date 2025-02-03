@@ -77,21 +77,12 @@ export default function ResetPasswordIndex({ onClose }) {
   // Step 3: Handle password reset
   const resetPassword = async (data) => {
     try {
-      console.log("Payload:", {
-        emelAuditor: email,
-        verificationCode: data.verificationCode,
-        resetToken: resetToken,
-        kataLaluanAuditorBaharu: data.kataLaluanAuditor,
-      });
-
       const response = await axiosCustom.post(`/auth/forgot-password-reset`, {
         emelAuditor: email,
         verificationCode: data.verificationCode,
         resetToken: resetToken,
         kataLaluanAuditorBaharu: data.kataLaluanAuditor,
       });
-
-      console.log("Response:", response);
 
       if (response.status === 200) {
         Swal.fire({
