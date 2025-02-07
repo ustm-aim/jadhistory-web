@@ -50,6 +50,11 @@ function SubSideBar() {
           </NavLink>
         </li>
         <li>
+          <NavLink to="/jawatan" className="sub-nav-link">
+            Jawatan
+          </NavLink>
+        </li>
+        <li>
           <NavLink to="/bahagian" className="sub-nav-link">
             Bahagian
           </NavLink>
@@ -110,6 +115,11 @@ function SubSideBar() {
         <li>
           <NavLink to="/cawangan" className="sub-nav-link">
             Cawangan
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/jawatan" className="sub-nav-link">
+            Jawatan
           </NavLink>
         </li>
         <li>

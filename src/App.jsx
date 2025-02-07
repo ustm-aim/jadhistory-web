@@ -15,6 +15,7 @@ import EditKetidakpatuhan from "./pages/laporan individu/EditKetidakpatuhan";
 import LaporanKumulatif from "./pages/laporan kumulatif/Index";
 import IndexKriteriaKetidakpatuhan from "./pages/tetapan kriteria/Kriteria Ketidakpatuhan/Index";
 import IndexKakitangan from "./pages/tetapan kriteria/Kakitangan/Index";
+import IndexJawatan from "./pages/tetapan kriteria/Jawatan/Index";
 import IndexJenisAudit from "./pages/tetapan kriteria/JenisAudit/Index";
 import IndexAktivitSemakan from "./pages/tetapan kriteria/AktivitiSemakan/Index";
 import IndexSkopKriteria from "./pages/tetapan kriteria/SkopKriteria/Index";
@@ -71,6 +72,7 @@ function App() {
             <Route path="/skop-semakan" element={<IndexSkopSemakan />} />
 
             {/* TETAPAN JAWATAN */}
+            <Route path="/jawatan" element={<IndexJawatan/>} />
             <Route path="/bahagian" element={<IndexBahagian />} />
             <Route path="/jabatan" element={<IndexJabatan />} />
             <Route path="/unit" element={<IndexUnit />} />
