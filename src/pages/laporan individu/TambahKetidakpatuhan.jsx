@@ -44,6 +44,8 @@ function TambahKetidakpatuhan() {
   const [selectedWilayah, setSelectedWilayah] = useState("");
   const [selectedCawangan, setSelectedCawangan] = useState("");
 
+  const [selectedJawatan, setSelectedJawatan] = useState("");
+
   const [selectedBahagian, setSelectedBahagian] = useState("");
   const [selectedJabatan, setSelectedJabatan] = useState("");
   const [selectedUnit, setSelectedUnit] = useState("");
@@ -61,6 +63,9 @@ function TambahKetidakpatuhan() {
     displayWilayahs,
     cawanganOptions,
     displayCawangans,
+
+    jawatanOptions,
+    displayJawatans,
 
     bahagianOptions,
     displayBahagians,
@@ -84,6 +89,9 @@ function TambahKetidakpatuhan() {
     displayWilayahs: state.displayWilayahs,
     cawanganOptions: state.cawanganOptions,
     displayCawangans: state.displayCawangans,
+
+    jawatanOptions: state.jawatanOptions,
+    displayJawatans: state.displayJawatans,
 
     bahagianOptions: state.bahagianOptions,
     displayBahagians: state.displayBahagians,
@@ -111,6 +119,14 @@ function TambahKetidakpatuhan() {
     }
     displayWilayahs();
   }, [selectedWilayah, displayWilayahs, displayCawangans]);
+
+  useEffect(() => {
+    // Fetch options based on `selectedJawatan`
+    if (selectedJawatan) {
+      displayJawatans(selectedJawatan);
+    }
+    displayJawatans();
+  }, [selectedJawatan, displayJawatans, displayJawatans]);
 
   useEffect(() => {
     // Fetch options based on `selectedBahagian`
@@ -280,31 +296,39 @@ function TambahKetidakpatuhan() {
                     <Col>
                       <Form.Group>
                         <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
-                        <Controller
-                          name="jawatanKakitangan"
-                          id="jawatanKakitangan"
-                          control={control}
-                          defaultValue=""
-                          rules={{
-                            required:
-                              "Sila sertakan jawatan kakitangan sewaktu diaudit",
-                          }}
-                          render={({ field: { onChange, value } }) => (
-                            <>
-                              <Form.Control
-                                type="text"
-                                onChange={onChange}
-                                value={value}
-                                placeholder="Jawatan kakitangan"
-                              />
-                              {errors.jawatanKakitangan && (
-                                <span className="error-message">
-                                  {errors.jawatanKakitangan.message}
-                                </span>
-                              )}
-                            </>
-                          )}
-                        />
+                          <Controller
+                            id="jawatanId"
+                            name="jawatanId"
+                            control={control}
+                            rules={{ required: "Sila pilih jawatan" }}
+                            render={({ field: { onChange, value } }) => (
+                              <>
+                                <Form.Select
+                                  onChange={(e) => {
+                                    onChange(e);
+                                    setSelectedJawatan(e.target.value);
+                                  }}
+                                  value={value}
+                                >
+                                  <option value="">Pilih jawatan</option>
+                                  {jawatanOptions
+                                    .sort((a, b) =>
+                                      a.namaJawatan.localeCompare(b.namaJawatan)
+                                    )
+                                    .map((jawatan) => (
+                                      <option key={jawatan.id} value={jawatan.id}>
+                                        {jawatan.namaJawatan}
+                                      </option>
+                                    ))}
+                                </Form.Select>
+                                {errors.jawatanId && (
+                                  <span className="error-message">
+                                    {errors.jawatanId.message}
+                                  </span>
+                                )}
+                              </>
+                            )}
+                          />
                       </Form.Group>
                     </Col>
                     <Col>

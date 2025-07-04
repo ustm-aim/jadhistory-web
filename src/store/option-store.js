@@ -6,6 +6,8 @@ export const useOptionStore = create((set) => ({
   cawanganOptions: [],
   filteredCawanganOptions: [],
 
+  jawatanOptions: [],
+
   bahagianOptions: [],
   jabatanOptions: [],
   unitOptions: [],
@@ -39,6 +41,12 @@ export const useOptionStore = create((set) => ({
       );
       return { filteredCawanganOptions: filtered };
     });
+  },
+  
+  // Jawatan
+  displayJawatans: async () => {
+    const response = await axiosCustom.get(`/option/get-jawatan`);
+    set({ jawatanOptions: response.data });
   },
 
   // Bahagian
