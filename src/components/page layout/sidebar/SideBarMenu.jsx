@@ -17,7 +17,7 @@ const SideBarMenu = [
   },
   {
     title: "Laporan Kumulatif",
-    path: "/laporan-kumulatif",
+    path: "/laporan-kesalahan-berulang",
     icon: (
       <FaChartLine
         size={15}
