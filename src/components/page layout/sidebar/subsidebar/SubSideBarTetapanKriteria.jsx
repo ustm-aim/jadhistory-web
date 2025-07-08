@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
-import "../../../assets/styles/styles_layout.css";
+import "../../../../assets/styles/styles_layout.css";
 
-function SubSideBar() {
+function SubSideBarTetapanKriteria() {
   // ------------- FE -----------------
   //  Handle sub-sidebar behaviour when on mobile screen
   const isMobile = window.innerWidth <= 768; // Set your mobile breakpoint
@@ -142,4 +142,4 @@ function SubSideBar() {
   );
 }
 
-export default SubSideBar;
+export default SubSideBarTetapanKriteria;
