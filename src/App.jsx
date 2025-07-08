@@ -12,7 +12,8 @@ import LaporanIndividu from "./pages/laporan individu/Index";
 import ShowByName from "./pages/laporan individu/ShowByName";
 import TambahKetidakpatuhan from "./pages/laporan individu/TambahKetidakpatuhan";
 import EditKetidakpatuhan from "./pages/laporan individu/EditKetidakpatuhan";
-import LaporanKumulatif from "./pages/laporan kumulatif/Index";
+import LaporanKesalahanBerulang from "./pages/laporan kumulatif/KesalahanBerulang/Index";
+import LaporanRisikoTinggi from "./pages/laporan kumulatif/RisikoTinggi/Index";
 import IndexKriteriaKetidakpatuhan from "./pages/tetapan kriteria/Kriteria Ketidakpatuhan/Index";
 import IndexKakitangan from "./pages/tetapan kriteria/Kakitangan/Index";
 import IndexJawatan from "./pages/tetapan kriteria/Jawatan/Index";
@@ -57,8 +58,15 @@ function App() {
               element={<EditKetidakpatuhan />}
             />
 
-            {/* ROUTE LAPORAN */}
-            <Route path="/laporan-kumulatif" element={<LaporanKumulatif />} />
+            {/* ROUTE LAPORAN KUMULATIF */}
+            <Route 
+              path="/laporan-kesalahan-berulang" 
+              element={<LaporanKesalahanBerulang />} 
+            />
+            <Route 
+              path="/laporan-risiko-tinggi" 
+              element={<LaporanRisikoTinggi />} 
+            />
 
             {/* TETAPAN SELENGGARA AUDIT */}
             <Route
