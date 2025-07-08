@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Container, Table, Form, Row, Col } from "react-bootstrap";
-import ExportButton from "../../components/functional buttons/ExportBtn";
-import ImportButton from "../../components/functional buttons/ImportBtn";
-import Pagination from "../../components/page layout/Pagination";
-import useLaporanKumulatifStore from "../../store/laporan-kumulatif-store";
+import ExportButton from "../../../components/functional buttons/ExportBtn";
+import ImportButton from "../../../components/functional buttons/ImportBtn";
+import Pagination from "../../../components/page layout/Pagination";
+import useLaporanKumulatifStore from "../../../store/laporan-kumulatif-store";
 import {
   useReactTable,
   getCoreRowModel,
@@ -13,7 +13,7 @@ import {
   getFilteredRowModel,
 } from "@tanstack/react-table";
 import { rankItem } from "@tanstack/match-sorter-utils";
-import "../../assets/styles/styles_laporan_kumulatif.css";
+import "../../../assets/styles/styles_laporan_kumulatif.css";
 import * as FileSaver from "file-saver";
 import * as Papa from "papaparse";
 
@@ -49,7 +49,7 @@ function Filter({ column }) {
   );
 }
 
-function SearchResultLaporanKumulatif() {
+function SearchResultLaporanKumulatifKesalahanBerulang() {
   // USE OF LAPORAN STORE
   const { audits, fetchAudits, columns } = useLaporanKumulatifStore();
 
@@ -241,4 +241,4 @@ function SearchResultLaporanKumulatif() {
   );
 }
 
-export default SearchResultLaporanKumulatif;
+export default SearchResultLaporanKumulatifKesalahanBerulang;
