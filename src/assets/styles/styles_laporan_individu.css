@@ -74,13 +74,13 @@
 }
 
 .to-page-tambah-ketidakpatuhan-btn {
-    width: 100%;
-    font-family: "Open Sans", sans-serif;
-    font-size: 1.25em;
-    font-weight: 700;
-    border-color: var(--darkblue);
-    background-color: var(--darkblue);
-    margin-bottom: 10px;
+  width: 100%;
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.25em;
+  font-weight: 700;
+  /* border-color: var(--darkblue);
+  background-color: var(--darkblue); */
+  /* margin-bottom: 10px; */
 }
 
 .edit-ketidakpatuhan-btn {

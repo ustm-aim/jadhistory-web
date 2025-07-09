@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
-import { Row, Col, Form, Button, Container } from "react-bootstrap";
+import { Row, Col, Form, Button, Container, Dropdown, DropdownButton } from "react-bootstrap";
 import TableComponent from "../../components/TableComponent";
 import ExportButton from "../../components/functional buttons/ExportBtn";
 import ImportButton from "../../components/functional buttons/ImportBtn";
@@ -198,6 +198,7 @@ export default function ShowByName() {
       <div className="page-title">
         <h2>Laporan Individu</h2>
         <hr />
+
         <h3>Carian Laporan Individu Kakitangan</h3>
       </div>
       <div className="page-content">
@@ -232,29 +233,49 @@ export default function ShowByName() {
 
         <Container fluid>
           <div className="laporan-individu-table">
-            <Row>
-              <Col md={8}>
+            <Row className="justify-content-between align-items-center">
+              <Col>
                 <h3 className="laporan-individu-table-title">
                   Senarai Laporan Ketidakpatuhan Kakitangan
                 </h3>
               </Col>
-              <Col md={4}>
-                <Link
-                  to="/tambah-ketidakpatuhan"
-                  state={{
-                    id: kakitangan.id,
-                    namaKakitangan: kakitangan.namaKakitangan,
-                    idKakitangan: kakitangan.idKakitangan,
-                  }}
+
+              <Col xs="auto" className="text-end">
+                <DropdownButton
+                  title="Tambah"
+                  variant="primary"
+                  align="end"
+                  className="to-page-tambah-ketidakpatuhan-btn"
                 >
-                  <Button className="to-page-tambah-ketidakpatuhan-btn">
+                  <Dropdown.Item
+                    as={Link}
+                    to="/tambah-ketidakpatuhan"
+                    state={{
+                      id: kakitangan.id,
+                      namaKakitangan: kakitangan.namaKakitangan,
+                      idKakitangan: kakitangan.idKakitangan,
+                    }}
+                  >
                     Tambah Ketidakpatuhan
-                  </Button>
-                </Link>
+                  </Dropdown.Item>
+
+                  <Dropdown.Item
+                    as={Link}
+                    to="/tambah-risiko-tinggi"
+                    state={{
+                      id: kakitangan.id,
+                      namaKakitangan: kakitangan.namaKakitangan,
+                      idKakitangan: kakitangan.idKakitangan,
+                    }}
+                  >
+                    Tambah Risiko Tinggi
+                  </Dropdown.Item>
+                </DropdownButton>
               </Col>
             </Row>
           </div>
           <hr />
+
           <Container fluid className="search-bar-section mb-4">
             <Form className="search-bar">
               <Row>
@@ -269,12 +290,14 @@ export default function ShowByName() {
               </Row>
             </Form>
           </Container>
+
           <TableComponent
             data={filteredData}
             columns={columns}
             sorting={sorting}
             setSorting={setSorting}
           />
+          
           <div className="functional-btns-container">
             <ExportButton onClick={handleExportReportIndividu} />
             <ImportButton disabled={true} />
