@@ -61,6 +61,7 @@ function TambahRisikoTinggi() {
   const {
     wilayahOptions,
     displayWilayahs,
+
     cawanganOptions,
     displayCawangans,
 
@@ -69,24 +70,31 @@ function TambahRisikoTinggi() {
 
     bahagianOptions,
     displayBahagians,
+
     jabatanOptions,
     displayJabatans,
+    
     unitOptions,
     displayUnits,
 
     jenisAuditOptions,
     displayJenisAudits,
+
     skopSemakanOptions,
     displaySkopSemakans,
+
     skopKriteriaOptions,
     displaySkopKriterias,
+
     aktivitiSemakanOptions,
     displayAktivitiSemakans,
+    
     kriteriaKetidakpatuhanOptions,
     displayKriteriaKetidakpatuhans,
   } = useOptionStore((state) => ({
     wilayahOptions: state.wilayahOptions,
     displayWilayahs: state.displayWilayahs,
+
     cawanganOptions: state.cawanganOptions,
     displayCawangans: state.displayCawangans,
 
@@ -95,19 +103,25 @@ function TambahRisikoTinggi() {
 
     bahagianOptions: state.bahagianOptions,
     displayBahagians: state.displayBahagians,
+
     jabatanOptions: state.jabatanOptions,
     displayJabatans: state.displayJabatans,
+
     unitOptions: state.unitOptions,
     displayUnits: state.displayUnits,
 
     jenisAuditOptions: state.jenisAuditOptions,
     displayJenisAudits: state.displayJenisAudits,
+
     skopSemakanOptions: state.skopSemakanOptions,
     displaySkopSemakans: state.displaySkopSemakans,
+
     skopKriteriaOptions: state.skopKriteriaOptions,
     displaySkopKriterias: state.displaySkopKriterias,
+
     aktivitiSemakanOptions: state.aktivitiSemakanOptions,
     displayAktivitiSemakans: state.displayAktivitiSemakans,
+
     kriteriaKetidakpatuhanOptions: state.kriteriaKetidakpatuhanOptions,
     displayKriteriaKetidakpatuhans: state.displayKriteriaKetidakpatuhans,
   }));
@@ -194,6 +208,7 @@ function TambahRisikoTinggi() {
                   </Form.Group>
                 </Col>
               </Row>
+
               <Row>
                 <Col xs={12}>
                   <Form.Group>
@@ -208,6 +223,7 @@ function TambahRisikoTinggi() {
           <div>
             <h4>Lokasi</h4>
             <hr />
+            
             <Form onSubmit={handleSubmit(onSubmit)} onReset={reset}>
               <Row>
                 <Col xs={12} xl={6}>
@@ -293,9 +309,11 @@ function TambahRisikoTinggi() {
                   </Form.Group>
                 </Col>
               </Row>
+
               <div className="maklumat-terperinci-container">
                 <h4>Maklumat Kakitangan Terperinci</h4>
                 <hr />
+
                 <div>
                   <Row>
                     <Col>
@@ -379,6 +397,7 @@ function TambahRisikoTinggi() {
                       </Form.Group>
                     </Col>
                   </Row>
+                  
                   <Row>
                     <Col>
                       <Form.Group>
@@ -469,6 +488,7 @@ function TambahRisikoTinggi() {
               <div className="audit-terperinci-container">
                 <h4>Perincian Audit</h4>
                 <hr />
+
                 <div>
                   <Row>
                     <Col>
@@ -611,10 +631,29 @@ function TambahRisikoTinggi() {
                       />
                     </Form.Group>
                   </Row>
+
+                  <Row>
+                    <Form.Group>
+                      <Form.Label>Notis Peringatan</Form.Label>
+                      <Controller
+                        name="notisPeringatan"
+                        control={control}
+                        defaultValue={null}
+                        render={({ field: { onChange } }) => (
+                          <Form.Control
+                            type="file"
+                            onChange={(e) => onChange(e.target.files[0])}
+                          />
+                        )}
+                      />
+                    </Form.Group>
+                  </Row>
+
                   <div className="tambah-ketidakpatuhan-actions">
                     <Button type="submit" className="tambah-ketidakpatuhan-btn">
                       Simpan
                     </Button>{" "}
+                    
                     <Button onClick={handleCancel} className="cancel-btn">
                       Kembali
                     </Button>{" "}
