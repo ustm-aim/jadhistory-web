@@ -3,7 +3,7 @@ import { Container, Table, Form, Row, Col } from "react-bootstrap";
 import ExportButton from "../../../components/functional buttons/ExportBtn";
 import ImportButton from "../../../components/functional buttons/ImportBtn";
 import Pagination from "../../../components/page layout/Pagination";
-import useLaporanKumulatifStore from "../../../store/laporan-kumulatif-store";
+import useLaporanKumulatifKesalahanBerulangStore from "../../../store/laporan-kumulatif-kesalahan-berulang-store";
 import {
   useReactTable,
   getCoreRowModel,
@@ -51,7 +51,7 @@ function Filter({ column }) {
 
 function SearchResultLaporanKumulatifKesalahanBerulang() {
   // USE OF LAPORAN STORE
-  const { audits, fetchAudits, columns } = useLaporanKumulatifStore();
+  const { audits, fetchAudits, columns } = useLaporanKumulatifKesalahanBerulangStore();
 
   // FETCH FROM STORE: AUDIT
   useEffect(() => {

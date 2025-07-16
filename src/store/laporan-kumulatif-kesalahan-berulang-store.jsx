@@ -1,7 +1,8 @@
 import { create } from "zustand";
 import axiosCustom from "../axios";
+import { FaFileDownload } from "react-icons/fa";
 
-const useLaporanKumulatifStore = create((set) => ({
+const useLaporanKumulatifKesalahanBerulangStore = create((set) => ({
     audits: [],
     columns: [
         {
@@ -80,6 +81,21 @@ const useLaporanKumulatifStore = create((set) => ({
           header: "Catatan",
           accessorKey: "catatanAudit",
         },
+        {
+          header: "Notis Peringatan",
+          cell: ({ row }) => (
+            <>
+              <a 
+                href="/files/12345_Notis_Peringatan.pdf" 
+                className="file-download-link d-inline-flex align-items-center gap-2"
+                download
+              >
+                <FaFileDownload size={35} />
+                12345_Notis Peringatan.pdf
+              </a>
+            </>
+          ),
+        },
       ],
 
     // FETCH AUDITS FOR LAPORAN
@@ -98,4 +114,4 @@ const useLaporanKumulatifStore = create((set) => ({
 
 }));
 
-export default useLaporanKumulatifStore;
+export default useLaporanKumulatifKesalahanBerulangStore;
