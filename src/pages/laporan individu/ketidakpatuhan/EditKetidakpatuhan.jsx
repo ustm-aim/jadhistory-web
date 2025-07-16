@@ -2,26 +2,32 @@ import { useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
-import "../../assets/styles/styles_laporan_individu.css";
-import { useOptionStore } from "../../store/option-store";
-import useLaporanIndividuStore from "../../store/laporan-individu-store";
+import "../../../assets/styles/styles_laporan_individu.css";
+import { useOptionStore } from "../../../store/option-store";
+import useLaporanIndividuStore from "../../../store/laporan-individu-store";
 
 function EditKetidakpatuhan() {
   const location = useLocation();
   const { namaKakitangan, idKakitangan, audits } = location.state || {};
+
+  // handle edit of ketidakpatuhan kakitangan
   const { handleEditLaporanIndividu } = useLaporanIndividuStore();
+
+  // Form validation
   const {
     handleSubmit,
     control,
     formState: { errors },
     setValue,
   } = useForm();
-  const navigate = useNavigate();
 
   const onSubmit = (data) => {
     console.log('Clicked');
     handleEditLaporanIndividu(data, audits.id);
   };
+
+  // Navigate to the previous page
+  const navigate = useNavigate();
 
   const handleCancel = () => {
     navigate(-1);
@@ -30,70 +36,100 @@ function EditKetidakpatuhan() {
   const {
     wilayahOptions,
     displayWilayahs,
+
     displayCawangans,
     filteredCawanganOptions,
     filterCawangansByWilayah,
 
+    jawatanOptions,
+    displayJawatans,
+
     bahagianOptions,
     displayBahagians,
+
     jabatanOptions,
     displayJabatans,
+
     unitOptions,
     displayUnits,
+
     filteredJabatanOptions,
     filterJabatansByBahagian,
+
     filteredUnitOptions,
     filterUnitsByJabatan,
 
     jenisAuditOptions,
     displayJenisAudits,
+
     skopSemakanOptions,
     displaySkopSemakans,
+
     skopKriteriaOptions,
     displaySkopKriterias,
+
     aktivitiSemakanOptions,
     displayAktivitiSemakans,
+
     kriteriaKetidakpatuhanOptions,
     displayKriteriaKetidakpatuhans,
+
     filteredSkopKriteriaOptions,
     filterSkopKriteriasBySkopSemakan,
+
     filteredAktivitiSemakanOptions,
     filterAktivitiSemakansBySkopKriteria,
+
     filteredKriteriaKetidakpatuhanOptions,
     filterKriteriaKetidakpatuhansByAktivitiSemakan,
   } = useOptionStore((state) => ({
     wilayahOptions: state.wilayahOptions,
     displayWilayahs: state.displayWilayahs,
+
     displayCawangans: state.displayCawangans,
     filteredCawanganOptions: state.filteredCawanganOptions,
     filterCawangansByWilayah: state.filterCawangansByWilayah,
 
+    jawatanOptions: state.jawatanOptions,
+    displayJawatans: state.displayJawatans,
+
     bahagianOptions: state.bahagianOptions,
     displayBahagians: state.displayBahagians,
+
     jabatanOptions: state.jabatanOptions,
     displayJabatans: state.displayJabatans,
+
     unitOptions: state.unitOptions,
     displayUnits: state.displayUnits,
+
     filteredJabatanOptions: state.filteredJabatanOptions,
     filterJabatansByBahagian: state.filterJabatansByBahagian,
+
     filteredUnitOptions: state.filteredUnitOptions,
     filterUnitsByJabatan: state.filterUnitsByJabatan,
 
     jenisAuditOptions: state.jenisAuditOptions,
     displayJenisAudits: state.displayJenisAudits,
+
     skopSemakanOptions: state.skopSemakanOptions,
     displaySkopSemakans: state.displaySkopSemakans,
+
     skopKriteriaOptions: state.skopKriteriaOptions,
     displaySkopKriterias: state.displaySkopKriterias,
+
     aktivitiSemakanOptions: state.aktivitiSemakanOptions,
     displayAktivitiSemakans: state.displayAktivitiSemakans,
+
     kriteriaKetidakpatuhanOptions: state.kriteriaKetidakpatuhanOptions,
     displayKriteriaKetidakpatuhans: state.displayKriteriaKetidakpatuhans,
+
     filteredSkopKriteriaOptions: state.filteredSkopKriteriaOptions,
     filterSkopKriteriasBySkopSemakan: state.filterSkopKriteriasBySkopSemakan,
+
     filteredAktivitiSemakanOptions: state.filteredAktivitiSemakanOptions,
     filterAktivitiSemakansBySkopKriteria:
       state.filterAktivitiSemakansBySkopKriteria,
+
     filteredKriteriaKetidakpatuhanOptions:
       state.filteredKriteriaKetidakpatuhanOptions,
     filterKriteriaKetidakpatuhansByAktivitiSemakan:
@@ -104,11 +140,10 @@ function EditKetidakpatuhan() {
   useEffect(() => {
     displayWilayahs();
     displayCawangans();
-
+    displayJawatans();
     displayBahagians();
     displayJabatans();
     displayUnits();
-
     displayJenisAudits();
     displaySkopSemakans();
     displaySkopKriterias();
@@ -117,6 +152,7 @@ function EditKetidakpatuhan() {
   }, [
     displayWilayahs,
     displayCawangans,
+    displayJawatans,
     displayBahagians,
     displayJabatans,
     displayUnits,
@@ -231,7 +267,8 @@ function EditKetidakpatuhan() {
       setValue("cawanganId", audits.cawangan?.id);
 
       // Maklumat Kakitangan Terperinci: Jawatan Kakitangan, Bahagian, Jabatan, Unit
-      setValue("jawatanKakitangan", audits.jawatanKakitangan);
+      setValue("jawatanId", audits.jawatan?.id);
+      // setValue("jawatanKakitangan", audits.jawatanKakitangan);
       setValue("bahagianId", audits.bahagian?.id);
       setValue("jabatanId", audits.jabatan?.id);
       setValue("unitId", audits.unit?.id);
@@ -290,13 +327,16 @@ function EditKetidakpatuhan() {
       <div className="page-title">
         <h2>Laporan Individu</h2>
         <hr />
+
         <h3>Edit Ketidakpatuhan Kakitangan</h3>
       </div>
+
       <div className="edit-ketidakpatuhan-form-container">
         <Container>
           <div>
             <h4>Maklumat Kakitangan</h4>
             <hr />
+
             <div className="kakitangan-info">
               <Row>
                 <Col xs={12}>
@@ -306,6 +346,7 @@ function EditKetidakpatuhan() {
                   </Form.Group>
                 </Col>
               </Row>
+
               <Row>
                 <Col xs={12}>
                   <Form.Group>
@@ -316,10 +357,12 @@ function EditKetidakpatuhan() {
               </Row>
             </div>
           </div>
-          <div>
-            <h4>Lokasi</h4>
-            <hr />
-            <Form onSubmit={handleSubmit(onSubmit)}>
+
+          <Form onSubmit={handleSubmit(onSubmit)}>
+            <div>
+              <h4>Lokasi</h4>
+              <hr />
+
               <Row>
                 <Col xs={12} xl={6}>
                   <Form.Group>
@@ -359,6 +402,7 @@ function EditKetidakpatuhan() {
                     />
                   </Form.Group>
                 </Col>
+
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Cawangan</Form.Label>
@@ -398,39 +442,57 @@ function EditKetidakpatuhan() {
                   </Form.Group>
                 </Col>
               </Row>
-              <div className="maklumat-terperinci-container">
-            <h4>Maklumat Kakitangan Terperinci</h4>
-            <hr />
-            <div>
+            </div>
+            
+            <div className="maklumat-terperinci-container">
+              <h4>Maklumat Kakitangan Terperinci</h4>
+              <hr />
+
               <Row>
                 <Col>
                   <Form.Group>
-                    <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
+                    <Form.Label>Jenis Kakitangan Waktu Audit</Form.Label>
                     <Controller
-                      name="jawatanKakitangan"
+                      id="jawatanId"
+                      name="jawatanId"
                       control={control}
-                      defaultValue=""
-                      rules={{
-                        required:
-                          "Sila sertakan jawatan kakitangan sewaktu diaudit",
-                      }}
-                      render={({ field }) => (
+                      rules={{ required: "Sila pilih jawatan" }}
+                      render={({ field: { onChange, value } }) => (
                         <>
-                          <Form.Control
-                            type="text"
-                            placeholder="Jawatan kakitangan"
-                            {...field}
-                            isInvalid={!!errors.jawatanKakitangan}
-                          />
-                          <Form.Control.Feedback type="invalid">
-                            {errors.jawatanKakitangan &&
-                              errors.jawatanKakitangan.message}
-                          </Form.Control.Feedback>
+                          <Form.Select
+                            onChange={(e) => {
+                              onChange(e);
+                              setValue("jawatanId", e.target.value);
+                            }}
+                            value={value}
+                          >
+                            <option value="">Pilih jenis jawatan</option>
+                            {jawatanOptions
+                              .sort((a, b) =>
+                                a.namaJawatan.localeCompare(
+                                  b.namaJawatan
+                                )
+                              )
+                              .map((jawatan) => (
+                                <option
+                                  key={jawatan.id}
+                                  value={jawatan.id}
+                                >
+                                  {jawatan.namaJawatan}
+                                </option>
+                              ))}
+                          </Form.Select>
+                          {errors.jawatanId && (
+                            <span className="error-message">
+                              {errors.jawatanId.message}
+                            </span>
+                          )}
                         </>
                       )}
                     />
                   </Form.Group>
                 </Col>
+
                 <Col>
                   <Form.Group>
                     <Form.Label>Bahagian</Form.Label>
@@ -470,6 +532,7 @@ function EditKetidakpatuhan() {
                   </Form.Group>
                 </Col>
               </Row>
+
               <Row>
                 <Col>
                   <Form.Group>
@@ -509,6 +572,7 @@ function EditKetidakpatuhan() {
                     />
                   </Form.Group>
                 </Col>
+
                 <Col>
                   <Form.Group>
                     <Form.Label>Unit</Form.Label>
@@ -549,403 +613,428 @@ function EditKetidakpatuhan() {
                 </Col>
               </Row>
             </div>
-          </div>
-          <div className="audit-terperinci-container">
-                <h4>Perincian Audit</h4>
-                <hr />
-                <div>
-                  <Row>
-                    <Col>
-                      <Form.Group>
-                        <Form.Label>Tarikh Mesyuarat Penutup</Form.Label>
-                        <Controller
-                          name="tarikhAudit"
-                          control={control}
-                          defaultValue=""
-                          rules={{
-                            required: "Sila sertakan tarikh mesyuarat penutup",
-                          }}
-                          render={({ field }) => (
-                            <>
-                              <Form.Control
-                                type="date"
-                                placeholder="Tarikh audit"
-                                {...field}
-                                isInvalid={!!errors.tarikhAudit}
-                              />
-                              <Form.Control.Feedback type="invalid">
-                                {errors.tarikhAudit &&
-                                  errors.tarikhAudit.message}
-                              </Form.Control.Feedback>
-                            </>
-                          )}
-                        />
-                      </Form.Group>
-                    </Col>
-                    <Col>
-                      <Form.Group>
-                        <Form.Label>Jenis Audit</Form.Label>
-                        <Controller
-                          id="jenisAuditId"
-                          name="jenisAuditId"
-                          control={control}
-                          rules={{ required: "Sila pilih jenisAudit" }}
-                          render={({ field: { onChange, value } }) => (
-                            <>
-                              <Form.Select
-                                onChange={(e) => {
-                                  onChange(e);
-                                  setValue("jenisAuditId", e.target.value);
-                                }}
-                                value={value}
-                              >
-                                <option value="">Pilih jenis audit</option>
-                                {jenisAuditOptions
-                                  .sort((a, b) =>
-                                    a.namaJenisAudit.localeCompare(
-                                      b.namaJenisAudit
-                                    )
-                                  )
-                                  .map((jenisAudit) => (
-                                    <option
-                                      key={jenisAudit.id}
-                                      value={jenisAudit.id}
-                                    >
-                                      {jenisAudit.namaJenisAudit}
-                                    </option>
-                                  ))}
-                              </Form.Select>
-                              {errors.jenisAuditId && (
-                                <span className="error-message">
-                                  {errors.jenisAuditId.message}
-                                </span>
-                              )}
-                            </>
-                          )}
-                        />
-                      </Form.Group>
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col>
-                      <Form.Group>
-                        <Form.Label>Skop Semakan</Form.Label>
-                        <Controller
-                          id="skopSemakanId"
-                          name="skopSemakanId"
-                          control={control}
-                          rules={{ required: "Sila pilih skop semakan" }}
-                          render={({ field: { onChange, value } }) => (
-                            <>
-                              <Form.Select
-                                onChange={(e) => {
-                                  onChange(e);
-                                  handleSkopSemakanChange(e);
-                                }}
-                                value={value}
-                              >
-                                <option value="">Pilih skop semakan</option>
-                                {skopSemakanOptions
-                                  .sort((a, b) =>
-                                    a.namaSkopSemakan.localeCompare(
-                                      b.namaSkopSemakan
-                                    )
-                                  )
-                                  .map((skopSemakan) => (
-                                    <option
-                                      key={skopSemakan.id}
-                                      value={skopSemakan.id}
-                                    >
-                                      {skopSemakan.namaSkopSemakan}
-                                    </option>
-                                  ))}
-                              </Form.Select>
-                              {errors.skopSemakanId && (
-                                <span className="error-message">
-                                  {errors.skopSemakanId.message}
-                                </span>
-                              )}
-                            </>
-                          )}
-                        />
-                      </Form.Group>
-                    </Col>
-                    <Col>
-                      <Form.Group>
-                        <Form.Label>Skop Kriteria Ketidakpatuhan</Form.Label>
-                        <Controller
-                          id="skopKriteriaId"
-                          name="skopKriteriaId"
-                          control={control}
-                          rules={{ required: "Sila pilih skop kriteria" }}
-                          render={({ field: { onChange, value } }) => (
-                            <>
-                              <Form.Select
-                                onChange={(e) => {
-                                  onChange(e);
-                                  handleSkopKriteriaChange(e);
-                                }}
-                                value={value}
-                              >
-                                <option value="">Pilih skop kriteria</option>
-                                {filteredSkopKriteriaOptions
-                                  .sort((a, b) =>
-                                    a.namaSkopKriteria.localeCompare(
-                                      b.namaSkopKriteria
-                                    )
-                                  )
-                                  .map((skopKriteria) => (
-                                    <option
-                                      key={skopKriteria.id}
-                                      value={skopKriteria.id}
-                                    >
-                                      {skopKriteria.namaSkopKriteria}
-                                    </option>
-                                  ))}
-                              </Form.Select>
-                              {errors.skopKriteriaId && (
-                                <span className="error-message">
-                                  {errors.skopKriteriaId.message}
-                                </span>
-                              )}
-                            </>
-                          )}
-                        />
-                      </Form.Group>
-                    </Col>
-                    <Row>
-                      <Form.Group>
-                        <Form.Label>Aktiviti Semakan</Form.Label>
-                        <Controller
-                          id="aktivitiSemakanId"
-                          name="aktivitiSemakanId"
-                          control={control}
-                          rules={{ required: "Sila pilih aktiviti semakan" }}
-                          render={({ field: { onChange, value } }) => (
-                            <>
-                              <Form.Select
-                                onChange={(e) => {
-                                  onChange(e);
-                                  handleAktivitiSemakanChange(e);
-                                }}
-                                value={value}
-                              >
-                                <option value="">Pilih aktiviti semakan</option>
-                                {filteredAktivitiSemakanOptions
-                                  .sort((a, b) =>
-                                    a.namaAktivitiSemakan.localeCompare(
-                                      b.namaAktivitiSemakan
-                                    )
-                                  )
-                                  .map((aktivitiSemakan) => (
-                                    <option
-                                      key={aktivitiSemakan.id}
-                                      value={aktivitiSemakan.id}
-                                    >
-                                      {aktivitiSemakan.namaAktivitiSemakan}
-                                    </option>
-                                  ))}
-                              </Form.Select>
-                              {errors.aktivitiSemakanId && (
-                                <span className="error-message">
-                                  {errors.aktivitiSemakanId.message}
-                                </span>
-                              )}
-                            </>
-                          )}
-                        />
-                      </Form.Group>
-                    </Row>
-                  </Row>
-                  <Row>
-                    <Form.Group>
-                      <Form.Label>Kriteria Ketidakpatuhan</Form.Label>
-                      <Controller
-                        id="kriteriaKetidakpatuhanId"
-                        name="kriteriaKetidakpatuhanId"
-                        control={control}
-                        rules={{
-                          required: "Sila pilih kriteria ketidakpatuhan",
-                        }}
-                        render={({ field: { onChange, value } }) => (
-                          <>
-                            <Form.Select
-                              onChange={(e) => {
-                                onChange(e);
-                                setValue(
-                                  "kriteriaKetidakpatuhanId",
-                                  e.target.value
-                                );
-                              }}
-                              value={value}
-                            >
-                              <option value="">
-                                Pilih kriteria ketidakpatuhan
-                              </option>
-                              {filteredKriteriaKetidakpatuhanOptions
-                                .sort((a, b) =>
-                                  a.namaKriteriaKetidakpatuhan.localeCompare(
-                                    b.namaKriteriaKetidakpatuhan
-                                  )
+
+            <div className="audit-terperinci-container">
+              <h4>Perincian Audit</h4>
+              <hr />
+
+              <Row>
+                <Col>
+                  <Form.Group>
+                    <Form.Label>Tarikh Mesyuarat Penutup</Form.Label>
+                    <Controller
+                      name="tarikhAudit"
+                      control={control}
+                      defaultValue=""
+                      rules={{
+                        required: "Sila sertakan tarikh mesyuarat penutup",
+                      }}
+                      render={({ field }) => (
+                        <>
+                          <Form.Control
+                            type="date"
+                            placeholder="Tarikh audit"
+                            {...field}
+                            isInvalid={!!errors.tarikhAudit}
+                          />
+                          <Form.Control.Feedback type="invalid">
+                            {errors.tarikhAudit &&
+                              errors.tarikhAudit.message}
+                          </Form.Control.Feedback>
+                        </>
+                      )}
+                    />
+                  </Form.Group>
+                </Col>
+                
+                <Col>
+                  <Form.Group>
+                    <Form.Label>Jenis Audit</Form.Label>
+                    <Controller
+                      id="jenisAuditId"
+                      name="jenisAuditId"
+                      control={control}
+                      rules={{ required: "Sila pilih jenisAudit" }}
+                      render={({ field: { onChange, value } }) => (
+                        <>
+                          <Form.Select
+                            onChange={(e) => {
+                              onChange(e);
+                              setValue("jenisAuditId", e.target.value);
+                            }}
+                            value={value}
+                          >
+                            <option value="">Pilih jenis audit</option>
+                            {jenisAuditOptions
+                              .sort((a, b) =>
+                                a.namaJenisAudit.localeCompare(
+                                  b.namaJenisAudit
                                 )
-                                .map((kriteriaKetidakpatuhan) => (
-                                  <option
-                                    key={kriteriaKetidakpatuhan.id}
-                                    value={kriteriaKetidakpatuhan.id}
-                                  >
-                                    {
-                                      kriteriaKetidakpatuhan.namaKriteriaKetidakpatuhan
-                                    }
-                                  </option>
-                                ))}
-                            </Form.Select>
-                            {errors.kriteriaKetidakpatuhanId && (
-                              <span className="error-message">
-                                {errors.kriteriaKetidakpatuhanId.message}
-                              </span>
-                            )}
-                          </>
+                              )
+                              .map((jenisAudit) => (
+                                <option
+                                  key={jenisAudit.id}
+                                  value={jenisAudit.id}
+                                >
+                                  {jenisAudit.namaJenisAudit}
+                                </option>
+                              ))}
+                          </Form.Select>
+                          {errors.jenisAuditId && (
+                            <span className="error-message">
+                              {errors.jenisAuditId.message}
+                            </span>
+                          )}
+                        </>
+                      )}
+                    />
+                  </Form.Group>
+                </Col>
+              </Row>
+
+              <Row>
+                <Col>
+                  <Form.Group>
+                    <Form.Label>Skop Semakan</Form.Label>
+                    <Controller
+                      id="skopSemakanId"
+                      name="skopSemakanId"
+                      control={control}
+                      rules={{ required: "Sila pilih skop semakan" }}
+                      render={({ field: { onChange, value } }) => (
+                        <>
+                          <Form.Select
+                            onChange={(e) => {
+                              onChange(e);
+                              handleSkopSemakanChange(e);
+                            }}
+                            value={value}
+                          >
+                            <option value="">Pilih skop semakan</option>
+                            {skopSemakanOptions
+                              .sort((a, b) =>
+                                a.namaSkopSemakan.localeCompare(
+                                  b.namaSkopSemakan
+                                )
+                              )
+                              .map((skopSemakan) => (
+                                <option
+                                  key={skopSemakan.id}
+                                  value={skopSemakan.id}
+                                >
+                                  {skopSemakan.namaSkopSemakan}
+                                </option>
+                              ))}
+                          </Form.Select>
+                          {errors.skopSemakanId && (
+                            <span className="error-message">
+                              {errors.skopSemakanId.message}
+                            </span>
+                          )}
+                        </>
+                      )}
+                    />
+                  </Form.Group>
+                </Col>
+
+                <Col>
+                  <Form.Group>
+                    <Form.Label>Skop Kriteria Ketidakpatuhan</Form.Label>
+                    <Controller
+                      id="skopKriteriaId"
+                      name="skopKriteriaId"
+                      control={control}
+                      rules={{ required: "Sila pilih skop kriteria" }}
+                      render={({ field: { onChange, value } }) => (
+                        <>
+                          <Form.Select
+                            onChange={(e) => {
+                              onChange(e);
+                              handleSkopKriteriaChange(e);
+                            }}
+                            value={value}
+                          >
+                            <option value="">Pilih skop kriteria</option>
+                            {filteredSkopKriteriaOptions
+                              .sort((a, b) =>
+                                a.namaSkopKriteria.localeCompare(
+                                  b.namaSkopKriteria
+                                )
+                              )
+                              .map((skopKriteria) => (
+                                <option
+                                  key={skopKriteria.id}
+                                  value={skopKriteria.id}
+                                >
+                                  {skopKriteria.namaSkopKriteria}
+                                </option>
+                              ))}
+                          </Form.Select>
+                          {errors.skopKriteriaId && (
+                            <span className="error-message">
+                              {errors.skopKriteriaId.message}
+                            </span>
+                          )}
+                        </>
+                      )}
+                    />
+                  </Form.Group>
+                </Col>
+              </Row>
+
+              <Row>
+                <Form.Group>
+                  <Form.Label>Aktiviti Semakan</Form.Label>
+                  <Controller
+                    id="aktivitiSemakanId"
+                    name="aktivitiSemakanId"
+                    control={control}
+                    rules={{ required: "Sila pilih aktiviti semakan" }}
+                    render={({ field: { onChange, value } }) => (
+                      <>
+                        <Form.Select
+                          onChange={(e) => {
+                            onChange(e);
+                            handleAktivitiSemakanChange(e);
+                          }}
+                          value={value}
+                        >
+                          <option value="">Pilih aktiviti semakan</option>
+                          {filteredAktivitiSemakanOptions
+                            .sort((a, b) =>
+                              a.namaAktivitiSemakan.localeCompare(
+                                b.namaAktivitiSemakan
+                              )
+                            )
+                            .map((aktivitiSemakan) => (
+                              <option
+                                key={aktivitiSemakan.id}
+                                value={aktivitiSemakan.id}
+                              >
+                                {aktivitiSemakan.namaAktivitiSemakan}
+                              </option>
+                            ))}
+                        </Form.Select>
+                        {errors.aktivitiSemakanId && (
+                          <span className="error-message">
+                            {errors.aktivitiSemakanId.message}
+                          </span>
                         )}
-                      />
-                    </Form.Group>
-                  </Row>
-                  <Row>
-                    <Form.Group>
-                      <Form.Label>Tahap Risiko</Form.Label>
-                      <div>
-                        <Row className="radio-edit-ketidakpatuhan">
-                          <Col>
-                            <Controller
-                              name="tahapRisikoAudit"
-                              control={control}
-                              rules={{ required: true }}
-                              render={({ field }) => (
-                                <Form.Check
-                                  {...field}
-                                  type="radio"
-                                  label="Tinggi"
-                                  value="TINGGI"
-                                  id="radioHigh"
-                                  checked={field.value === "TINGGI"}
-                                />
-                              )}
-                            />
-                          </Col>
-                          <Col>
-                            <Controller
-                              name="tahapRisikoAudit"
-                              control={control}
-                              rules={{ required: true }}
-                              render={({ field }) => (
-                                <Form.Check
-                                  {...field}
-                                  type="radio"
-                                  label="Sederhana"
-                                  value="SEDERHANA"
-                                  id="radioMid"
-                                  checked={field.value === "SEDERHANA"}
-                                />
-                              )}
-                            />
-                          </Col>
-                          <Col>
-                            <Controller
-                              name="tahapRisikoAudit"
-                              control={control}
-                              rules={{ required: true }}
-                              render={({ field }) => (
-                                <Form.Check
-                                  {...field}
-                                  type="radio"
-                                  label="Rendah"
-                                  value="RENDAH"
-                                  id="radioLow"
-                                  checked={field.value === "RENDAH"}
-                                />
-                              )}
-                            />
-                          </Col>
-                        </Row>
-                        {errors.tahapRisikoAudit && (
-                          <p>Tahap Risiko diperlukan</p>
+                      </>
+                    )}
+                  />
+                </Form.Group>
+              </Row>
+
+              <Row>
+                <Form.Group>
+                  <Form.Label>Kriteria Ketidakpatuhan</Form.Label>
+                  <Controller
+                    id="kriteriaKetidakpatuhanId"
+                    name="kriteriaKetidakpatuhanId"
+                    control={control}
+                    rules={{
+                      required: "Sila pilih kriteria ketidakpatuhan",
+                    }}
+                    render={({ field: { onChange, value } }) => (
+                      <>
+                        <Form.Select
+                          onChange={(e) => {
+                            onChange(e);
+                            setValue(
+                              "kriteriaKetidakpatuhanId",
+                              e.target.value
+                            );
+                          }}
+                          value={value}
+                        >
+                          <option value="">
+                            Pilih kriteria ketidakpatuhan
+                          </option>
+                          {filteredKriteriaKetidakpatuhanOptions
+                            .sort((a, b) =>
+                              a.namaKriteriaKetidakpatuhan.localeCompare(
+                                b.namaKriteriaKetidakpatuhan
+                              )
+                            )
+                            .map((kriteriaKetidakpatuhan) => (
+                              <option
+                                key={kriteriaKetidakpatuhan.id}
+                                value={kriteriaKetidakpatuhan.id}
+                              >
+                                {
+                                  kriteriaKetidakpatuhan.namaKriteriaKetidakpatuhan
+                                }
+                              </option>
+                            ))}
+                        </Form.Select>
+                        {errors.kriteriaKetidakpatuhanId && (
+                          <span className="error-message">
+                            {errors.kriteriaKetidakpatuhanId.message}
+                          </span>
                         )}
-                      </div>
-                    </Form.Group>
-                  </Row>
-                  <Row>
-                    <Form.Group>
-                      <Form.Label>Kesalahan Berulang</Form.Label>
-                      <div>
-                        <Row className="radio-kesalahan-berulang">
-                          <Col>
-                            <Controller
-                              name="kesalahanBerulang"
-                              control={control}
-                              rules={{ required: true }}
-                              render={({ field }) => (
-                                <Form.Check
-                                  {...field}
-                                  type="radio"
-                                  label="Ya"
-                                  value="YA"
-                                  id="radioYa"
-                                  checked={field.value === "YA"}
-                                />
-                              )}
-                            />
-                          </Col>
-                          <Col>
-                            <Controller
-                              name="kesalahanBerulang"
-                              control={control}
-                              rules={{ required: true }}
-                              render={({ field }) => (
-                                <Form.Check
-                                  {...field}
-                                  type="radio"
-                                  label="Tidak"
-                                  value="TIDAK"
-                                  id="radioTidak"
-                                  checked={field.value === "TIDAK"}
-                                />
-                              )}
-                            />
-                          </Col>
-                        </Row>
-                      </div>
-                    </Form.Group>
-                  </Row>
-                  <Row>
-                    <Form.Group>
-                      <Form.Label>Catatan</Form.Label>
-                      <Controller
-                        name="catatanAudit"
-                        control={control}
-                        defaultValue=""
-                        render={({ field }) => (
-                          <>
-                            <Form.Control
-                              as="textarea"
-                              placeholder="Catatan audit"
+                      </>
+                    )}
+                  />
+                </Form.Group>
+              </Row>
+
+              <Row>
+                <Form.Group>
+                  <Form.Label>Tahap Risiko</Form.Label>
+                  <div>
+                    <Row className="radio-edit-ketidakpatuhan">
+                      <Col>
+                        <Controller
+                          name="tahapRisikoAudit"
+                          control={control}
+                          rules={{ required: true }}
+                          render={({ field }) => (
+                            <Form.Check
                               {...field}
+                              type="radio"
+                              label="Tinggi"
+                              value="TINGGI"
+                              id="radioHigh"
+                              checked={field.value === "TINGGI"}
                             />
-                          </>
-                        )}
-                      />
-                    </Form.Group>
-                  </Row>
-                  <div className="edit-ketidakpatuhan-actions">
-                    <Button type="submit" className="tambah-ketidakpatuhan-btn">
-                      Simpan
-                    </Button>{" "}
-                    <Button onClick={handleCancel} className="cancel-btn">
-                      Kembali
-                    </Button>{" "}
+                          )}
+                        />
+                      </Col>
+                      <Col>
+                        <Controller
+                          name="tahapRisikoAudit"
+                          control={control}
+                          rules={{ required: true }}
+                          render={({ field }) => (
+                            <Form.Check
+                              {...field}
+                              type="radio"
+                              label="Sederhana"
+                              value="SEDERHANA"
+                              id="radioMid"
+                              checked={field.value === "SEDERHANA"}
+                            />
+                          )}
+                        />
+                      </Col>
+                      <Col>
+                        <Controller
+                          name="tahapRisikoAudit"
+                          control={control}
+                          rules={{ required: true }}
+                          render={({ field }) => (
+                            <Form.Check
+                              {...field}
+                              type="radio"
+                              label="Rendah"
+                              value="RENDAH"
+                              id="radioLow"
+                              checked={field.value === "RENDAH"}
+                            />
+                          )}
+                        />
+                      </Col>
+                    </Row>
+                    {errors.tahapRisikoAudit && (
+                      <p>Tahap Risiko diperlukan</p>
+                    )}
                   </div>
-                </div>
-              </div>
-            </Form>
-          </div>
+                </Form.Group>
+              </Row>
+
+              <Row>
+                <Form.Group>
+                  <Form.Label>Kesalahan Berulang</Form.Label>
+                  <div>
+                    <Row className="radio-kesalahan-berulang">
+                      <Col>
+                        <Controller
+                          name="kesalahanBerulang"
+                          control={control}
+                          rules={{ required: true }}
+                          render={({ field }) => (
+                            <Form.Check
+                              {...field}
+                              type="radio"
+                              label="Ya"
+                              value="YA"
+                              id="radioYa"
+                              checked={field.value === "YA"}
+                            />
+                          )}
+                        />
+                      </Col>
+                      <Col>
+                        <Controller
+                          name="kesalahanBerulang"
+                          control={control}
+                          rules={{ required: true }}
+                          render={({ field }) => (
+                            <Form.Check
+                              {...field}
+                              type="radio"
+                              label="Tidak"
+                              value="TIDAK"
+                              id="radioTidak"
+                              checked={field.value === "TIDAK"}
+                            />
+                          )}
+                        />
+                      </Col>
+                    </Row>
+                  </div>
+                </Form.Group>
+              </Row>
+
+              <Row>
+                <Form.Group>
+                  <Form.Label>Catatan</Form.Label>
+                  <Controller
+                    name="catatanAudit"
+                    control={control}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <>
+                        <Form.Control
+                          as="textarea"
+                          placeholder="Catatan audit"
+                          {...field}
+                        />
+                      </>
+                    )}
+                  />
+                </Form.Group>
+              </Row>
+
+              <Row>
+                <Form.Group>
+                  <Form.Label>Notis Peringatan</Form.Label>
+                  <Controller
+                    name="notisPeringatan"
+                    control={control}
+                    defaultValue={null}
+                    render={({ field: { onChange } }) => (
+                      <Form.Control
+                        type="file"
+                        onChange={(e) => onChange(e.target.files[0])}
+                      />
+                    )}
+                  />
+                </Form.Group>
+              </Row>
+            </div>
+
+            <div className="edit-ketidakpatuhan-actions">
+              <Button type="submit" className="tambah-ketidakpatuhan-btn">
+                Simpan
+              </Button>{" "}
+
+              <Button onClick={handleCancel} className="cancel-btn">
+                Kembali
+              </Button>{" "}
+            </div>
+          </Form>
         </Container>
       </div>
     </>
