@@ -5,6 +5,7 @@ import TableComponent from "../../components/TableComponent";
 import ExportButton from "../../components/functional buttons/ExportBtn";
 import ImportButton from "../../components/functional buttons/ImportBtn";
 import useLaporanIndividuStore from "../../store/laporan-individu-store";
+import { FaFileDownload } from "react-icons/fa";
 import "../../assets/styles/styles_laporan_individu.css";
 import axiosCustom from "../../axios";
 import * as FileSaver from "file-saver";
@@ -52,7 +53,8 @@ export default function ShowByName() {
     );
   }, [data, filterValue]);
 
-  const columns = useMemo(
+  // Table Laporan Ketidakpatuhan
+  const columnsLaporanKetidakpatuhan = useMemo(
     () => [
       {
         header: "Bil",
@@ -120,6 +122,21 @@ export default function ShowByName() {
         accessorKey: "catatanAudit",
       },
       {
+        header: "Notis Peringatan",
+        cell: ({ row }) => (
+          <>
+            <a 
+              href="/files/12345_Notis_Peringatan.pdf" 
+              className="file-download-link d-inline-flex align-items-center gap-2"
+              download
+            >
+              <FaFileDownload size={35} />
+              12345_Notis Peringatan.pdf
+            </a>
+          </>
+        ),
+      },
+      {
         header: "Tindakan",
         cell: ({ row }) => (
           <>
@@ -134,6 +151,104 @@ export default function ShowByName() {
             >
               <Button className="edit-ketidakpatuhan-btn">Edit</Button>
             </Link>
+            
+            <Button
+              onClick={() => handleDeleteLaporanIndividu(row.original.id)}
+              className="delete-btn"
+            >
+              Padam
+            </Button>
+          </>
+        ),
+      },
+    ],
+    [
+      handleDeleteLaporanIndividu,
+      audits.id,
+      kakitangan?.namaKakitangan,
+      kakitangan?.idKakitangan,
+    ]
+  );
+
+  // Table Laporan Risiko Tinggi
+  const columnsLaporanRisikoTinggi = useMemo(
+    () => [
+      {
+        header: "Bil",
+        accessorFn: (row, i) => i + 1,
+        id: "index",
+      },
+      {
+        header: "Tarikh Mesyuarat Penutup",
+        accessorKey: "tarikhAudit",
+      },
+      {
+        header: "Wilayah",
+        accessorKey: "wilayah.namaWilayah",
+      },
+      {
+        header: "Cawangan",
+        accessorKey: "cawangan.namaCawangan",
+      },
+      {
+        header: "Jawatan",
+        accessorKey: "jawatanKakitangan",
+      },
+      {
+        header: "Bahagian",
+        accessorKey: "bahagian.namaBahagian",
+      },
+      {
+        header: "Jabatan",
+        accessorKey: "jabatan.namaJabatan",
+      },
+      {
+        header: "Unit",
+        accessorKey: "unit.namaUnit",
+      },
+      {
+        header: "Jenis Audit",
+        accessorKey: "jenis_audit.namaJenisAudit",
+      },
+      {
+        header: "Skop Semakan",
+        accessorKey: "skop_semakan.namaSkopSemakan",
+      },
+      {
+        header: "Penemuan / Perkara",
+        accessorKey: "catatanAudit",
+      },
+      {
+        header: "Notis Peringatan",
+        cell: ({ row }) => (
+          <>
+            <a 
+              href="/files/12345_Notis_Peringatan.pdf" 
+              className="file-download-link d-inline-flex align-items-center gap-2"
+              download
+            >
+              <FaFileDownload size={35} />
+              12345_Notis Peringatan.pdf
+            </a>
+          </>
+        ),
+      },
+      {
+        header: "Tindakan",
+        cell: ({ row }) => (
+          <>
+            <Link
+              to="/edit-risiko-tinggi"
+              state={{
+                id: audits.id,
+                namaKakitangan: kakitangan?.namaKakitangan,
+                idKakitangan: kakitangan?.idKakitangan,
+                audits: row.original,
+              }}
+            >
+              <Button className="edit-ketidakpatuhan-btn">Edit</Button>
+            </Link>
+            
             <Button
               onClick={() => handleDeleteLaporanIndividu(row.original.id)}
               className="delete-btn"
@@ -198,10 +313,12 @@ export default function ShowByName() {
       <div className="page-title">
         <h2>Laporan Individu</h2>
         <hr />
-
+        
         <h3>Carian Laporan Individu Kakitangan</h3>
       </div>
+
       <div className="page-content">
+        {/* Info Kakitangan */}
         <div className="kakitangan-info-container">
           <div className="kakitangan-info">
             <Row>
@@ -216,6 +333,7 @@ export default function ShowByName() {
                 </Form.Group>
               </Col>
             </Row>
+
             <Row>
               <Col xs={12}>
                 <Form.Group>
@@ -231,24 +349,18 @@ export default function ShowByName() {
           </div>
         </div>
 
-        <Container fluid>
-          <div className="laporan-individu-table">
-            <Row className="justify-content-between align-items-center">
-              <Col>
-                <h3 className="laporan-individu-table-title">
-                  Senarai Laporan Ketidakpatuhan Kakitangan
-                </h3>
-              </Col>
-
-              <Col xs="auto" className="text-end">
-                <DropdownButton
-                  title="Tambah"
-                  variant="primary"
-                  align="end"
-                  className="to-page-tambah-ketidakpatuhan-btn"
-                >
-                  <Dropdown.Item
-                    as={Link}
+        {/* Laporan Ketidakpatuhan Kakitangan */}
+        <div className="mt-4">
+          <Container fluid>
+            <div className="laporan-individu-table">
+              <Row className="align-items-center">
+                <Col xs={12} md={8}>
+                  <h3 className="laporan-individu-table-title">
+                    Senarai Laporan Ketidakpatuhan Kakitangan
+                  </h3>
+                </Col>
+                <Col xs={12} md={4} className="mt-2 mt-md-0 text-md-end">
+                  <Link
                     to="/tambah-ketidakpatuhan"
                     state={{
                       id: kakitangan.id,
@@ -256,55 +368,111 @@ export default function ShowByName() {
                       idKakitangan: kakitangan.idKakitangan,
                     }}
                   >
-                    Tambah Ketidakpatuhan
-                  </Dropdown.Item>
+                    <Button className="to-page-tambah-ketidakpatuhan-btn">
+                      Tambah Ketidakpatuhan
+                    </Button>
+                  </Link>
+                </Col>
+              </Row>
+            </div>
 
-                  <Dropdown.Item
-                    as={Link}
-                    to="/tambah-risiko-tinggi"
-                    state={{
-                      id: kakitangan.id,
-                      namaKakitangan: kakitangan.namaKakitangan,
-                      idKakitangan: kakitangan.idKakitangan,
-                    }}
-                  >
+            <hr />
+
+            <Container fluid className="search-bar-section mb-4">
+              <Form className="search-bar">
+                <Row>
+                  <Form.Group className="col-md-12">
+                    <Form.Control
+                      type="text"
+                      placeholder="Carian melalui data ketidakpatuhan kakitangan . . ."
+                      value={filterValue}
+                      onChange={(e) => onFilterChange(e.target.value)}
+                    />
+                  </Form.Group>
+                </Row>
+              </Form>
+            </Container>
+
+            <TableComponent
+              data={filteredData}
+              columns={columnsLaporanKetidakpatuhan}
+              sorting={sorting}
+              setSorting={setSorting}
+            />
+
+            <div className="functional-btns-container mt-3">
+              <ExportButton onClick={handleExportReportIndividu} />
+              <ImportButton disabled={true} />
+            </div>
+          </Container>
+        </div>
+
+        {/* Laporan Risiko Tinggi */}
+        <div className="mt-5 pt-5">
+          <Container fluid>
+            <Row className="align-items-center">
+              <Col xs={12} md={8}>
+                <h3 className="laporan-individu-table-title">
+                  Senarai Laporan Risiko Tinggi Kakitangan
+                </h3>
+              </Col>
+              <Col xs={12} md={4} className="mt-2 mt-md-0 text-md-end">
+                <Link
+                  to="/tambah-risiko-tinggi"
+                  state={{
+                    id: kakitangan.id,
+                    namaKakitangan: kakitangan.namaKakitangan,
+                    idKakitangan: kakitangan.idKakitangan,
+                  }}
+                >
+                  <Button className="to-page-tambah-ketidakpatuhan-btn">
                     Tambah Risiko Tinggi
-                  </Dropdown.Item>
-                </DropdownButton>
+                  </Button>
+                </Link>
               </Col>
             </Row>
-          </div>
-          <hr />
 
-          <Container fluid className="search-bar-section mb-4">
-            <Form className="search-bar">
-              <Row>
-                <Form.Group className="col-md-12">
-                  <Form.Control
-                    type="text"
-                    placeholder="Carian melalui data ketidakpatuhan kakitangan . . ."
-                    value={filterValue}
-                    onChange={(e) => onFilterChange(e.target.value)}
-                  />
-                </Form.Group>
-              </Row>
-            </Form>
+            <hr />
+
+            <Container fluid className="search-bar-section mb-4">
+              <Form className="search-bar">
+                <Row>
+                  <Form.Group className="col-md-12">
+                    <Form.Control
+                      type="text"
+                      placeholder="Carian melalui data risiko tinggi kakitangan . . ."
+                      value={filterValue}
+                      onChange={(e) => onFilterChange(e.target.value)}
+                    />
+                  </Form.Group>
+                </Row>
+              </Form>
+            </Container>
+
+            <TableComponent
+              data={filteredData}
+              columns={columnsLaporanRisikoTinggi}
+              sorting={sorting}
+              setSorting={setSorting}
+            />
+
+            <div className="functional-btns-container mt-4">
+              <div>
+                <ExportButton onClick={handleExportReportIndividu} />
+                <ImportButton disabled={true} />
+              </div>
+
+              <div className="mt-4 text-end">
+                <Button
+                  className="ms-1 functional-btn"
+                  onClick={() => navigate(-1)}
+                >
+                  Kembali
+                </Button>
+              </div>
+            </div>
           </Container>
-
-          <TableComponent
-            data={filteredData}
-            columns={columns}
-            sorting={sorting}
-            setSorting={setSorting}
-          />
-          
-          <div className="functional-btns-container">
-            <ExportButton onClick={handleExportReportIndividu} />
-            <ImportButton disabled={true} />
-            <Button className="ms-1 functional-btn" onClick={() => navigate(-1)}>Kembali</Button>
-          </div>
-        </Container>
-        
+        </div>
       </div>
     </>
   );
