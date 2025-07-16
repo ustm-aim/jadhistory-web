@@ -10,9 +10,10 @@ import Profile from "./pages/profil/Index";
 import Dashboard from "./pages/dashboard/Index";
 import LaporanIndividu from "./pages/laporan individu/Index";
 import ShowByName from "./pages/laporan individu/ShowByName";
-import TambahKetidakpatuhan from "./pages/laporan individu/TambahKetidakpatuhan";
-import EditKetidakpatuhan from "./pages/laporan individu/EditKetidakpatuhan";
+import TambahKetidakpatuhan from "./pages/laporan individu/ketidakpatuhan/TambahKetidakpatuhan";
+import EditKetidakpatuhan from "./pages/laporan individu/ketidakpatuhan/EditKetidakpatuhan";
 import TambahRisikoTinggi from "./pages/laporan individu/risiko-tinggi/TambahRisikoTinggi";
+import EditRisikoTinggi from "./pages/laporan individu/risiko-tinggi/EditRisikoTinggi";
 import LaporanKesalahanBerulang from "./pages/laporan kumulatif/KesalahanBerulang/Index";
 import LaporanRisikoTinggi from "./pages/laporan kumulatif/RisikoTinggi/Index";
 import IndexKriteriaKetidakpatuhan from "./pages/tetapan kriteria/Kriteria Ketidakpatuhan/Index";
@@ -62,6 +63,10 @@ function App() {
             <Route
               path="/tambah-risiko-tinggi"
               element={<TambahRisikoTinggi />}
+            />
+            <Route
+              path="/edit-risiko-tinggi"
+              element={<EditRisikoTinggi />}
             />
 
             {/* ROUTE LAPORAN KUMULATIF */}
