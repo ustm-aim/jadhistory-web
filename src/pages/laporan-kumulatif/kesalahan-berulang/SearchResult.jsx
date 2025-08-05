@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Container, Table, Form, Row, Col } from "react-bootstrap";
-import ExportButton from "../../../components/functional buttons/ExportBtn";
-import ImportButton from "../../../components/functional buttons/ImportBtn";
+import ExportButton from "../../../components/functional-buttons/ExportBtn";
+import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import Pagination from "../../../components/page layout/Pagination";
-import useLaporanKumulatifRisikoTinggiStore from "../../../store/laporan-kumulatif-risiko-tinggi-store";
+import useLaporanKumulatifKesalahanBerulangStore from "../../../store/laporan-kumulatif-kesalahan-berulang-store";
 import {
   useReactTable,
   getCoreRowModel,
@@ -49,9 +49,9 @@ function Filter({ column }) {
   );
 }
 
-function SearchResultLaporanKumulatifRisikoTinggi() {
+function SearchResultLaporanKumulatifKesalahanBerulang() {
   // USE OF LAPORAN STORE
-  const { audits, fetchAudits, columns } = useLaporanKumulatifRisikoTinggiStore();
+  const { audits, fetchAudits, columns } = useLaporanKumulatifKesalahanBerulangStore();
 
   // FETCH FROM STORE: AUDIT
   useEffect(() => {
@@ -241,4 +241,4 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
   );
 }
 
-export default SearchResultLaporanKumulatifRisikoTinggi;
+export default SearchResultLaporanKumulatifKesalahanBerulang;
