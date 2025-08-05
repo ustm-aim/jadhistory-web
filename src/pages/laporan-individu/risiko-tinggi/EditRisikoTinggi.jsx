@@ -1,17 +1,16 @@
 import { useEffect } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
-import "../../../assets/styles/styles_laporan_individu.css";
-import { useOptionStore } from "../../../store/option-store";
 import useLaporanIndividuStore from "../../../store/laporan-individu-store";
+import { useOptionStore } from "../../../store/option-store";
+import { NotisPeringatanSectionComponent } from "../../../components/NotisPeringatanSectionComponent";
+import "../../../assets/styles/styles_laporan_individu.css";
 
 function EditRisikoTinggi() {
-  const location = useLocation();
-  const { namaKakitangan, idKakitangan, audits } = location.state || {};
-
-  // handle edit of ketidakpatuhan kakitangan
-  const { handleEditLaporanIndividu } = useLaporanIndividuStore();
+  /* ************************************************************************/
+  /* *************************** FRONTEND ***********************************/
+  /* ************************************************************************/
 
   // Form validation
   const {
@@ -21,10 +20,11 @@ function EditRisikoTinggi() {
     setValue,
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log('Clicked');
-    handleEditLaporanIndividu(data, audits.id);
-  };
+  // Notis peringatan sections
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "sections",
+  });
 
   // Navigate to the previous page
   const navigate = useNavigate();
@@ -33,16 +33,24 @@ function EditRisikoTinggi() {
     navigate(-1);
   };
 
+  // Display staff info
+  const location = useLocation();
+  const { namaKakitangan, idKakitangan, audits } = location.state || {};
+
+  /* ************************************************************************/
+  /* **************************** BACKEND ***********************************/
+  /* ************************************************************************/
+
   const {
+    jawatanOptions,
+    displayJawatans,
+
     wilayahOptions,
     displayWilayahs,
 
     displayCawangans,
     filteredCawanganOptions,
     filterCawangansByWilayah,
-
-    jawatanOptions,
-    displayJawatans,
 
     bahagianOptions,
     displayBahagians,
@@ -83,15 +91,15 @@ function EditRisikoTinggi() {
     filteredKriteriaKetidakpatuhanOptions,
     filterKriteriaKetidakpatuhansByAktivitiSemakan,
   } = useOptionStore((state) => ({
+    jawatanOptions: state.jawatanOptions,
+    displayJawatans: state.displayJawatans,
+
     wilayahOptions: state.wilayahOptions,
     displayWilayahs: state.displayWilayahs,
 
     displayCawangans: state.displayCawangans,
     filteredCawanganOptions: state.filteredCawanganOptions,
     filterCawangansByWilayah: state.filterCawangansByWilayah,
-
-    jawatanOptions: state.jawatanOptions,
-    displayJawatans: state.displayJawatans,
 
     bahagianOptions: state.bahagianOptions,
     displayBahagians: state.displayBahagians,
@@ -138,9 +146,9 @@ function EditRisikoTinggi() {
 
   // Fetch initial display data
   useEffect(() => {
+    displayJawatans();
     displayWilayahs();
     displayCawangans();
-    displayJawatans();
     displayBahagians();
     displayJabatans();
     displayUnits();
@@ -150,9 +158,9 @@ function EditRisikoTinggi() {
     displayAktivitiSemakans();
     displayKriteriaKetidakpatuhans();
   }, [
+    displayJawatans,
     displayWilayahs,
     displayCawangans,
-    displayJawatans,
     displayBahagians,
     displayJabatans,
     displayUnits,
@@ -310,16 +318,13 @@ function EditRisikoTinggi() {
     filterSkopKriteriasBySkopSemakan(selectedSkopSemakanId);
   };
 
-  const handleSkopKriteriaChange = (e) => {
-    const selectedSkopKriteriaId = e.target.value;
-    setValue("skopKriteriaId", selectedSkopKriteriaId);
-    filterAktivitiSemakansBySkopKriteria(selectedSkopKriteriaId);
-  };
+  // Handle edit of ketidakpatuhan kakitangan
+  const { handleEditLaporanIndividu } = useLaporanIndividuStore();
 
-  const handleAktivitiSemakanChange = (e) => {
-    const selectedAktivitiSemakanId = e.target.value;
-    setValue("aktivitiSemakanId", selectedAktivitiSemakanId);
-    filterKriteriaKetidakpatuhansByAktivitiSemakan(selectedAktivitiSemakanId);
+
+  const onSubmit = (data) => {
+    console.log('Clicked');
+    handleEditLaporanIndividu(data, audits.id);
   };
 
   return (
@@ -331,7 +336,7 @@ function EditRisikoTinggi() {
         <h3>Edit Risiko Tinggi Kakitangan</h3>
       </div>
 
-      <div className="edit-ketidakpatuhan-form-container">
+      <div className="edit-risiko-tinggi-form-container">
         <Container>
           <div>
             <h4>Maklumat Kakitangan</h4>
@@ -342,6 +347,7 @@ function EditRisikoTinggi() {
                 <Col xs={12}>
                   <Form.Group>
                     <Form.Label>Nama</Form.Label>
+
                     <Form.Control type="text" value={namaKakitangan} disabled />
                   </Form.Group>
                 </Col>
@@ -351,6 +357,7 @@ function EditRisikoTinggi() {
                 <Col xs={12}>
                   <Form.Group>
                     <Form.Label>ID Kakitangan</Form.Label>
+
                     <Form.Control type="text" value={idKakitangan} disabled />
                   </Form.Group>
                 </Col>
@@ -367,6 +374,7 @@ function EditRisikoTinggi() {
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Wilayah</Form.Label>
+
                     <Controller
                       id="wilayahId"
                       name="wilayahId"
@@ -406,6 +414,7 @@ function EditRisikoTinggi() {
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Cawangan</Form.Label>
+
                     <Controller
                       id="cawanganId"
                       name="cawanganId"
@@ -452,6 +461,7 @@ function EditRisikoTinggi() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
+
                       <Controller
                         id="jawatanId"
                         name="jawatanId"
@@ -491,6 +501,7 @@ function EditRisikoTinggi() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Bahagian</Form.Label>
+
                     <Controller
                       id="bahagianId"
                       name="bahagianId"
@@ -532,6 +543,7 @@ function EditRisikoTinggi() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Jabatan</Form.Label>
+
                     <Controller
                       id="jabatanId"
                       name="jabatanId"
@@ -571,6 +583,7 @@ function EditRisikoTinggi() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Unit</Form.Label>
+
                     <Controller
                       id="unitId"
                       name="unitId"
@@ -617,6 +630,7 @@ function EditRisikoTinggi() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Tarikh Mesyuarat Penutup</Form.Label>
+
                     <Controller
                       name="tarikhAudit"
                       control={control}
@@ -645,6 +659,7 @@ function EditRisikoTinggi() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Jenis Audit</Form.Label>
+
                     <Controller
                       id="jenisAuditId"
                       name="jenisAuditId"
@@ -691,6 +706,7 @@ function EditRisikoTinggi() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Skop Semakan</Form.Label>
+
                     <Controller
                       id="skopSemakanId"
                       name="skopSemakanId"
@@ -736,6 +752,7 @@ function EditRisikoTinggi() {
               <Row>
                 <Form.Group>
                   <Form.Label>Penemuan/Perkara</Form.Label>
+
                   <Controller
                     name="catatanAudit"
                     control={control}
@@ -753,26 +770,64 @@ function EditRisikoTinggi() {
                 </Form.Group>
               </Row>
 
+              {/* Dynamic Notis Peringatan Sections */}
+              {fields.map((field, index) => (
+                <Row key={field.id} className="mb-3">
+                  <Col>
+                    <NotisPeringatanSectionComponent
+                      index={index}
+                      control={control}
+                      remove={remove}
+                      errors={errors}
+                    />
+                  </Col>
+                </Row>
+              ))}
+
+              {/* Instructional Label (if no notis yet) */}
+              {fields.length === 0 && (
+                <Row>
+                  <Col>
+                    <div className="mt-4 mb-2 text-muted">
+                      **Sekiranya anda ingin menambah <strong>Notis Peringatan</strong>, sila klik butang <strong>"+ Tambah Notis"</strong> di bawah.
+                      Maksimum <strong>2 notis</strong> dibenarkan.
+                    </div>
+                  </Col>
+                </Row>
+              )}
+
+              {/* Warning when max is reached */}
+              {fields.length >= 2 && (
+                <Row>
+                  <Col>
+                    <div className="mb-2 text-muted">
+                      Maksimum 2 notis peringatan sahaja dibenarkan.
+                    </div>
+                  </Col>
+                </Row>
+              )}
+
+              {/* Add Button */}
               <Row>
-                <Form.Group>
-                  <Form.Label>Notis Peringatan</Form.Label>
-                  <Controller
-                    name="notisPeringatan"
-                    control={control}
-                    defaultValue={null}
-                    render={({ field: { onChange } }) => (
-                      <Form.Control
-                        type="file"
-                        onChange={(e) => onChange(e.target.files[0])}
-                      />
-                    )}
-                  />
-                </Form.Group>
+                <Col>
+                  <Button
+                    type="button"
+                    className="my-2"
+                    onClick={() => {
+                      if (fields.length < 2) {
+                        append({ notisPeringatan: [], peringkat: "" });
+                      }
+                    }}
+                    disabled={fields.length >= 2}
+                  >
+                    + Tambah Notis
+                  </Button>
+                </Col>
               </Row>
             </div>
 
-            <div className="edit-ketidakpatuhan-actions">
-              <Button type="submit" className="tambah-ketidakpatuhan-btn">
+            <div className="edit-risiko-tinggi-actions">
+              <Button type="submit" className="tambah-risiko-tinggi-btn">
                 Simpan
               </Button>{" "}
 
