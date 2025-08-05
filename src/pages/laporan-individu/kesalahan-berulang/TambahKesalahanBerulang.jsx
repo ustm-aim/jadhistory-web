@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
 import useLaporanIndividuStore from "../../../store/laporan-individu-store";
 import { useOptionStore } from "../../../store/option-store";
+import { NotisPeringatanSectionComponent } from "../../../components/NotisPeringatanSectionComponent";
 import "../../../assets/styles/styles_laporan_individu.css";
 
 function TambahKesalahanBerulang() {
@@ -21,12 +22,11 @@ function TambahKesalahanBerulang() {
     formState: { errors },
   } = useForm();
 
-  // Handle creation of ketidakpatuhan kakitangan
-  const { handleCreateLaporanIndividu } = useLaporanIndividuStore();
-
-  const onSubmit = (data) => {
-    handleCreateLaporanIndividu(data);
-  };
+  // Notis peringatan sections
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "sections",
+  });
 
   // Navigate to the previous page
   const navigate = useNavigate();
@@ -43,8 +43,6 @@ function TambahKesalahanBerulang() {
   useEffect(() => {
     setValue("kakitanganId", id);
   }, [id, setValue]);
-
-  const selectedFiles = watch("notisPeringatan");
 
   /* ************************************************************************/
   /* **************************** BACKEND ***********************************/
@@ -194,11 +192,19 @@ function TambahKesalahanBerulang() {
     }
   }, [selectedAktivitiSemakan, displayKriteriaKetidakpatuhans]);
 
+  // Handle creation of ketidakpatuhan kakitangan
+  const { handleCreateLaporanIndividu } = useLaporanIndividuStore();
+
+  const onSubmit = (data) => {
+    handleCreateLaporanIndividu(data);
+  };
+
   return (
     <>
       <div className="page-title">
         <h2>Laporan Individu</h2>
         <hr />
+
         <h3>Tambah Kesalahan Berulang Kakitangan</h3>
       </div>
 
@@ -213,6 +219,7 @@ function TambahKesalahanBerulang() {
                 <Col xs={12}>
                   <Form.Group>
                     <Form.Label>Nama</Form.Label>
+
                     <Form.Control type="text" value={namaKakitangan} disabled />
                   </Form.Group>
                 </Col>
@@ -222,6 +229,7 @@ function TambahKesalahanBerulang() {
                 <Col xs={12}>
                   <Form.Group>
                     <Form.Label>ID Kakitangan</Form.Label>
+                    
                     <Form.Control type="text" value={idKakitangan} disabled />
                   </Form.Group>
                 </Col>
@@ -366,6 +374,7 @@ function TambahKesalahanBerulang() {
                       />
                   </Form.Group>
                 </Col>
+
                 <Col>
                   <Form.Group>
                     <Form.Label>Bahagian</Form.Label>
@@ -915,37 +924,59 @@ function TambahKesalahanBerulang() {
                 </Form.Group>
               </Row>
 
-              <Row>
-                <Form.Group>
-                  <Form.Label>Notis Peringatan</Form.Label>
-
-                <Controller
-                  name="notisPeringatan"
-                  control={control}
-                  defaultValue={[]} // store files as array
-                  render={({ field: { onChange, value } }) => (
-                    <Form.Control
-                      type="file"
-                      multiple
-                      onChange={(e) => {
-                        const newFiles = Array.from(e.target.files);
-                        const combinedFiles = [...(value || []), ...newFiles];
-                        onChange(combinedFiles);
-                        e.target.value = ''; // reset input so selecting same file again works
-                      }}
+              {/* Dynamic Notis Peringatan Sections */}
+              {fields.map((field, index) => (
+                <Row key={field.id} className="mb-3">
+                  <Col>
+                    <NotisPeringatanSectionComponent
+                      index={index}
+                      control={control}
+                      remove={remove}
+                      errors={errors}
                     />
-                  )}
-                />
+                  </Col>
+                </Row>
+              ))}
 
-                </Form.Group>
+              {/* Instructional Label (if no notis yet) */}
+              {fields.length === 0 && (
+                <Row>
+                  <Col>
+                    <div className="mt-4 mb-2 text-muted">
+                      **Sekiranya anda ingin menambah <strong>Notis Peringatan</strong>, sila klik butang <strong>"+ Tambah Notis"</strong> di bawah.
+                      Maksimum <strong>2 notis</strong> dibenarkan.
+                    </div>
+                  </Col>
+                </Row>
+              )}
 
-                {selectedFiles && selectedFiles.length > 0 && (
-                  <ul>
-                    {selectedFiles.map((file, index) => (
-                      <li key={index}>{file.name}</li>
-                    ))}
-                  </ul>
-                )}
+              {/* Warning when max is reached */}
+              {fields.length >= 2 && (
+                <Row>
+                  <Col>
+                    <div className="mb-2 text-danger">
+                      Maksimum 2 notis peringatan sahaja dibenarkan.
+                    </div>
+                  </Col>
+                </Row>
+              )}
+
+              {/* Add Button */}
+              <Row>
+                <Col>
+                  <Button
+                    type="button"
+                    className="my-2"
+                    onClick={() => {
+                      if (fields.length < 2) {
+                        append({ notisPeringatan: [], peringkat: "" });
+                      }
+                    }}
+                    disabled={fields.length >= 2}
+                  >
+                    + Tambah Notis
+                  </Button>
+                </Col>
               </Row>
             </div>
 
