@@ -1,13 +1,17 @@
 import { useState, useEffect } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
 import useLaporanIndividuStore from "../../../store/laporan-individu-store";
 import { useOptionStore } from "../../../store/option-store";
+import { NotisPeringatanSectionComponent } from "../../../components/NotisPeringatanSectionComponent";
 import "../../../assets/styles/styles_laporan_individu.css";
 
 function TambahRisikoTinggi() {
-  // ------- FE -------------
+  /* ************************************************************************/
+  /* *************************** FRONTEND ***********************************/
+  /* ************************************************************************/
+
   // Form validation
   const {
     handleSubmit,
@@ -17,34 +21,36 @@ function TambahRisikoTinggi() {
     formState: { errors },
   } = useForm();
 
-//   // handle create of ketidakpatuhan kakitangan
-//   const { handleCreateLaporanIndividu } = useLaporanIndividuStore();
+  // Notis peringatan sections
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "sections",
+  });
 
-  const onSubmit = (data) => {
-    handleCreateLaporanIndividu(data);
-  };
-
-//   // navigate to the previous page
+  // Navigate to the previous page
   const navigate = useNavigate();
 
   const handleCancel = () => {
     navigate(-1);
   };
 
-  // display maklumat kakitangan
+  // Display staff info
   const location = useLocation();
   const { id, namaKakitangan, idKakitangan } = location.state || {};
 
-  // set kakitanganId value when the component mounts
+  // Set kakitanganId value when the component mounts
   useEffect(() => {
     setValue("kakitanganId", id);
   }, [id, setValue]);
 
-  // ___________________________________ Backend __________________________________
-  const [selectedWilayah, setSelectedWilayah] = useState("");
-  const [selectedCawangan, setSelectedCawangan] = useState("");
+  /* ************************************************************************/
+  /* **************************** BACKEND ***********************************/
+  /* ************************************************************************/
 
   const [selectedJawatan, setSelectedJawatan] = useState("");
+
+  const [selectedWilayah, setSelectedWilayah] = useState("");
+  const [selectedCawangan, setSelectedCawangan] = useState("");
 
   const [selectedBahagian, setSelectedBahagian] = useState("");
   const [selectedJabatan, setSelectedJabatan] = useState("");
@@ -59,14 +65,14 @@ function TambahRisikoTinggi() {
 
   // Display options
   const {
+    jawatanOptions,
+    displayJawatans,
+
     wilayahOptions,
     displayWilayahs,
 
     cawanganOptions,
     displayCawangans,
-
-    jawatanOptions,
-    displayJawatans,
 
     bahagianOptions,
     displayBahagians,
@@ -92,14 +98,14 @@ function TambahRisikoTinggi() {
     kriteriaKetidakpatuhanOptions,
     displayKriteriaKetidakpatuhans,
   } = useOptionStore((state) => ({
+    jawatanOptions: state.jawatanOptions,
+    displayJawatans: state.displayJawatans,
+
     wilayahOptions: state.wilayahOptions,
     displayWilayahs: state.displayWilayahs,
 
     cawanganOptions: state.cawanganOptions,
     displayCawangans: state.displayCawangans,
-
-    jawatanOptions: state.jawatanOptions,
-    displayJawatans: state.displayJawatans,
 
     bahagianOptions: state.bahagianOptions,
     displayBahagians: state.displayBahagians,
@@ -125,6 +131,13 @@ function TambahRisikoTinggi() {
     kriteriaKetidakpatuhanOptions: state.kriteriaKetidakpatuhanOptions,
     displayKriteriaKetidakpatuhans: state.displayKriteriaKetidakpatuhans,
   }));
+  useEffect(() => {
+    // Fetch options based on `selectedJawatan`
+    if (selectedJawatan) {
+      displayJawatans(selectedJawatan);
+    }
+    displayJawatans();
+  }, [selectedJawatan, displayJawatans, displayJawatans]);
 
   useEffect(() => {
     // Fetch options based on `selectedWilayah`
@@ -133,14 +146,6 @@ function TambahRisikoTinggi() {
     }
     displayWilayahs();
   }, [selectedWilayah, displayWilayahs, displayCawangans]);
-
-  useEffect(() => {
-    // Fetch options based on `selectedJawatan`
-    if (selectedJawatan) {
-      displayJawatans(selectedJawatan);
-    }
-    displayJawatans();
-  }, [selectedJawatan, displayJawatans, displayJawatans]);
 
   useEffect(() => {
     // Fetch options based on `selectedBahagian`
@@ -184,6 +189,13 @@ function TambahRisikoTinggi() {
     }
   }, [selectedAktivitiSemakan, displayKriteriaKetidakpatuhans]);
 
+  // Handle create of ketidakpatuhan kakitangan
+  const { handleCreateLaporanIndividu } = useLaporanIndividuStore();
+
+  const onSubmit = (data) => {
+    handleCreateLaporanIndividu(data);
+  };
+
   return (
     <>
       <div className="page-title">
@@ -193,7 +205,7 @@ function TambahRisikoTinggi() {
         <h3>Tambah Risiko Tinggi Kakitangan</h3>
       </div>
 
-      <div className="tambah-ketidakpatuhan-form-container">
+      <div className="tambah-risiko-tinggi-form-container">
         <Container>
           <div>
             <h4>Maklumat Kakitangan</h4>
@@ -204,6 +216,7 @@ function TambahRisikoTinggi() {
                 <Col xs={12}>
                   <Form.Group>
                     <Form.Label>Nama</Form.Label>
+
                     <Form.Control type="text" value={namaKakitangan} disabled />
                   </Form.Group>
                 </Col>
@@ -213,6 +226,7 @@ function TambahRisikoTinggi() {
                 <Col xs={12}>
                   <Form.Group>
                     <Form.Label>ID Kakitangan</Form.Label>
+
                     <Form.Control type="text" value={idKakitangan} disabled />
                   </Form.Group>
                 </Col>
@@ -229,6 +243,7 @@ function TambahRisikoTinggi() {
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Wilayah</Form.Label>
+
                     <Controller
                       id="wilayahId"
                       name="wilayahId"
@@ -268,6 +283,7 @@ function TambahRisikoTinggi() {
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Cawangan</Form.Label>
+
                     <Controller
                       id="cawanganId"
                       name="cawanganId"
@@ -319,44 +335,47 @@ function TambahRisikoTinggi() {
                     <Col>
                       <Form.Group>
                         <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
-                          <Controller
-                            id="jawatanId"
-                            name="jawatanId"
-                            control={control}
-                            rules={{ required: "Sila pilih jawatan" }}
-                            render={({ field: { onChange, value } }) => (
-                              <>
-                                <Form.Select
-                                  onChange={(e) => {
-                                    onChange(e);
-                                    setSelectedJawatan(e.target.value);
-                                  }}
-                                  value={value}
-                                >
-                                  <option value="">Pilih jawatan</option>
-                                  {jawatanOptions
-                                    .sort((a, b) =>
-                                      a.namaJawatan.localeCompare(b.namaJawatan)
-                                    )
-                                    .map((jawatan) => (
-                                      <option key={jawatan.id} value={jawatan.id}>
-                                        {jawatan.namaJawatan}
-                                      </option>
-                                    ))}
-                                </Form.Select>
-                                {errors.jawatanId && (
-                                  <span className="error-message">
-                                    {errors.jawatanId.message}
-                                  </span>
-                                )}
-                              </>
-                            )}
-                          />
+
+                        <Controller
+                          id="jawatanId"
+                          name="jawatanId"
+                          control={control}
+                          rules={{ required: "Sila pilih jawatan" }}
+                          render={({ field: { onChange, value } }) => (
+                            <>
+                              <Form.Select
+                                onChange={(e) => {
+                                  onChange(e);
+                                  setSelectedJawatan(e.target.value);
+                                }}
+                                value={value}
+                              >
+                                <option value="">Pilih jawatan</option>
+                                {jawatanOptions
+                                  .sort((a, b) =>
+                                    a.namaJawatan.localeCompare(b.namaJawatan)
+                                  )
+                                  .map((jawatan) => (
+                                    <option key={jawatan.id} value={jawatan.id}>
+                                      {jawatan.namaJawatan}
+                                    </option>
+                                  ))}
+                              </Form.Select>
+                              {errors.jawatanId && (
+                                <span className="error-message">
+                                  {errors.jawatanId.message}
+                                </span>
+                              )}
+                            </>
+                          )}
+                        />
                       </Form.Group>
                     </Col>
+
                     <Col>
                       <Form.Group>
                         <Form.Label>Bahagian</Form.Label>
+
                         <Controller
                           id="bahagianId"
                           name="bahagianId"
@@ -402,6 +421,7 @@ function TambahRisikoTinggi() {
                     <Col>
                       <Form.Group>
                         <Form.Label>Jabatan</Form.Label>
+
                         <Controller
                           id="jabatanId"
                           name="jabatanId"
@@ -443,6 +463,7 @@ function TambahRisikoTinggi() {
                     <Col>
                       <Form.Group>
                         <Form.Label>Unit</Form.Label>
+
                         <Controller
                           id="unitId"
                           name="unitId"
@@ -494,6 +515,7 @@ function TambahRisikoTinggi() {
                     <Col>
                       <Form.Group>
                         <Form.Label>Tarikh Mesyuarat Penutup</Form.Label>
+
                         <Controller
                           id="tarikhAudit"
                           name="tarikhAudit"
@@ -520,9 +542,11 @@ function TambahRisikoTinggi() {
                         />
                       </Form.Group>
                     </Col>
+
                     <Col>
                       <Form.Group>
                         <Form.Label>Jenis Audit</Form.Label>
+
                         <Controller
                           id="jenisAuditId"
                           name="jenisAuditId"
@@ -570,6 +594,7 @@ function TambahRisikoTinggi() {
                     <Col>
                       <Form.Group>
                         <Form.Label>Skop Semakan</Form.Label>
+
                         <Controller
                           id="skopSemakanId"
                           name="skopSemakanId"
@@ -616,6 +641,7 @@ function TambahRisikoTinggi() {
                   <Row>
                     <Form.Group>
                       <Form.Label>Penemuan/Perkara</Form.Label>
+
                       <Controller
                         name="catatanAudit"
                         control={control}
@@ -632,33 +658,71 @@ function TambahRisikoTinggi() {
                     </Form.Group>
                   </Row>
 
-                  <Row>
-                    <Form.Group>
-                      <Form.Label>Notis Peringatan</Form.Label>
-                      <Controller
-                        name="notisPeringatan"
-                        control={control}
-                        defaultValue={null}
-                        render={({ field: { onChange } }) => (
-                          <Form.Control
-                            type="file"
-                            onChange={(e) => onChange(e.target.files[0])}
-                          />
-                        )}
-                      />
-                    </Form.Group>
-                  </Row>
+                  {/* Dynamic Notis Peringatan Sections */}
+                  {fields.map((field, index) => (
+                    <Row key={field.id} className="mb-3">
+                      <Col>
+                        <NotisPeringatanSectionComponent
+                          index={index}
+                          control={control}
+                          remove={remove}
+                          errors={errors}
+                        />
+                      </Col>
+                    </Row>
+                  ))}
 
-                  <div className="tambah-ketidakpatuhan-actions">
-                    <Button type="submit" className="tambah-ketidakpatuhan-btn">
-                      Simpan
-                    </Button>{" "}
-                    
-                    <Button onClick={handleCancel} className="cancel-btn">
-                      Kembali
-                    </Button>{" "}
-                  </div>
+                  {/* Instructional Label (if no notis yet) */}
+                  {fields.length === 0 && (
+                    <Row>
+                      <Col>
+                        <div className="mt-4 mb-2 text-muted">
+                          **Sekiranya anda ingin menambah <strong>Notis Peringatan</strong>, sila klik butang <strong>"+ Tambah Notis"</strong> di bawah.
+                          Maksimum <strong>2 notis</strong> dibenarkan.
+                        </div>
+                      </Col>
+                    </Row>
+                  )}
+
+                  {/* Warning when max is reached */}
+                  {fields.length >= 2 && (
+                    <Row>
+                      <Col>
+                        <div className="mb-2 text-muted">
+                          Maksimum 2 notis peringatan sahaja dibenarkan.
+                        </div>
+                      </Col>
+                    </Row>
+                  )}
+
+                  {/* Add Button */}
+                  <Row>
+                    <Col>
+                      <Button
+                        type="button"
+                        className="my-2"
+                        onClick={() => {
+                          if (fields.length < 2) {
+                            append({ notisPeringatan: [], peringkat: "" });
+                          }
+                        }}
+                        disabled={fields.length >= 2}
+                      >
+                        + Tambah Notis
+                      </Button>
+                    </Col>
+                  </Row>
                 </div>
+              </div>
+
+              <div className="tambah-risiko-tinggi-actions">
+                <Button type="submit" className="tambah-risiko-tinggi-btn">
+                  Simpan
+                </Button>{" "}
+                
+                <Button onClick={handleCancel} className="cancel-btn">
+                  Kembali
+                </Button>{" "}
               </div>
             </Form>
           </div>
