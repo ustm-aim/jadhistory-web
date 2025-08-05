@@ -12,10 +12,18 @@ import * as FileSaver from "file-saver";
 import * as Papa from "papaparse";
 
 export default function ShowByName() {
+  /* ************************************************************************/
+  /* *************************** FRONTEND ***********************************/
+  /* ************************************************************************/
+  // Retrieve kakitangan from state, or undefined if not passed
   const location = useLocation();
+  const kakitangan = location.state?.kakitangan;
+
   const navigate = useNavigate();
-  const kakitangan = location.state?.kakitangan; // Retrieve kakitangan from state, or undefined if not passed
-  const [audits, setAudits] = useState({ senaraiKetidakpatuhanKakitangan: [] });
+  
+  /* ************************************************************************/
+  /* **************************** BACKEND ***********************************/
+  /* ************************************************************************/
   const { handleDeleteLaporanIndividu } = useLaporanIndividuStore();
 
   // SORTING AND FILTERING
@@ -40,6 +48,8 @@ export default function ShowByName() {
     if (kakitangan) fetchAudits();
   }, [kakitangan]);
 
+  const [audits, setAudits] = useState({ senaraiKetidakpatuhanKakitangan: [] });
+  
   const data = useMemo(
     () => audits.senaraiKetidakpatuhanKakitangan || [],
     [audits]
@@ -226,6 +236,14 @@ export default function ShowByName() {
         header: "Penemuan / Perkara",
         accessorKey: "catatanAudit",
       },
+{
+        header: "Surat Dikeluarkan",
+        accessorKey: "",
+      },
+      {
+        header: "Peringkat",
+        accessorKey: "",
+      },
       {
         header: "Notis Peringatan",
         cell: ({ row }) => (
@@ -333,6 +351,7 @@ export default function ShowByName() {
               <Col xs={12}>
                 <Form.Group>
                   <Form.Label>Nama Kakitangan</Form.Label>
+
                   <Form.Control
                     type="text"
                     value={kakitangan.namaKakitangan}
@@ -346,6 +365,7 @@ export default function ShowByName() {
               <Col xs={12}>
                 <Form.Group>
                   <Form.Label>ID Kakitangan</Form.Label>
+
                   <Form.Control
                     type="text"
                     value={kakitangan.idKakitangan}
@@ -435,7 +455,7 @@ export default function ShowByName() {
                     idKakitangan: kakitangan.idKakitangan,
                   }}
                 >
-                  <Button className="to-page-tambah-ketidakpatuhan-btn">
+                  <Button className="to-page-tambah-risiko-tinggi-btn">
                     Tambah Risiko Tinggi
                   </Button>
                 </Link>
@@ -469,6 +489,7 @@ export default function ShowByName() {
             <div className="functional-btns-container mt-4">
               <div>
                 <ExportButton onClick={handleExportReportIndividu} />
+                
                 <ImportButton disabled={true} />
               </div>
 
