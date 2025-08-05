@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Row, Col, Form, Button, Alert, Container } from "react-bootstrap";
-import CreateKakitangan from "../tetapan kriteria/Kakitangan/Create";
+import CreateKakitangan from "../tetapan-kriteria/kakitangan/Create";
 import SearchResultUntukLaporanIndividu from "./Show";
 import "../../assets/styles/styles_laporan_individu.css";
 import axiosCustom from "../../axios";

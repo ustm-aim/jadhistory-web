@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
-import { Row, Col, Form, Button, Container, Dropdown, DropdownButton } from "react-bootstrap";
+import { Row, Col, Form, Button, Container } from "react-bootstrap";
 import TableComponent from "../../components/TableComponent";
-import ExportButton from "../../components/functional buttons/ExportBtn";
-import ImportButton from "../../components/functional buttons/ImportBtn";
+import ExportButton from "../../components/functional-buttons/ExportBtn";
+import ImportButton from "../../components/functional-buttons/ImportBtn";
 import useLaporanIndividuStore from "../../store/laporan-individu-store";
 import { FaFileDownload } from "react-icons/fa";
 import "../../assets/styles/styles_laporan_individu.css";
@@ -29,7 +29,7 @@ export default function ShowByName() {
         if (!idKakitangan) return;
 
         const response = await axiosCustom.get(
-          `laporan-individu/hasil-carian/${idKakitangan}`
+          `laporan-individu/hasil-carian/kesalahan-berulang/${idKakitangan}`
         );
         setAudits(response.data);
       } catch (error) {
@@ -120,6 +120,14 @@ export default function ShowByName() {
       {
         header: "Catatan",
         accessorKey: "catatanAudit",
+      },
+      {
+        header: "Surat Dikeluarkan",
+        accessorKey: "",
+      },
+      {
+        header: "Peringkat",
+        accessorKey: "",
       },
       {
         header: "Notis Peringatan",
@@ -349,27 +357,28 @@ export default function ShowByName() {
           </div>
         </div>
 
-        {/* Laporan Ketidakpatuhan Kakitangan */}
+        {/* Repeated Misdemeanour Indivdual Report */}
         <div className="mt-4">
           <Container fluid>
             <div className="laporan-individu-table">
               <Row className="align-items-center">
                 <Col xs={12} md={8}>
                   <h3 className="laporan-individu-table-title">
-                    Senarai Laporan Ketidakpatuhan Kakitangan
+                    Senarai Laporan Kesalahan Berulang
                   </h3>
                 </Col>
+
                 <Col xs={12} md={4} className="mt-2 mt-md-0 text-md-end">
                   <Link
-                    to="/tambah-ketidakpatuhan"
+                    to="/tambah-kesalahan-berulang"
                     state={{
                       id: kakitangan.id,
                       namaKakitangan: kakitangan.namaKakitangan,
                       idKakitangan: kakitangan.idKakitangan,
                     }}
                   >
-                    <Button className="to-page-tambah-ketidakpatuhan-btn">
-                      Tambah Ketidakpatuhan
+                    <Button className="to-page-tambah-kesalahan-berulang-btn">
+                      Tambah Kesalahan Berulang
                     </Button>
                   </Link>
                 </Col>
@@ -384,7 +393,7 @@ export default function ShowByName() {
                   <Form.Group className="col-md-12">
                     <Form.Control
                       type="text"
-                      placeholder="Carian melalui data ketidakpatuhan kakitangan . . ."
+                      placeholder="Carian melalui data kesalahan berulang kakitangan . . ."
                       value={filterValue}
                       onChange={(e) => onFilterChange(e.target.value)}
                     />
@@ -407,7 +416,7 @@ export default function ShowByName() {
           </Container>
         </div>
 
-        {/* Laporan Risiko Tinggi */}
+        {/* High Risk Individual Report */}
         <div className="mt-5 pt-5">
           <Container fluid>
             <Row className="align-items-center">
@@ -416,6 +425,7 @@ export default function ShowByName() {
                   Senarai Laporan Risiko Tinggi Kakitangan
                 </h3>
               </Col>
+              
               <Col xs={12} md={4} className="mt-2 mt-md-0 text-md-end">
                 <Link
                   to="/tambah-risiko-tinggi"

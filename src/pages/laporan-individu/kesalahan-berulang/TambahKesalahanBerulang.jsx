@@ -6,18 +6,22 @@ import useLaporanIndividuStore from "../../../store/laporan-individu-store";
 import { useOptionStore } from "../../../store/option-store";
 import "../../../assets/styles/styles_laporan_individu.css";
 
-function TambahKetidakpatuhan() {
-  // ------- FE -------------
+function TambahKesalahanBerulang() {
+  /* ************************************************************************/
+  /* *************************** FRONTEND ***********************************/
+  /* ************************************************************************/
+
   // Form validation
   const {
     handleSubmit,
     control,
     reset,
     setValue,
+    watch,
     formState: { errors },
   } = useForm();
 
-  // handle create of ketidakpatuhan kakitangan
+  // Handle creation of ketidakpatuhan kakitangan
   const { handleCreateLaporanIndividu } = useLaporanIndividuStore();
 
   const onSubmit = (data) => {
@@ -40,11 +44,15 @@ function TambahKetidakpatuhan() {
     setValue("kakitanganId", id);
   }, [id, setValue]);
 
-  // ___________________________________ Backend __________________________________
+  const selectedFiles = watch("notisPeringatan");
+
+  /* ************************************************************************/
+  /* **************************** BACKEND ***********************************/
+  /* ************************************************************************/
+  const [selectedJawatan, setSelectedJawatan] = useState("");
+
   const [selectedWilayah, setSelectedWilayah] = useState("");
   const [selectedCawangan, setSelectedCawangan] = useState("");
-
-  const [selectedJawatan, setSelectedJawatan] = useState("");
 
   const [selectedBahagian, setSelectedBahagian] = useState("");
   const [selectedJabatan, setSelectedJabatan] = useState("");
@@ -59,14 +67,14 @@ function TambahKetidakpatuhan() {
 
   // Display options
   const {
+    jawatanOptions,
+    displayJawatans,
+
     wilayahOptions,
     displayWilayahs,
 
     cawanganOptions,
     displayCawangans,
-
-    jawatanOptions,
-    displayJawatans,
 
     bahagianOptions,
     displayBahagians,
@@ -92,14 +100,14 @@ function TambahKetidakpatuhan() {
     kriteriaKetidakpatuhanOptions,
     displayKriteriaKetidakpatuhans,
   } = useOptionStore((state) => ({
+    jawatanOptions: state.jawatanOptions,
+    displayJawatans: state.displayJawatans,
+
     wilayahOptions: state.wilayahOptions,
     displayWilayahs: state.displayWilayahs,
 
     cawanganOptions: state.cawanganOptions,
     displayCawangans: state.displayCawangans,
-
-    jawatanOptions: state.jawatanOptions,
-    displayJawatans: state.displayJawatans,
 
     bahagianOptions: state.bahagianOptions,
     displayBahagians: state.displayBahagians,
@@ -127,15 +135,6 @@ function TambahKetidakpatuhan() {
   }));
 
   useEffect(() => {
-    // Fetch options based on `selectedWilayah`
-    if (selectedWilayah) {
-      displayCawangans(selectedWilayah);
-    }
-
-    displayWilayahs();
-  }, [selectedWilayah, displayWilayahs, displayCawangans]);
-
-  useEffect(() => {
     // Fetch options based on `selectedJawatan`
     if (selectedJawatan) {
       displayJawatans(selectedJawatan);
@@ -143,6 +142,15 @@ function TambahKetidakpatuhan() {
 
     displayJawatans();
   }, [selectedJawatan, displayJawatans, displayJawatans]);
+
+  useEffect(() => {
+    // Fetch options based on `selectedWilayah`
+    if (selectedWilayah) {
+      displayCawangans(selectedWilayah);
+    }
+
+    displayWilayahs();
+  }, [selectedWilayah, displayWilayahs, displayCawangans]);
 
   useEffect(() => {
     // Fetch options based on `selectedBahagian`
@@ -191,10 +199,10 @@ function TambahKetidakpatuhan() {
       <div className="page-title">
         <h2>Laporan Individu</h2>
         <hr />
-        <h3>Tambah Ketidakpatuhan Kakitangan</h3>
+        <h3>Tambah Kesalahan Berulang Kakitangan</h3>
       </div>
 
-      <div className="tambah-ketidakpatuhan-form-container">
+      <div className="tambah-kesalahan-berulang-form-container">
         <Container>
           <div>
             <h4>Maklumat Kakitangan</h4>
@@ -230,6 +238,7 @@ function TambahKetidakpatuhan() {
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Wilayah</Form.Label>
+
                     <Controller
                       id="wilayahId"
                       name="wilayahId"
@@ -269,6 +278,7 @@ function TambahKetidakpatuhan() {
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Cawangan</Form.Label>
+
                     <Controller
                       id="cawanganId"
                       name="cawanganId"
@@ -320,6 +330,7 @@ function TambahKetidakpatuhan() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
+
                       <Controller
                         id="jawatanId"
                         name="jawatanId"
@@ -358,6 +369,7 @@ function TambahKetidakpatuhan() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Bahagian</Form.Label>
+
                     <Controller
                       id="bahagianId"
                       name="bahagianId"
@@ -403,6 +415,7 @@ function TambahKetidakpatuhan() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Jabatan</Form.Label>
+
                     <Controller
                       id="jabatanId"
                       name="jabatanId"
@@ -445,6 +458,7 @@ function TambahKetidakpatuhan() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Unit</Form.Label>
+
                     <Controller
                       id="unitId"
                       name="unitId"
@@ -494,6 +508,7 @@ function TambahKetidakpatuhan() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Tarikh Mesyuarat Penutup</Form.Label>
+
                     <Controller
                       id="tarikhAudit"
                       name="tarikhAudit"
@@ -524,6 +539,7 @@ function TambahKetidakpatuhan() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Jenis Audit</Form.Label>
+
                     <Controller
                       id="jenisAuditId"
                       name="jenisAuditId"
@@ -571,6 +587,7 @@ function TambahKetidakpatuhan() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Skop Semakan</Form.Label>
+
                     <Controller
                       id="skopSemakanId"
                       name="skopSemakanId"
@@ -616,6 +633,7 @@ function TambahKetidakpatuhan() {
                 <Col>
                   <Form.Group>
                     <Form.Label>Skop Kriteria Ketidakpatuhan</Form.Label>
+
                     <Controller
                       id="skopKriteriaId"
                       name="skopKriteriaId"
@@ -666,6 +684,7 @@ function TambahKetidakpatuhan() {
               <Row>
                 <Form.Group>
                   <Form.Label>Aktiviti Semakan</Form.Label>
+
                   <Controller
                     id="aktivitiSemakanId"
                     name="aktivitiSemakanId"
@@ -711,6 +730,7 @@ function TambahKetidakpatuhan() {
               <Row>
                 <Form.Group>
                   <Form.Label>Kriteria Ketidakpatuhan</Form.Label>
+
                   <Controller
                     id="kriteriaKetidakpatuhanId"
                     name="kriteriaKetidakpatuhanId"
@@ -764,6 +784,7 @@ function TambahKetidakpatuhan() {
               <Row>
                 <Form.Group>
                   <Form.Label>Tahap Risiko</Form.Label>
+
                   <div>
                     <Row className="radio-tambah-ketidakpatuhan">
                       <Col>
@@ -831,6 +852,7 @@ function TambahKetidakpatuhan() {
               <Row>
                 <Form.Group>
                   <Form.Label>Kesalahan Berulang</Form.Label>
+
                   <div>
                     <Row className="radio-kesalahan-berulang">
                       <Col>
@@ -876,6 +898,7 @@ function TambahKetidakpatuhan() {
               <Row>
                 <Form.Group>
                   <Form.Label>Catatan</Form.Label>
+
                   <Controller
                     name="catatanAudit"
                     control={control}
@@ -895,23 +918,39 @@ function TambahKetidakpatuhan() {
               <Row>
                 <Form.Group>
                   <Form.Label>Notis Peringatan</Form.Label>
-                  <Controller
-                    name="notisPeringatan"
-                    control={control}
-                    defaultValue={null}
-                    render={({ field: { onChange } }) => (
-                      <Form.Control
-                        type="file"
-                        onChange={(e) => onChange(e.target.files[0])}
-                      />
-                    )}
-                  />
+
+                <Controller
+                  name="notisPeringatan"
+                  control={control}
+                  defaultValue={[]} // store files as array
+                  render={({ field: { onChange, value } }) => (
+                    <Form.Control
+                      type="file"
+                      multiple
+                      onChange={(e) => {
+                        const newFiles = Array.from(e.target.files);
+                        const combinedFiles = [...(value || []), ...newFiles];
+                        onChange(combinedFiles);
+                        e.target.value = ''; // reset input so selecting same file again works
+                      }}
+                    />
+                  )}
+                />
+
                 </Form.Group>
+
+                {selectedFiles && selectedFiles.length > 0 && (
+                  <ul>
+                    {selectedFiles.map((file, index) => (
+                      <li key={index}>{file.name}</li>
+                    ))}
+                  </ul>
+                )}
               </Row>
             </div>
 
-            <div className="tambah-ketidakpatuhan-actions">
-              <Button type="submit" className="tambah-ketidakpatuhan-btn">
+            <div className="tambah-kesalahan-berulang-actions">
+              <Button type="submit" className="tambah-kesalahan-berulang-btn">
                 Simpan
               </Button>{" "}
 
@@ -926,4 +965,4 @@ function TambahKetidakpatuhan() {
   );
 }
 
-export default TambahKetidakpatuhan;
+export default TambahKesalahanBerulang;

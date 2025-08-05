@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Row, Col, Form, Button, Container } from "react-bootstrap";
 import TableComponent from "../../components/TableComponent";
-import ExportButton from "../../components/functional buttons/ExportBtn";
-import ImportButton from "../../components/functional buttons/ImportBtn";
+import ExportButton from "../../components/functional-buttons/ExportBtn";
+import ImportButton from "../../components/functional-buttons/ImportBtn";
 import useLaporanIndividuStore from "../../store/laporan-individu-store";
 import "../../assets/styles/styles_laporan_individu.css";
 import * as FileSaver from "file-saver";
@@ -84,6 +84,14 @@ function SearchResultUntukLaporanIndividu({ searchResults }) {
         header: "Catatan",
         accessorKey: "catatanAudit",
       },
+      {
+          header: "Surat Dikeluarkan",
+          accessorKey: "",
+        },
+        {
+          header: "Peringkat",
+          accessorKey: "",
+        },
       {
         header: "Tindakan",
         cell: ({ row }) => (

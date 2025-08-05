@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Form, Row, Container, Button } from "react-bootstrap";
 import TableComponent from "../../components/TableComponent"; 
-import CreateKakitangan from "../tetapan kriteria/Kakitangan/Create";
+import CreateKakitangan from "../tetapan-kriteria/kakitangan/Create";
 import useKakitanganStore from "../../store/kakitangan-store";
 import "../../assets/styles/styles_laporan_individu.css";
 import ShowByName from "./ShowByName";
