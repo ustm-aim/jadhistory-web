@@ -4,12 +4,11 @@ import { Controller } from "react-hook-form";
 export const NotisPeringatanSectionComponent = ({ index, control, remove, errors }) => {
   return (
     <div className="dashed-border p-3 mb-3">
-      {/* Notis Peringatan File Upload */}
       <Form.Group className="mb-3">
         <Form.Label>{`Notis Peringatan ${index + 1}`}</Form.Label>
 
         <Controller
-          name={`sections.${index}.notisPeringatan`}
+          name={`notisPeringatan.${index}.notisPeringatan`}
           control={control}
           defaultValue={[]}
           rules={{
@@ -25,9 +24,9 @@ export const NotisPeringatanSectionComponent = ({ index, control, remove, errors
           )}
         />
 
-        {errors.sections?.[index]?.notisPeringatan && (
+        {errors.notisPeringatan?.[index]?.notisPeringatan && (
           <span className="error-message">
-            {errors.sections[index].notisPeringatan.message}
+            {errors.notisPeringatan[index].notisPeringatan.message}
           </span>
         )}
       </Form.Group>
@@ -39,7 +38,7 @@ export const NotisPeringatanSectionComponent = ({ index, control, remove, errors
             <Form.Label>{`Tarikh Surat Dikeluarkan ${index + 1}`}</Form.Label>
 
             <Controller
-              name={`sections.${index}.tarikhSuratDikeluarkan`}
+              name={`notisPeringatan.${index}.tarikhSuratDikeluarkan`}
               control={control}
               defaultValue=""
               rules={{
@@ -55,9 +54,9 @@ export const NotisPeringatanSectionComponent = ({ index, control, remove, errors
               )}
             />
 
-            {errors.sections?.[index]?.tarikhSuratDikeluarkan && (
+            {errors.notisPeringatan?.[index]?.tarikhSuratDikeluarkan && (
               <span className="error-message">
-                {errors.sections[index].tarikhSuratDikeluarkan.message}
+                {errors.notisPeringatan[index].tarikhSuratDikeluarkan.message}
               </span>
             )}
           </Form.Group>
@@ -69,7 +68,7 @@ export const NotisPeringatanSectionComponent = ({ index, control, remove, errors
             <Form.Label>{`Peringkat ${index + 1}`}</Form.Label>
             
             <Controller
-              name={`sections.${index}.peringkat`}
+              name={`notisPeringatan.${index}.peringkat`}
               control={control}
               defaultValue=""
               rules={{
@@ -85,9 +84,9 @@ export const NotisPeringatanSectionComponent = ({ index, control, remove, errors
               )}
             />
             
-            {errors.sections?.[index]?.peringkat && (
+            {errors.notisPeringatan?.[index]?.peringkat && (
               <span className="error-message">
-                {errors.sections[index].peringkat.message}
+                {errors.notisPeringatan[index].peringkat.message}
               </span>
             )}
           </Form.Group>
