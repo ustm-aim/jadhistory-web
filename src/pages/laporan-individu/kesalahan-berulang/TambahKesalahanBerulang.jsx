@@ -21,10 +21,10 @@ function TambahKesalahanBerulang() {
     formState: { errors },
   } = useForm();
 
-  // Notis peringatan sections
+  // Notis peringatan inputs sections
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "sections",
+    name: "notisPeringatan",
   });
 
   // Navigate to the previous page
@@ -193,10 +193,10 @@ function TambahKesalahanBerulang() {
   }, [selectedAktivitiSemakan, displayKriteriaKetidakpatuhans]);
 
   // Handle creation of ketidakpatuhan kakitangan
-  const { handleCreateLaporanIndividu } = useLaporanIndividuStore();
+  const { handleCreateKesalahanBerulang } = useLaporanIndividuStore();
 
   const onSubmit = (data) => {
-    handleCreateLaporanIndividu(data);
+    handleCreateKesalahanBerulang(data);
   };
 
   return (
@@ -243,6 +243,7 @@ function TambahKesalahanBerulang() {
 
             <Form onSubmit={handleSubmit(onSubmit)} onReset={reset}>
               <Row>
+                {/* Wilayah */}
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Wilayah</Form.Label>
@@ -282,7 +283,8 @@ function TambahKesalahanBerulang() {
                     />
                   </Form.Group>
                 </Col>
-
+                
+                {/* Cawangan */}
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Cawangan</Form.Label>
@@ -332,8 +334,9 @@ function TambahKesalahanBerulang() {
               <div className="maklumat-terperinci-container">
                 <h4>Maklumat Kakitangan Terperinci</h4>
                 <hr />
-
+                
                 <Row>
+                  {/* Jawatan */}
                   <Col>
                     <Form.Group>
                       <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
@@ -374,6 +377,7 @@ function TambahKesalahanBerulang() {
                     </Form.Group>
                   </Col>
 
+                  {/* Bahagian */}
                   <Col>
                     <Form.Group>
                       <Form.Label>Bahagian</Form.Label>
@@ -420,6 +424,7 @@ function TambahKesalahanBerulang() {
                 </Row>
 
                 <Row>
+                  {/* Jabatan */}
                   <Col>
                     <Form.Group>
                       <Form.Label>Jabatan</Form.Label>
@@ -462,7 +467,8 @@ function TambahKesalahanBerulang() {
                       />
                     </Form.Group>
                   </Col>
-
+                  
+                  {/* Unit */}
                   <Col>
                     <Form.Group>
                       <Form.Label>Unit</Form.Label>
@@ -513,6 +519,7 @@ function TambahKesalahanBerulang() {
                 <hr />
 
                 <Row>
+                  {/* Tarikh mesyuarat penutup */}
                   <Col>
                     <Form.Group>
                       <Form.Label>Tarikh Mesyuarat Penutup</Form.Label>
@@ -543,7 +550,8 @@ function TambahKesalahanBerulang() {
                       />
                     </Form.Group>
                   </Col>
-
+                  
+                  {/* Jenis audit */}
                   <Col>
                     <Form.Group>
                       <Form.Label>Jenis Audit</Form.Label>
@@ -592,6 +600,7 @@ function TambahKesalahanBerulang() {
                 </Row>
 
                 <Row>
+                  {/* Skop semakan */}
                   <Col>
                     <Form.Group>
                       <Form.Label>Skop Semakan</Form.Label>
@@ -637,7 +646,8 @@ function TambahKesalahanBerulang() {
                       />
                     </Form.Group>
                   </Col>
-
+                  
+                  {/* Skop kriteria ketidakpatuhan */}
                   <Col>
                     <Form.Group>
                       <Form.Label>Skop Kriteria Ketidakpatuhan</Form.Label>
@@ -689,6 +699,7 @@ function TambahKesalahanBerulang() {
                   </Col>
                 </Row>
 
+                {/* Aktiviti semakan */}
                 <Row>
                   <Form.Group>
                     <Form.Label>Aktiviti Semakan</Form.Label>
@@ -734,7 +745,8 @@ function TambahKesalahanBerulang() {
                     />
                   </Form.Group>
                 </Row>
-
+                
+                {/* Kriteria ketidakpatuhan */}
                 <Row>
                   <Form.Group>
                     <Form.Label>Kriteria Ketidakpatuhan</Form.Label>
@@ -788,7 +800,8 @@ function TambahKesalahanBerulang() {
                     />
                   </Form.Group>
                 </Row>
-
+                
+                {/* Tahap risiko */}
                 <Row>
                   <Form.Group>
                     <Form.Label>Tahap Risiko</Form.Label>
@@ -856,7 +869,8 @@ function TambahKesalahanBerulang() {
                     </div>
                   </Form.Group>
                 </Row>
-
+                
+                {/* Kesalahan berulang */}
                 <Row>
                   <Form.Group>
                     <Form.Label>Kesalahan Berulang</Form.Label>
@@ -903,6 +917,7 @@ function TambahKesalahanBerulang() {
                   </Form.Group>
                 </Row>
 
+                {/* Catatan */}
                 <Row>
                   <Form.Group>
                     <Form.Label>Catatan</Form.Label>
@@ -922,8 +937,9 @@ function TambahKesalahanBerulang() {
                     />
                   </Form.Group>
                 </Row>
-
+                
                 {/* Dynamic Notis Peringatan Sections */}
+                {/* Notis peringatan file, tarikh surat dikeluarkan & peringkat */}
                 {fields.map((field, index) => (
                   <Row key={field.id} className="mb-3">
                     <Col>
@@ -937,7 +953,7 @@ function TambahKesalahanBerulang() {
                   </Row>
                 ))}
 
-                {/* Instructional Label (if no notis yet) */}
+                {/* Instructional Label (if no notice yet) */}
                 {fields.length === 0 && (
                   <Row>
                     <Col>
@@ -960,7 +976,7 @@ function TambahKesalahanBerulang() {
                   </Row>
                 )}
 
-                {/* Add Button */}
+                {/* Add button notis peringatan */}
                 <Row>
                   <Col>
                     <Button
@@ -978,7 +994,8 @@ function TambahKesalahanBerulang() {
                   </Col>
                 </Row>
               </div>
-
+              
+              {/* Simpan & kembali button */}
               <div className="tambah-kesalahan-berulang-actions">
                 <Button type="submit" className="tambah-kesalahan-berulang-btn">
                   Simpan
