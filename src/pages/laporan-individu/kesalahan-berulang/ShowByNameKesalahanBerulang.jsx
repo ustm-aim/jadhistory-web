@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate, Link } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { Row, Col, Form, Button, Container } from "react-bootstrap";
 import TableComponent from "../../../components/TableComponent";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
@@ -91,7 +91,7 @@ export default function ShowByNameKesalahanBerulang() {
       },
       {
         header: "Jawatan",
-        accessorKey: "jawatanKakitangan",
+        accessorKey: "jawatan.namaJawatan",
       },
       {
         header: "Bahagian",
@@ -130,27 +130,63 @@ export default function ShowByNameKesalahanBerulang() {
         accessorKey: "catatanAudit",
       },
       {
-        header: "Surat Dikeluarkan",
-        accessorKey: "",
+        header: "Tarikh Surat Dikeluarkan",
+        cell: ({ row }) => {
+          const peringatans = row.original.audit_peringatans || [];
+          return (
+            <div className="flex flex-col gap-1">
+              {peringatans.map((peringatan, index) => (
+                <div key={index} className="border-b border-gray-300 pb-1">
+                  {peringatan.tarikhSuratDikeluarkan || "N/A"}
+                </div>
+              ))}
+            </div>
+          );
+        },
       },
       {
         header: "Peringkat",
-        accessorKey: "",
+        cell: ({ row }) => {
+          const peringatans = row.original.audit_peringatans || [];
+          return (
+            <div className="flex flex-col gap-1">
+              {peringatans.map((peringatan, index) => (
+                <div key={index} className="border-b border-gray-300 pb-1">
+                  {peringatan.peringkat || "N/A"}
+                </div>
+              ))}
+            </div>
+          );
+        },
       },
       {
         header: "Notis Peringatan",
-        cell: ({ row }) => (
-          <>
-            <a 
-              href="/files/12345_Notis_Peringatan.pdf" 
-              className="file-download-link d-inline-flex align-items-center gap-2"
-              download
-            >
-              <FaFileDownload size={35} />
-              12345_Notis Peringatan.pdf
-            </a>
-          </>
-        ),
+        cell: ({ row }) => {
+          const files = row.original.audit_peringatans || [];
+          const baseURL = "http://127.0.0.1:8000/storage";
+
+          return (
+            <div className="flex flex-col gap-1">
+              {files.map((file, index) => (
+                <div key={index} className="border-b border-gray-300 pb-1">
+                  {file.notisPeringatanPath ? (
+                    <a
+                      href={`${baseURL}/${file.notisPeringatanPath.replace(/^storage[\\/]/, '').replace(/\\/g, '/')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-500 hover:underline flex items-center gap-2"
+                    >
+                      <FaFileDownload size={20} />
+                      {file.notisPeringatanFile}
+                    </a>
+                  ) : (
+                    <span>-</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          );
+        },
       },
       {
         header: "Tindakan",
@@ -217,6 +253,8 @@ export default function ShowByNameKesalahanBerulang() {
         reportIndividu.kriteria_ketidakpatuhan?.namaKriteriaKetidakpatuhan ||
         "",
       Catatan: reportIndividu.catatanAudit,
+      "Tarikh Surat Dikeluarkan": reportIndividu.audit_peringatans?.map(p => p.tarikhSuratDikeluarkan).join("; ") || "",
+      "Peringkat": reportIndividu.audit_peringatans?.map(p => p.peringkat).join("; ") || "",
     }));
 
     // Convert to CSV format
