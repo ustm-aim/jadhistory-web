@@ -77,9 +77,9 @@ export const NotisPeringatanSectionComponent = ({ index, control, remove, errors
               render={({ field }) => (
                 <Form.Select {...field}>
                   <option value="">Pilih peringkat</option>
-                  <option value="wilayah">Wilayah</option>
-                  <option value="cawangan">Cawangan</option>
-                  <option value="operasi">Operasi</option>
+                  <option value="WILAYAH">Wilayah</option>
+                  <option value="CAWANGAN">Cawangan</option>
+                  <option value="OPERASI">Operasi</option>
                 </Form.Select>
               )}
             />
