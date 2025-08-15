@@ -2,7 +2,7 @@ import { create } from "zustand";
 import axiosCustom from "../axios";
 import { FaFileDownload } from "react-icons/fa";
 
-const useLaporanKumulatifKesalahanBerulangStore = create((set) => ({
+const useLaporanKetidakpatuhanStore = create((set) => ({
     audits: [],
     columns: [
         {
@@ -82,6 +82,14 @@ const useLaporanKumulatifKesalahanBerulangStore = create((set) => ({
           accessorKey: "catatanAudit",
         },
         {
+          header: "Surat Dikeluarkan",
+          accessorKey: "",
+        },
+        {
+          header: "Peringkat",
+          accessorKey: "",
+        },
+        {
           header: "Notis Peringatan",
           cell: ({ row }) => (
             <>
@@ -114,4 +122,4 @@ const useLaporanKumulatifKesalahanBerulangStore = create((set) => ({
 
 }));
 
-export default useLaporanKumulatifKesalahanBerulangStore;
+export default useLaporanKetidakpatuhanStore;
