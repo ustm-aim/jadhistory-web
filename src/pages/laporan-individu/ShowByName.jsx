@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { Row, Col, Form } from "react-bootstrap";
+import { Row, Col, Form, Button } from "react-bootstrap";
 import ShowByNameKetidakpatuhan from "./ketidakpatuhan/ShowByNameKetidakpatuhan";
 import ShowByNameRisikoTinggi from "./risiko-tinggi/ShowByNameRisikoTinggi";
 import "../../assets/styles/styles_laporan_individu.css";
@@ -11,6 +11,9 @@ export default function ShowByName() {
   // Retrieve kakitangan from state, or undefined if not passed
   const location = useLocation();
   const kakitangan = location.state?.kakitangan;
+
+  // Navigate to the previous page
+  const navigate = useNavigate();
   
   return (
     <>
@@ -60,6 +63,15 @@ export default function ShowByName() {
 
         {/* High risk individual report */}
         <ShowByNameRisikoTinggi />
+
+        <div className="back-btn-container">
+          <Button
+            className="functional-btn"
+            onClick={() => navigate(-1)}
+          >
+            Kembali
+          </Button>
+        </div>
       </div>
     </>
   );
