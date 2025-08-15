@@ -11,7 +11,7 @@ import axiosCustom from "../../../axios";
 import * as FileSaver from "file-saver";
 import * as Papa from "papaparse";
 
-export default function ShowByNameKesalahanBerulang() {
+export default function ShowByNameKetidakpatuhan() {
   /* ************************************************************************/
   /* *************************** FRONTEND ***********************************/
   /* ************************************************************************/
@@ -35,7 +35,7 @@ export default function ShowByNameKesalahanBerulang() {
         if (!idKakitangan) return;
 
         const response = await axiosCustom.get(
-          `laporan-individu/hasil-carian/kesalahan-berulang/${idKakitangan}`
+          `laporan-individu/hasil-carian/ketidakpatuhan/${idKakitangan}`
         );
         setAudits(response.data);
       } catch (error) {
@@ -262,34 +262,34 @@ export default function ShowByNameKesalahanBerulang() {
 
     // Create a Blob and save as CSV file
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+
     FileSaver.saveAs(blob, "SENARAI KESALAHAN BERULANG.csv");
   };
 
   return (
     <>
       <div className="page-content">
-        {/* Repeated Misdemeanour Indivdual Report */}
         <div className="mt-4">
           <Container fluid>
             <div className="laporan-individu-table">
               <Row className="align-items-center">
                 <Col xs={12} md={8}>
                   <h3 className="laporan-individu-table-title">
-                    Senarai Laporan Kesalahan Berulang
+                    Senarai Laporan Ketidakpatuhan
                   </h3>
                 </Col>
 
                 <Col xs={12} md={4} className="mt-2 mt-md-0 text-md-end">
                   <Link
-                    to="/tambah-kesalahan-berulang"
+                    to="/tambah-ketidakpatuhan"
                     state={{
                       id: kakitangan.id,
                       namaKakitangan: kakitangan.namaKakitangan,
                       idKakitangan: kakitangan.idKakitangan,
                     }}
                   >
-                    <Button className="to-page-tambah-kesalahan-berulang-btn">
-                      Tambah Kesalahan Berulang
+                    <Button className="to-page-tambah-ketidakpatuhan-btn">
+                      Tambah Ketidakpatuhan
                     </Button>
                   </Link>
                 </Col>
