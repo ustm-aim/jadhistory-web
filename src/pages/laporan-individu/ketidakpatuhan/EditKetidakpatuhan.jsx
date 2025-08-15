@@ -7,7 +7,7 @@ import { useOptionStore } from "../../../store/option-store";
 import { NotisPeringatanSectionComponent } from "../../../components/NotisPeringatanSectionComponent";
 import "../../../assets/styles/styles_laporan_individu.css";
 
-function EditKesalahanBerulang() {
+function EditKetidakpatuhan() {
   /* ************************************************************************/
   /* *************************** FRONTEND ***********************************/
   /* ************************************************************************/
@@ -20,10 +20,10 @@ function EditKesalahanBerulang() {
     setValue,
   } = useForm();
 
-  // Notis peringatan sections
+  // Notis peringatan inputs sections
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "sections",
+    name: "notisPeringatanInputs",
   });
 
   // Navigate to the previous page
@@ -345,7 +345,7 @@ function EditKesalahanBerulang() {
         <h3>Edit Ketidakpatuhan Kakitangan</h3>
       </div>
 
-      <div className="edit-kesalahan-berulang-form-container">
+      <div className="edit-ketidakpatuhan-form-container">
         <Container>
           <div>
             <h4>Maklumat Kakitangan</h4>
@@ -912,7 +912,7 @@ function EditKesalahanBerulang() {
                   <Form.Label>Tahap Risiko</Form.Label>
 
                   <div>
-                    <Row className="radio-edit-kesalahan-berulang">
+                    <Row className="radio-edit-ketidakpatuhan">
                       <Col>
                         <Controller
                           name="tahapRisikoAudit"
@@ -977,7 +977,7 @@ function EditKesalahanBerulang() {
                   <Form.Label>Kesalahan Berulang</Form.Label>
 
                   <div>
-                    <Row className="radio-kesalahan-berulang">
+                    <Row className="radio-ketidakpatuhan">
                       <Col>
                         <Controller
                           name="kesalahanBerulang"
@@ -1052,7 +1052,7 @@ function EditKesalahanBerulang() {
                 </Row>
               ))}
 
-              {/* Instructional Label (if no notis yet) */}
+              {/* Instructional Label (if no notice yet) */}
               {fields.length === 0 && (
                 <Row>
                   <Col>
@@ -1094,8 +1094,8 @@ function EditKesalahanBerulang() {
               </Row>
             </div>
 
-            <div className="edit-kesalahan-berulang-actions">
-              <Button type="submit" className="tambah-kesalahan-berulang-btn">
+            <div className="edit-ketidakpatuhan-actions">
+              <Button type="submit" className="tambah-ketidakpatuhan-btn">
                 Simpan
               </Button>{" "}
 
@@ -1110,4 +1110,4 @@ function EditKesalahanBerulang() {
   );
 }
 
-export default EditKesalahanBerulang;
+export default EditKetidakpatuhan;
