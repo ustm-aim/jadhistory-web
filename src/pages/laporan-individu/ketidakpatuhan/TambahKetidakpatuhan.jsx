@@ -7,7 +7,7 @@ import { useOptionStore } from "../../../store/option-store";
 import { NotisPeringatanSectionComponent } from "../../../components/NotisPeringatanSectionComponent";
 import "../../../assets/styles/styles_laporan_individu.css";
 
-function TambahKesalahanBerulang() {
+function TambahKetidakpatuhan() {
   /* ************************************************************************/
   /* *************************** FRONTEND ***********************************/
   /* ************************************************************************/
@@ -205,10 +205,10 @@ function TambahKesalahanBerulang() {
         <h2>Laporan Individu</h2>
         <hr />
 
-        <h3>Tambah Kesalahan Berulang Kakitangan</h3>
+        <h3>Tambah Ketidakpatuhan Kakitangan</h3>
       </div>
 
-      <div className="tambah-kesalahan-berulang-form-container">
+      <div className="tambah-ketidakpatuhan-form-container">
         <Container>
           <div>
             <h4>Maklumat Kakitangan</h4>
@@ -807,7 +807,7 @@ function TambahKesalahanBerulang() {
                     <Form.Label>Tahap Risiko</Form.Label>
 
                     <div>
-                      <Row className="radio-tambah-kesalahan-berulang">
+                      <Row className="radio-tambah-ketidakpatuhan">
                         <Col>
                           <Controller
                             name="tahapRisikoAudit"
@@ -876,7 +876,7 @@ function TambahKesalahanBerulang() {
                     <Form.Label>Kesalahan Berulang</Form.Label>
 
                     <div>
-                      <Row className="radio-kesalahan-berulang">
+                      <Row className="radio-ketidakpatuhan">
                         <Col>
                           <Controller
                             name="kesalahanBerulang"
@@ -996,8 +996,8 @@ function TambahKesalahanBerulang() {
               </div>
               
               {/* Simpan & kembali button */}
-              <div className="tambah-kesalahan-berulang-actions">
-                <Button type="submit" className="tambah-kesalahan-berulang-btn">
+              <div className="tambah-ketidakpatuhan-actions">
+                <Button type="submit" className="tambah-ketidakpatuhan-btn">
                   Simpan
                 </Button>{" "}
 
@@ -1013,4 +1013,4 @@ function TambahKesalahanBerulang() {
   );
 }
 
-export default TambahKesalahanBerulang;
+export default TambahKetidakpatuhan;
