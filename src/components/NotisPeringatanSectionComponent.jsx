@@ -12,8 +12,28 @@ export const NotisPeringatanSectionComponent = ({ index, control, remove, errors
           control={control}
           defaultValue={[]}
           rules={{
-            validate: (files) =>
-              files && files.length > 0 || "Sila pilih fail",
+            validate: (files) => {
+              if (!files || files.length === 0) {
+                return "Sila pilih fail";
+              }
+
+              const allowedTypes = ["application/pdf", "image/jpg", , "image/jpeg", "image/png"];
+              const maxSize = 10 * 1024 * 1024; // 10 MB in bytes
+
+              for (const file of files) {
+                if (!allowedTypes.includes(file.type)) {
+                  return "Hanya fail PDF, JPG, JPEG atau PNG dibenarkan";
+                }
+                
+                if (file.size > maxSize) {
+                  return `Fail "${file.name}" terlalu besar (${(file.size / 1024 / 1024).toFixed(
+                    2
+                  )} MB). Had maksimum ialah 10 MB.`;
+                }
+              }
+
+              return true;
+            },
           }}
           render={({ field: { onChange } }) => (
             <Form.Control
