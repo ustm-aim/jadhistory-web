@@ -232,11 +232,11 @@ export default function ShowByNameRisikoTinggi() {
 
   // Handle filter change
   const onFilterChange = (value) => {
-    setFilterValue(value); // UPDATE THE STATE
+    setFilterValue(value);
   };
 
   // Handle export
-  const handleExportReportIndividu = () => {
+  const handleExportRisikoTinggiReport = () => {
     // Use filteredData for export if there's a filter value (i.e., search term)
     const dataToExport = filterValue ? filteredData : data;
 
@@ -325,7 +325,7 @@ export default function ShowByNameRisikoTinggi() {
             {/* Eksport & import buttons */}
             <div className="functional-btns-container mt-4">
               <div>
-                <ExportButton onClick={handleExportReportIndividu} />
+                <ExportButton onClick={handleExportRisikoTinggiReport} />
                 
                 <ImportButton disabled={true} />
               </div>
