@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Row, Col, Form, Button, Container } from "react-bootstrap";
 import TableComponent from "../../../components/TableComponent";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import useLaporanIndividuStore from "../../../store/laporan-individu-store";
-import { FaFileDownload } from "react-icons/fa";
+import { FaFilePdf } from "react-icons/fa";
 import "../../../assets/styles/styles_laporan_individu.css";
 import axiosCustom from "../../../axios";
 import * as FileSaver from "file-saver";
@@ -22,12 +22,10 @@ export default function ShowByNameKetidakpatuhan() {
   /* ************************************************************************/
   /* **************************** BACKEND ***********************************/
   /* ************************************************************************/
+  // Delete ketidakpatuhan
   const { handleDeleteLaporanIndividu } = useLaporanIndividuStore();
 
-  // SORTING AND FILTERING
-  const [sorting, setSorting] = useState([]);
-  const [filterValue, setFilterValue] = useState("");
-
+  // Fetch ketidakpatuhan list
   useEffect(() => {
     const fetchAudits = async () => {
       try {
@@ -53,15 +51,7 @@ export default function ShowByNameKetidakpatuhan() {
     [audits]
   );
 
-  const filteredData = useMemo(() => {
-    return data.filter((row) =>
-      Object.values(row).some((value) =>
-        value?.toString().toLowerCase().includes(filterValue.toLowerCase())
-      )
-    );
-  }, [data, filterValue]);
-
-  // Table Laporan Ketidakpatuhan
+  // Table laporan ketidakpatuhan
   const columnsLaporanKetidakpatuhan = useMemo(
     () => [
       {
@@ -131,12 +121,20 @@ export default function ShowByNameKetidakpatuhan() {
       },
       {
         header: "Tarikh Surat Dikeluarkan",
-        cell: ({ row }) => {
-          const peringatans = row.original.audit_peringatans || [];
+        accessorKey: "audit_peringatans",
+        cell: ({ getValue }) => {
+          const peringatans = getValue() || [];
+
+          if (peringatans.length === 0) {
+            return "N/A";
+          }
+
           return (
             <div className="flex flex-col gap-1">
               {peringatans.map((peringatan, index) => (
-                <div key={index} className="border-b border-gray-300 pb-1">
+                <div key={index}>
+                  <span>[{ index + 1}] </span>
+
                   {peringatan.tarikhSuratDikeluarkan || "N/A"}
                 </div>
               ))}
@@ -148,10 +146,17 @@ export default function ShowByNameKetidakpatuhan() {
         header: "Peringkat",
         cell: ({ row }) => {
           const peringatans = row.original.audit_peringatans || [];
+
+          if (peringatans.length === 0) {
+            return <div>N/A</div>;
+          }
+
           return (
             <div className="flex flex-col gap-1">
               {peringatans.map((peringatan, index) => (
                 <div key={index} className="border-b border-gray-300 pb-1">
+                  <span>[{ index + 1}] </span>
+
                   {peringatan.peringkat || "N/A"}
                 </div>
               ))}
@@ -165,22 +170,31 @@ export default function ShowByNameKetidakpatuhan() {
           const files = row.original.audit_peringatans || [];
           const baseURL = "http://127.0.0.1:8000/storage";
 
+          if (files.length === 0) {
+            return <div>N/A</div>;
+          }
+
           return (
             <div className="flex flex-col gap-1">
               {files.map((file, index) => (
                 <div key={index} className="border-b border-gray-300 pb-1">
+                  <span>[{ index + 1}] </span>
+
                   {file.notisPeringatanPath ? (
                     <a
-                      href={`${baseURL}/${file.notisPeringatanPath.replace(/^storage[\\/]/, '').replace(/\\/g, '/')}`}
+                      href={`${baseURL}/${file.notisPeringatanPath
+                        .replace(/^storage[\\/]/, "")
+                        .replace(/\\/g, "/")}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-500 hover:underline flex items-center gap-2"
+                      className="text-blue-500 hover:underline"
                     >
-                      <FaFileDownload size={20} />
-                      {file.notisPeringatanFile}
+                      <FaFilePdf size={30} /> <br></br>
+                      
+                      {file.notisPeringatanFile || "N/A"}
                     </a>
                   ) : (
-                    <span>-</span>
+                    <span>N/A</span>
                   )}
                 </div>
               ))}
@@ -222,13 +236,25 @@ export default function ShowByNameKetidakpatuhan() {
     ]
   );
 
-  // HANDLE FILTER CHANGE
+  // Sorting & filtering
+  const [sorting, setSorting] = useState([]);
+  const [filterValue, setFilterValue] = useState("");
+
+  const filteredData = useMemo(() => {
+    return data.filter((row) =>
+      Object.values(row).some((value) =>
+        value?.toString().toLowerCase().includes(filterValue.toLowerCase())
+      )
+    );
+  }, [data, filterValue]);
+
+  // Handle filter change
   const onFilterChange = (value) => {
-    setFilterValue(value); // UPDATE THE STATE
+    setFilterValue(value);
   };
 
-  // HANDLE EXPORT UNIT
-  const handleExportReportIndividu = () => {
+  // Handle export
+  const handleExportKetidakpatuhanReport = () => {
     // Use filteredData for export if there's a filter value (i.e., search term)
     const dataToExport = filterValue ? filteredData : data;
 
@@ -269,8 +295,10 @@ export default function ShowByNameKetidakpatuhan() {
   return (
     <>
       <div className="page-content">
+        {/* Non-compliance indivdual report */}
         <div className="mt-4">
           <Container fluid>
+            {/* Table title and add button */}
             <div className="laporan-individu-table">
               <Row className="align-items-center">
                 <Col xs={12} md={8}>
@@ -279,6 +307,7 @@ export default function ShowByNameKetidakpatuhan() {
                   </h3>
                 </Col>
 
+                {/* Tambah ketidakpatuhan button */}
                 <Col xs={12} md={4} className="mt-2 mt-md-0 text-md-end">
                   <Link
                     to="/tambah-ketidakpatuhan"
@@ -298,6 +327,7 @@ export default function ShowByNameKetidakpatuhan() {
 
             <hr />
 
+            {/* Search input */}
             <Container fluid className="search-bar-section mb-4">
               <Form className="search-bar">
                 <Row>
@@ -320,8 +350,10 @@ export default function ShowByNameKetidakpatuhan() {
               setSorting={setSorting}
             />
 
+            {/* Eksport & import buttons */}
             <div className="functional-btns-container mt-3">
-              <ExportButton onClick={handleExportReportIndividu} />
+              <ExportButton onClick={handleExportKetidakpatuhanReport} />
+              
               <ImportButton disabled={true} />
             </div>
           </Container>
