@@ -64,6 +64,7 @@ export default function ShowByName() {
         {/* High risk individual report */}
         <ShowByNameRisikoTinggi />
 
+        {/* Kembali button */}
         <div className="back-btn-container">
           <Button
             className="functional-btn"
