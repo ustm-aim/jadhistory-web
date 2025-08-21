@@ -155,6 +155,7 @@ function TambahKetidakpatuhan() {
     if (selectedBahagian) {
       displayJabatans(selectedBahagian);
     }
+
     displayBahagians();
   }, [selectedBahagian, displayBahagians, displayJabatans]);
 
@@ -168,6 +169,7 @@ function TambahKetidakpatuhan() {
   // Fetch `JenisAudits` and `SkopSemakans` - These do not depend on user selections.
   useEffect(() => {
     displayJenisAudits();
+
     displaySkopSemakans();
   }, [displayJenisAudits, displaySkopSemakans]);
 
@@ -193,10 +195,10 @@ function TambahKetidakpatuhan() {
   }, [selectedAktivitiSemakan, displayKriteriaKetidakpatuhans]);
 
   // Handle creation of ketidakpatuhan kakitangan
-  const { handleCreateKesalahanBerulang } = useLaporanIndividuStore();
+  const { handleCreateKetidapatuhan } = useLaporanIndividuStore();
 
   const onSubmit = (data) => {
-    handleCreateKesalahanBerulang(data);
+    handleCreateKetidapatuhan(data);
   };
 
   return (
@@ -959,18 +961,18 @@ function TambahKetidakpatuhan() {
                     <Col>
                       <div className="mt-4 mb-2 text-muted">
                         **Sekiranya anda ingin menambah <strong>Notis Peringatan</strong>, sila klik butang <strong>"+ Tambah Notis"</strong> di bawah.
-                        Maksimum <strong>2 notis</strong> dibenarkan.
+                        Maksimum <strong>5 notis</strong> dibenarkan.
                       </div>
                     </Col>
                   </Row>
                 )}
 
                 {/* Warning when max is reached */}
-                {fields.length >= 2 && (
+                {fields.length >= 5 && (
                   <Row>
                     <Col>
                       <div className="mb-2 text-muted">
-                        Maksimum 2 notis peringatan sahaja dibenarkan.
+                        Maksimum 5 notis peringatan sahaja dibenarkan.
                       </div>
                     </Col>
                   </Row>
@@ -983,11 +985,11 @@ function TambahKetidakpatuhan() {
                       type="button"
                       className="my-2"
                       onClick={() => {
-                        if (fields.length < 2) {
+                        if (fields.length < 5) {
                           append({ notisPeringatan: [], peringkat: "" });
                         }
                       }}
-                      disabled={fields.length >= 2}
+                      disabled={fields.length >= 5}
                     >
                       + Tambah Notis
                     </Button>

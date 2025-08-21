@@ -20,10 +20,10 @@ function EditRisikoTinggi() {
     setValue,
   } = useForm();
 
-  // Notis peringatan sections
+  // Notis peringatan inputs sections
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "sections",
+    name: "noticeInputs",
   });
 
   // Navigate to the previous page
@@ -784,24 +784,24 @@ function EditRisikoTinggi() {
                 </Row>
               ))}
 
-              {/* Instructional Label (if no notis yet) */}
+              {/* Instructional Label (if no notice yet) */}
               {fields.length === 0 && (
                 <Row>
                   <Col>
                     <div className="mt-4 mb-2 text-muted">
                       **Sekiranya anda ingin menambah <strong>Notis Peringatan</strong>, sila klik butang <strong>"+ Tambah Notis"</strong> di bawah.
-                      Maksimum <strong>2 notis</strong> dibenarkan.
+                      Maksimum <strong>5 notis</strong> dibenarkan.
                     </div>
                   </Col>
                 </Row>
               )}
 
               {/* Warning when max is reached */}
-              {fields.length >= 2 && (
+              {fields.length >= 5 && (
                 <Row>
                   <Col>
                     <div className="mb-2 text-muted">
-                      Maksimum 2 notis peringatan sahaja dibenarkan.
+                      Maksimum 5 notis peringatan sahaja dibenarkan.
                     </div>
                   </Col>
                 </Row>
@@ -814,11 +814,11 @@ function EditRisikoTinggi() {
                     type="button"
                     className="my-2"
                     onClick={() => {
-                      if (fields.length < 2) {
+                      if (fields.length < 5) {
                         append({ notisPeringatan: [], peringkat: "" });
                       }
                     }}
-                    disabled={fields.length >= 2}
+                    disabled={fields.length >= 5}
                   >
                     + Tambah Notis
                   </Button>

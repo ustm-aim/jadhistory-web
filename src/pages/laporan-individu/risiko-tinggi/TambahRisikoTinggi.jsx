@@ -24,7 +24,7 @@ function TambahRisikoTinggi() {
   // Notis peringatan sections
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "sections",
+    name: "noticeInputs",
   });
 
   // Navigate to the previous page
@@ -136,6 +136,7 @@ function TambahRisikoTinggi() {
     if (selectedJawatan) {
       displayJawatans(selectedJawatan);
     }
+
     displayJawatans();
   }, [selectedJawatan, displayJawatans, displayJawatans]);
 
@@ -144,6 +145,7 @@ function TambahRisikoTinggi() {
     if (selectedWilayah) {
       displayCawangans(selectedWilayah);
     }
+
     displayWilayahs();
   }, [selectedWilayah, displayWilayahs, displayCawangans]);
 
@@ -152,6 +154,7 @@ function TambahRisikoTinggi() {
     if (selectedBahagian) {
       displayJabatans(selectedBahagian);
     }
+
     displayBahagians();
   }, [selectedBahagian, displayBahagians, displayJabatans]);
 
@@ -165,6 +168,7 @@ function TambahRisikoTinggi() {
   // Fetch `JenisAudits` and `SkopSemakans` - These do not depend on user selections.
   useEffect(() => {
     displayJenisAudits();
+
     displaySkopSemakans();
   }, [displayJenisAudits, displaySkopSemakans]);
 
@@ -190,10 +194,10 @@ function TambahRisikoTinggi() {
   }, [selectedAktivitiSemakan, displayKriteriaKetidakpatuhans]);
 
   // Handle create of ketidakpatuhan kakitangan
-  const { handleCreateLaporanIndividu } = useLaporanIndividuStore();
+  const { handleCreateRisikoTinggi } = useLaporanIndividuStore();
 
   const onSubmit = (data) => {
-    handleCreateLaporanIndividu(data);
+    handleCreateRisikoTinggi(data);
   };
 
   return (
@@ -212,6 +216,7 @@ function TambahRisikoTinggi() {
             <hr />
             
             <div className="kakitangan-info">
+              {/* Nama */}
               <Row>
                 <Col xs={12}>
                   <Form.Group>
@@ -222,6 +227,7 @@ function TambahRisikoTinggi() {
                 </Col>
               </Row>
 
+              {/* Id */}
               <Row>
                 <Col xs={12}>
                   <Form.Group>
@@ -240,6 +246,7 @@ function TambahRisikoTinggi() {
             
             <Form onSubmit={handleSubmit(onSubmit)} onReset={reset}>
               <Row>
+                {/* Wilayah */}
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Wilayah</Form.Label>
@@ -280,6 +287,7 @@ function TambahRisikoTinggi() {
                   </Form.Group>
                 </Col>
 
+                {/* Cawangan */}
                 <Col xs={12} xl={6}>
                   <Form.Group>
                     <Form.Label>Cawangan</Form.Label>
@@ -332,6 +340,7 @@ function TambahRisikoTinggi() {
 
                 <div>
                   <Row>
+                    {/* Jawatan */}
                     <Col>
                       <Form.Group>
                         <Form.Label>Jawatan Kakitangan Waktu Audit</Form.Label>
@@ -371,7 +380,8 @@ function TambahRisikoTinggi() {
                         />
                       </Form.Group>
                     </Col>
-
+                    
+                    {/* Bahagian */}
                     <Col>
                       <Form.Group>
                         <Form.Label>Bahagian</Form.Label>
@@ -418,6 +428,7 @@ function TambahRisikoTinggi() {
                   </Row>
                   
                   <Row>
+                    {/* Jabatan */}
                     <Col>
                       <Form.Group>
                         <Form.Label>Jabatan</Form.Label>
@@ -460,6 +471,8 @@ function TambahRisikoTinggi() {
                         />
                       </Form.Group>
                     </Col>
+
+                    {/* Unit */}
                     <Col>
                       <Form.Group>
                         <Form.Label>Unit</Form.Label>
@@ -511,14 +524,15 @@ function TambahRisikoTinggi() {
                 <hr />
 
                 <div>
+                  {/* Tarikh mesyuarat penutup */}
                   <Row>
                     <Col>
                       <Form.Group>
                         <Form.Label>Tarikh Mesyuarat Penutup</Form.Label>
 
                         <Controller
-                          id="tarikhAudit"
-                          name="tarikhAudit"
+                          id="tarikhRisiko"
+                          name="tarikhRisiko"
                           control={control}
                           defaultValue=""
                           rules={{
@@ -532,9 +546,9 @@ function TambahRisikoTinggi() {
                                 value={value}
                                 placeholder="Tahun"
                               />
-                              {errors.tarikhAudit && (
+                              {errors.tarikhRisiko && (
                                 <span className="error-message">
-                                  {errors.tarikhAudit.message}
+                                  {errors.tarikhRisiko.message}
                                 </span>
                               )}
                             </>
@@ -589,7 +603,8 @@ function TambahRisikoTinggi() {
                       </Form.Group>
                     </Col>
                   </Row>
-
+                  
+                  {/* Skop semakan */}
                   <Row>
                     <Col>
                       <Form.Group>
@@ -637,13 +652,14 @@ function TambahRisikoTinggi() {
                       </Form.Group>
                     </Col>
                   </Row>
-
+                  
+                  {/* Penemuan / perkara */}
                   <Row>
                     <Form.Group>
                       <Form.Label>Penemuan/Perkara</Form.Label>
 
                       <Controller
-                        name="catatanAudit"
+                        name="penemuanPerkara"
                         control={control}
                         defaultValue=""
                         render={({ field: { onChange, value } }) => (
@@ -658,7 +674,7 @@ function TambahRisikoTinggi() {
                     </Form.Group>
                   </Row>
 
-                  {/* Dynamic Notis Peringatan Sections */}
+                  {/* Dynamic notis peringatan sections */}
                   {fields.map((field, index) => (
                     <Row key={field.id} className="mb-3">
                       <Col>
@@ -672,24 +688,24 @@ function TambahRisikoTinggi() {
                     </Row>
                   ))}
 
-                  {/* Instructional Label (if no notis yet) */}
+                  {/* Instructional Label (if no notice yet) */}
                   {fields.length === 0 && (
                     <Row>
                       <Col>
                         <div className="mt-4 mb-2 text-muted">
                           **Sekiranya anda ingin menambah <strong>Notis Peringatan</strong>, sila klik butang <strong>"+ Tambah Notis"</strong> di bawah.
-                          Maksimum <strong>2 notis</strong> dibenarkan.
+                          Maksimum <strong>5 notis</strong> dibenarkan.
                         </div>
                       </Col>
                     </Row>
                   )}
 
                   {/* Warning when max is reached */}
-                  {fields.length >= 2 && (
+                  {fields.length >= 5 && (
                     <Row>
                       <Col>
                         <div className="mb-2 text-muted">
-                          Maksimum 2 notis peringatan sahaja dibenarkan.
+                          Maksimum 5 notis peringatan sahaja dibenarkan.
                         </div>
                       </Col>
                     </Row>
@@ -702,11 +718,11 @@ function TambahRisikoTinggi() {
                         type="button"
                         className="my-2"
                         onClick={() => {
-                          if (fields.length < 2) {
+                          if (fields.length < 5) {
                             append({ notisPeringatan: [], peringkat: "" });
                           }
                         }}
-                        disabled={fields.length >= 2}
+                        disabled={fields.length >= 5}
                       >
                         + Tambah Notis
                       </Button>
@@ -715,6 +731,7 @@ function TambahRisikoTinggi() {
                 </div>
               </div>
 
+              {/* Simpan & kembali button */}
               <div className="tambah-risiko-tinggi-actions">
                 <Button type="submit" className="tambah-risiko-tinggi-btn">
                   Simpan
