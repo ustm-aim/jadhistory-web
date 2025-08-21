@@ -98,14 +98,12 @@ export default function ShowByNameRisikoTinggi() {
       },
       {
         header: "Penemuan / Perkara",
-        accessorKey: "penemuanPerkara" || 'N/A',
-        cell: ({ getValue }) => getValue() || "N/A",
+        accessorKey: "penemuanPerkara",
       },
       {
         header: "Tarikh Surat Dikeluarkan",
-        accessorKey: "risiko_peringatans",
-        cell: ({ getValue }) => {
-          const peringatans = getValue() || [];
+        cell: ({ row }) => {
+          const peringatans = row.original.risiko_peringatans || [];
 
           if (peringatans.length === 0) {
             return "N/A";
@@ -115,8 +113,7 @@ export default function ShowByNameRisikoTinggi() {
             <div className="flex flex-col gap-1">
               {peringatans.map((peringatan, index) => (
                 <div key={index}>
-                  <span>[{ index + 1}] </span>
-
+                  <span>[{index + 1}] </span>
                   {peringatan.tarikhSuratDikeluarkan || "N/A"}
                 </div>
               ))}
@@ -223,11 +220,23 @@ export default function ShowByNameRisikoTinggi() {
   const [filterValue, setFilterValue] = useState("");
 
   const filteredData = useMemo(() => {
-    return data.filter((row) =>
-      Object.values(row).some((value) =>
+    return data.filter((row) => {
+      // Flatten nested objects into strings
+      const flatValues = [];
+
+      Object.values(row).forEach((value) => {
+        if (value && typeof value === "object") {
+          // If nested object, take its values too
+          flatValues.push(...Object.values(value));
+        } else {
+          flatValues.push(value);
+        }
+      });
+
+      return flatValues.some((value) =>
         value?.toString().toLowerCase().includes(filterValue.toLowerCase())
-      )
-    );
+      );
+    });
   }, [data, filterValue]);
 
   // Handle filter change
