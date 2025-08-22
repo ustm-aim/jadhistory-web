@@ -3,46 +3,53 @@ import axiosCustom from "../axios";
 import Swal from "sweetalert2";
 
 const useJabatanStore = create((set) => ({
-    jabatans: [],
-    namaBahagianOptions: [],
+  jabatans: [],
+  namaBahagianOptions: [],
 
-    // FETCH JABATAN
-    fetchJabatans: async () => {
-        try {
-          const response = await axiosCustom.get(
-            `tetapan-kriteria/jabatan`
-          );
-          set({
-            jabatans: response.data,
-          });
-        } catch (error) {
-          console.error("Ralat dalam mengambil maklumat jabatan:", error);
-        }
-      },
+  // FETCH JABATAN
+  fetchJabatans: async () => {
+    try {
+      const response = await axiosCustom.get(
+        `tetapan-kriteria/jabatan`
+      );
 
-    //  FETCH BAHAGIAN OPTIONS
-    fetchBahagians: async () => {
-        try {
-            const response = await axiosCustom.get(
-              `tetapan-kriteria/bahagian/display-bahagian`
-            );
-      
-            if (Array.isArray(response.data)) {
-              set({
-                namaBahagianOptions: response.data.map((bahagian) => ({
-                  value: bahagian.id,
-                  label: bahagian.namaBahagian,
-                })),
-              });
-            } else {
-              console.log(response.data);
-            }
-          } catch (error) {
-            console.log(error);
-          }
-    },
+      set({
+        jabatans: response.data,
+      });
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat jabatan:",
+      });
+    }
+  },
 
-    // CREATE JABATAN
+  //  FETCH BAHAGIAN OPTIONS
+  fetchBahagians: async () => {
+    try {
+      const response = await axiosCustom.get(
+        `tetapan-kriteria/bahagian/display-bahagian`
+      );
+
+      if (Array.isArray(response.data)) {
+        set({
+          namaBahagianOptions: response.data.map((bahagian) => ({
+            value: bahagian.id,
+            label: bahagian.namaBahagian,
+          })),
+        });
+      }
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat bahagian",
+      });
+    }
+  },
+
+  // CREATE JABATAN
   createJabatan: async (jabatanInput, handleCloseCreateJabatan) => {
     try {
       const response = await axiosCustom.post(
@@ -56,7 +63,7 @@ const useJabatanStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Jabatan berjaya ditambah");
+
         handleCloseCreateJabatan();
       }
     } catch (error) {
@@ -82,8 +89,9 @@ const useJabatanStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Jabatan berjaya dikemaskini");
+
         handleCloseEditJabatan();
+
         onUpdateSuccess();
       }
     } catch (error) {
