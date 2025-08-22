@@ -65,17 +65,15 @@ const UserIconMenu = ({ closeMobileNav }) => {
 
   const showUserInfo = useCallback(async () => {
     try {
-      const response = await axiosCustom.get('user');
+      const response = await axiosCustom.get("user");
 
-      if (response.status >= 200 && response.status < 300) {
-        setUserInfo(response.data);
-      }
-      else {
-        console.log(response);
-      }
-    }
-    catch(error) {
-      console.log(error);
+      setUserInfo(response.data);
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response?.data?.error,
+      });
     }
   }, []);
 
