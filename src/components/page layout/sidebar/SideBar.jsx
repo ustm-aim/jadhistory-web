@@ -8,6 +8,7 @@ import SubSideBarLaporanKumulatif from "./subsidebar/SubSidebarLaporanKumulatif"
 import { FaSignOutAlt } from "react-icons/fa";
 import "../../../assets/styles/styles_layout.css";
 import axiosCustom from "../../../axios";
+import Swal from "sweetalert2";
 
 function SideBar({ onNavLinkClick }) {
   const [isSideBarOpen, setSideBarOpen] = useState(true);
@@ -56,11 +57,14 @@ function SideBar({ onNavLinkClick }) {
   const fetchUserData = async () => {
     try {
       const response = await axiosCustom.get(`user`);
-      if (response.status === 200) {
-        setUser(response.data);
-      }
+
+      setUser(response.data);
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response?.data?.error,
+      });
     }
   };
 
@@ -79,17 +83,25 @@ function SideBar({ onNavLinkClick }) {
 
   const handleSignOut = async () => {
     try {
-      const response = await axiosCustom.post(`auth/sign-out`);
-      if (response.status === 200) {
-        localStorage.removeItem("token");
-        navigate("/");
-      } else {
-        console.log(response.data);
-      }
+      const response = await axiosCustom.post("auth/sign-out");
+
+      localStorage.removeItem("token");
+      navigate("/");
+
+      Swal.fire({
+        icon: "success",
+        title: "Berjaya",
+        text: response.data.success,
+      });
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response?.data?.error || "Ralat semasa log keluar.",
+      });
     }
   };
+
 
   return (
     <div
