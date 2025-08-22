@@ -93,7 +93,6 @@ function SignIn() {
           title: "Log masuk gagal",
           text: error.response.data.error,
         });
-        console.log(response.data);
       }
     } catch (error) {
       Swal.fire({
@@ -101,7 +100,6 @@ function SignIn() {
         title: "Log masuk gagal",
         text: error.response.data.error,
       });
-      console.log(error); // Error related to API response or client side
     }
   };
 
