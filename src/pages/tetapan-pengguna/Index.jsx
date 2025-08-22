@@ -11,51 +11,57 @@ import Swal from "sweetalert2";
 function IndexTetapanPengguna() {
   // Fetch permohonan akses
   const [permohonanAkses, setPermohonanAkses] = useState([]);
+
   const fetchPermohonanAkses = async () => {
     try {
       const response = await axiosCustom.get(
         `/tetapan-pengguna/tetapan-akses-pengguna/permohonan-akses`
       );
-      if (response.status >= 200 && response.status < 300) {
-        setPermohonanAkses(response.data);
-        console.log("Updated state:", response.data);
-      } else {
-        console.log(response);
-      }
+
+      setPermohonanAkses(response.data);
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat tetapan akses pengguna",
+      });
     }
   };
+
   useEffect(() => {
     fetchPermohonanAkses();
   }, []);
 
   // Fetch senarai pengguna
   const [senaraiPengguna, setSenaraiPengguna] = useState([]);
+
   const fetchSenaraiPengguna = async () => {
     try {
       const response = await axiosCustom.get(
         `/tetapan-pengguna/tetapan-akses-pengguna/senarai-pengguna`
       );
-      if (response.status >= 200 && response.status < 300) {
-        setSenaraiPengguna(response.data);
-        console.log("Updated state:", response.data);
-      } else {
-        console.log(response);
-      }
+
+      setSenaraiPengguna(response.data);
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat senarai pengguna",
+      });
     }
   };
+
   useEffect(() => {
     fetchSenaraiPengguna();
   }, []);
 
   // Fetch peranan for the dropdown
   const [perananOptions, setPerananOptions] = useState([]);
+
   const fetchPeranans = useCallback(async () => {
     try {
       const response = await axiosCustom.get(`/get-peranan`);
+
       if (Array.isArray(response.data)) {
         setPerananOptions(
           response.data.map((peranan) => ({
@@ -65,9 +71,14 @@ function IndexTetapanPengguna() {
         );
       }
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat peranan pengguna",
+      });
     }
   }, [setPerananOptions]);
+
   useEffect(() => {
     fetchPeranans();
   }, [fetchPeranans]);
@@ -92,6 +103,7 @@ function IndexTetapanPengguna() {
             user.id === userId ? { ...user, perananId } : user
           )
         );
+
         Swal.fire({
           icon: "success",
           title: "Berjaya",
@@ -99,7 +111,6 @@ function IndexTetapanPengguna() {
         });
       }
     } catch (error) {
-      console.log(error);
       Swal.fire({
         icon: "error",
         title: "Gagal",
@@ -123,7 +134,6 @@ function IndexTetapanPengguna() {
         });
         fetchSenaraiPengguna();
       }
-
     } catch (error) {
       Swal.fire({
         icon: "error",
