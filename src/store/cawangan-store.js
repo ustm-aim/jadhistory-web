@@ -12,11 +12,16 @@ const useCawanganStore = create((set) => ({
       const response = await axiosCustom.get(
         `tetapan-kriteria/cawangan`
       );
+
       set({
         cawangans: response.data,
       });
     } catch (error) {
-      console.error("Ralat dalam mengambil maklumat cawangan:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat cawangan",
+      });
     }
   },
 
@@ -34,11 +39,13 @@ const useCawanganStore = create((set) => ({
             label: wilayah.namaWilayah,
           })),
         });
-      } else {
-        console.log(response.data);
       }
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat wilayah",
+      });
     }
   },
 
@@ -56,7 +63,7 @@ const useCawanganStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Cawangan berjaya ditambah");
+        
         handleCloseCreateCawangan();
       }
     } catch (error) {
@@ -82,8 +89,9 @@ const useCawanganStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Cawangan berjaya dikemaskini");
+
         handleCloseEditCawangan();
+
         onUpdateSuccess();
       }
     } catch (error) {
