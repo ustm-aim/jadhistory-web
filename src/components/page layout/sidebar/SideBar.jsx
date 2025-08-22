@@ -5,7 +5,6 @@ import { NavLink } from "react-router-dom";
 import SideBarMenu from "./SideBarMenu";
 import SubSideBarTetapanKriteria from "./subsidebar/SubSideBarTetapanKriteria";
 import SubSideBarLaporanKumulatif from "./subsidebar/SubSidebarLaporanKumulatif";
-import { FaSignOutAlt } from "react-icons/fa";
 import "../../../assets/styles/styles_layout.css";
 import axiosCustom from "../../../axios";
 import Swal from "sweetalert2";
