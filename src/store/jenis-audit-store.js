@@ -11,12 +11,16 @@ const useJenisAuditStore = create((set) => ({
       const response = await axiosCustom.get(
         `tetapan-kriteria/jenis-audit`
       );
-      console.log(response);
+      
       set({
         jenisAudits: response.data,
       });
     } catch (error) {
-      console.error("Ralat dalam mengambil maklumat jenis audit:", error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Gagal',
+        text: "Ralat dalam mengambil maklumat jenis audit",
+      });
     }
   },
 
@@ -34,7 +38,7 @@ const useJenisAuditStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success, 
         });
-        console.log("Jenis audit berjaya ditambah");
+        
         handleCloseCreateJenisAudit();
       }
     } catch (error) {
@@ -65,8 +69,9 @@ const useJenisAuditStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success, 
         });
-        console.log("Jenis audit berjaya dikemaskini");
+
         handleCloseEditJenisAudit();
+        
         onUpdateSuccess();
       }
     } catch (error) {
