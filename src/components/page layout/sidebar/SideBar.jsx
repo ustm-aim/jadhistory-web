@@ -115,7 +115,7 @@ function SideBar({ onNavLinkClick }) {
             className={`list-group-item ${
               item.path === "/kriteria-ketidakpatuhan" ? "tetapan-kriteria" : ""
             } ${
-              item.path === "/laporan-kesalahan-berulang" ? "laporan-kumulatif" : ""
+              item.path === "/laporan-ketidakpatuhan" ? "laporan-kumulatif" : ""
             }`}
             onMouseEnter={() => {
               if (
@@ -127,7 +127,7 @@ function SideBar({ onNavLinkClick }) {
               }
               if (
                 !isMobileView &&
-                item.path === "/laporan-kesalahan-berulang" &&
+                item.path === "/laporan-ketidakpatuhan" &&
                 isSideBarOpen
               ) {
                 setIsLaporanKumulatifHovered(true);
@@ -143,7 +143,7 @@ function SideBar({ onNavLinkClick }) {
               }
               if (
                 !isMobileView &&
-                item.path === "/laporan-kesalahan-berulang" &&
+                item.path === "/laporan-ketidakpatuhan" &&
                 isSideBarOpen
               ) {
                 setIsLaporanKumulatifHovered(false);
@@ -167,7 +167,7 @@ function SideBar({ onNavLinkClick }) {
                       item.icon
                     )}
                   </div>
-                ) : item.path === "/laporan-kesalahan-berulang" && isMobileView ? (
+                ) : item.path === "/laporan-ketidakpatuhan" && isMobileView ? (
                   <NavDropdown
                     title={
                       isSideBarOpen || isMobileView ? (
@@ -227,7 +227,7 @@ function SideBar({ onNavLinkClick }) {
               {/* Display the SubSideBar if hovered and conditions are met */}
               {/* Subsidebar Laporan Kumulatif */}
               {isLaporanKumulatifHovered &&
-                item.path === "/laporan-kesalahan-berulang" &&
+                item.path === "/laporan-ketidakpatuhan" &&
                 !isMobileView &&
                 isSideBarOpen && (
                   <SubSideBarLaporanKumulatif />

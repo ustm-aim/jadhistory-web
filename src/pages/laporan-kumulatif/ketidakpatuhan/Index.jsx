@@ -12,7 +12,7 @@ function LaporanKetidakpatuhan() {
       </div>
 
       <div className="page-content">
-        <SearchResultLaporanKumulatifKesalahanBerulang />
+        <SearchResultLaporanKetidakpatuhan />
       </div>
     </>
   );

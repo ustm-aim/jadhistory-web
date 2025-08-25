@@ -10,8 +10,8 @@ function SubSideBarLaporanKumulatif() {
     return (
       <ul className="mobile-nav-links">
         <li>
-          <NavLink to="/laporan-kesalahan-berulang" className="sub-nav-link">
-            Kesalahan Berulang
+          <NavLink to="/laporan-ketidakpatuhan" className="sub-nav-link">
+            Ketidakpatuhan
           </NavLink>
         </li>
         <li>
@@ -28,8 +28,8 @@ function SubSideBarLaporanKumulatif() {
     <div className="sub-sidebar">
       <ul>
         <li>
-          <NavLink to="/laporan-kesalahan-berulang" className="sub-nav-link">
-            Kesalahan Berulang
+          <NavLink to="/laporan-ketidakpatuhan" className="sub-nav-link">
+            Ketidakpatuhan
           </NavLink>
         </li>
         <li>
