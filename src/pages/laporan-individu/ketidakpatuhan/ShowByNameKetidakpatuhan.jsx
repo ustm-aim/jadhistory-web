@@ -50,10 +50,10 @@ export default function ShowByNameKetidakpatuhan() {
     if (kakitangan) fetchAudits();
   }, [kakitangan]);
 
-  const [audits, setAudits] = useState({ senaraiKesalahanBerulang: [] });
+  const [audits, setAudits] = useState({ senaraiKetidakpatuhan: [] });
   
   const data = useMemo(
-    () => audits.senaraiKesalahanBerulang || [],
+    () => audits.senaraiKetidakpatuhan || [],
     [audits]
   );
 
@@ -306,7 +306,7 @@ export default function ShowByNameKetidakpatuhan() {
     // Create a Blob and save as CSV file
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
 
-    FileSaver.saveAs(blob, "SENARAI KESALAHAN BERULANG.csv");
+    FileSaver.saveAs(blob, "SENARAI KETIDAKPATUHAN.csv");
   };
 
   return (
