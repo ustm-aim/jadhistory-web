@@ -19,7 +19,7 @@ const useKakitanganStore = create((set) => ({
       Swal.fire({
         icon: "success",
         title: "Berjaya",
-        text: "Ralat dalam mengambil maklumat kakitangan:",
+        text: "Ralat dalam mengambil maklumat kakitangan",
       });
     }
   },
