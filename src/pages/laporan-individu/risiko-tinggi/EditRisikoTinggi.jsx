@@ -180,12 +180,9 @@ function EditRisikoTinggi() {
   useEffect(() => {
     const fetchAndFilterCawangans = async () => {
       if (audits?.wilayah?.id) {
-        console.log(
-          "Fetching and filtering cawangans for wilayahId:",
-          audits.wilayah.id
-        );
-        await displayCawangans(); // Fetch Cawangan data
-        filterCawangansByWilayah(audits.wilayah.id); // Filter based on Wilayah
+        await displayCawangans(); // Fetch cawangan data
+
+        filterCawangansByWilayah(audits.wilayah.id); // Filter based on wilayah
       }
     };
 
@@ -196,12 +193,9 @@ function EditRisikoTinggi() {
   useEffect(() => {
     const fetchAndFilterJabatans = async () => {
       if (audits?.bahagian?.id) {
-        console.log(
-          "Fetching and filtering cawangans for bahagianId:",
-          audits.bahagian.id
-        );
-        await displayJabatans(); // Fetch Jabatan data
-        filterJabatansByBahagian(audits.bahagian.id); // Filter based on Wilayah
+        await displayJabatans(); // Fetch jabatan data
+
+        filterJabatansByBahagian(audits.bahagian.id); // Filter based on wilayah
       }
     };
 
@@ -211,12 +205,9 @@ function EditRisikoTinggi() {
   useEffect(() => {
     const fetchAndFilterUnits = async () => {
       if (audits?.jabatan?.id) {
-        console.log(
-          "Fetching and filtering cawangans for jabatanId:",
-          audits.jabatan.id
-        );
-        await displayUnits(); // Fetch Unit data
-        filterUnitsByJabatan(audits.jabatan.id); // Filter based on Wilayah
+        await displayUnits(); // Fetch unit data
+
+        filterUnitsByJabatan(audits.jabatan.id); // Filter based on wilayah
       }
     };
 
@@ -227,12 +218,9 @@ function EditRisikoTinggi() {
   useEffect(() => {
     const fetchAndFilterSkopKriterias = async () => {
       if (audits?.skop_semakan?.id) {
-        console.log(
-          "Fetching and filtering skopKriterias for skopSemakanId:",
-          audits.skop_semakan.id
-        );
-        await displaySkopKriterias(); // Fetch Cawangan data
-        filterSkopKriteriasBySkopSemakan(audits.skop_semakan.id); // Filter based on Wilayah
+        await displaySkopKriterias(); // Fetch cawangan data
+
+        filterSkopKriteriasBySkopSemakan(audits.skop_semakan.id); // Filter based on wilayah
       }
     };
 
@@ -246,9 +234,9 @@ function EditRisikoTinggi() {
   useEffect(() => {
     const fetchAndFilterAktivitiSemakans = async () => {
       if (audits?.skop_kriteria?.id) {
-        console.log("Fetching and filtering aktivitiSemakans for skopKriteriaId:", audits.skop_kriteria.id);
-        await displayAktivitiSemakans(); // Fetch Cawangan data
-        filterAktivitiSemakansBySkopKriteria(audits.skop_kriteria.id); // Filter based on Wilayah
+        await displayAktivitiSemakans(); // Fetch cawangan data
+        
+        filterAktivitiSemakansBySkopKriteria(audits.skop_kriteria.id); // Filter based on wilayah
       }
     };
 
@@ -258,8 +246,8 @@ function EditRisikoTinggi() {
   useEffect(() => {
     const fetchAndFilterKriteriaKetidakpatuhans = async () => {
       if (audits?.aktiviti_semakan?.id) {
-        console.log("Fetching and filtering kriteriaKetidakpatuhans for aktivitiSemakanId:", audits.aktiviti_semakan.id);
-        await displayKriteriaKetidakpatuhans(); // Fetch Cawangan data
+        await displayKriteriaKetidakpatuhans(); // Fetch cawangan data
+
         filterKriteriaKetidakpatuhansByAktivitiSemakan(audits.aktiviti_semakan.id); // Filter based on Wilayah
       }
     };
@@ -323,7 +311,6 @@ function EditRisikoTinggi() {
 
 
   const onSubmit = (data) => {
-    console.log('Clicked');
     handleEditLaporanIndividu(data, audits.id);
   };
 
