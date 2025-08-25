@@ -105,24 +105,27 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
     // Map the filtered rows into the desired CSV format
     const csvData = filteredRows.map((row, index) => {
       const data = row.original; // Access the original data of the row
+      
       return {
         Bil: index + 1,
-        "TARIKH MESYUARAT PENUTUP": data.tarikhAudit,
-        "TAHAP RISIKO": data.tahapRisikoAudit,
+        "TARIKH MESYUARAT PENUTUP": data.tarikhRisiko,
         WILAYAH: data.wilayah?.namaWilayah,
         CAWANGAN: data.cawangan?.namaCawangan,
-        "KESALAHAN BERULANG": data.kesalahanBerulang,
         "JENIS AUDIT": data.jenis_audit?.namaJenisAudit,
         "SKOP SEMAKAN": data.skop_semakan?.namaSkopSemakan,
-        "SKOP KRITERIA": data.skop_kriteria?.namaSkopKriteria,
-        "AKTIVITI SEMAKAN": data.aktiviti_semakan?.namaAktivitiSemakan,
-        "KRITERIA KETIDAKPATUHAN": data.kriteria_ketidakpatuhan?.namaKriteriaKetidakpatuhan,
         "ID KAKITANGAN": data.kakitangan?.idKakitangan,
         "NAMA KAKITANGAN": data.kakitangan?.namaKakitangan,
-        "JAWATAN KAKITANGAN": data.jawatanKakitangan,
+        "JAWATAN KAKITANGAN": data.jawatan?.namaJawatan,
         BAHAGIAN: data.bahagian?.namaBahagian,
         JABATAN: data.jabatan?.namaJabatan,
         UNIT: data.unit?.namaUnit,
+        "PENEMUAN/PERKARA": data.penemuanPerkara,
+        "TARIKH SURAT DIKELUARKAN": (data?.risiko_peringatans ?? [])
+          .map(p => p.tarikhSuratDikeluarkan)
+          .join("; "),
+        "PERINGKAT": (data?.risiko_peringatans ?? [])
+          .map(p => p.peringkat)
+          .join("; "),
       };
     });
   
@@ -131,7 +134,7 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
   
     // Create a Blob and trigger the download as a CSV file
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    FileSaver.saveAs(blob, "LAPORAN KETIDAKPATUHAN.csv");
+    FileSaver.saveAs(blob, "LAPORAN RISIKO TINGGI.csv");
   };
 
   return (
@@ -144,6 +147,7 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
                 <Form.Label className="laporan-kumulatif-filter-header">
                   Tarikh Mula
                 </Form.Label>
+
                 <Form.Control
                   type="date"
                   value={startDate}
@@ -151,11 +155,13 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
                 ></Form.Control>
               </Form.Group>
             </Col>
+
             <Col xs={12} xl={6}>
               <Form.Group>
                 <Form.Label className="laporan-kumulatif-filter-header">
                   Tarikh Tamat
                 </Form.Label>
+
                 <Form.Control
                   type="date"
                   value={endDate}
@@ -166,12 +172,14 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
           </Row>
         </Form>
       </div>
+
       <div className="dates-container">
         <p>
           Hasil Carian: {startDate ? startDate : "DD/MM/YYYY"} -{" "}
           {endDate ? endDate : "DD/MM/YYYY"}
         </p>
       </div>
+
       <Table responsive>
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -180,6 +188,7 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
                 const isNarrowColumn =
                   header.column.id === "index" ||
                   header.column.id === "tarikhAudit";
+                
                 return (
                   <th
                     key={header.id}
@@ -190,6 +199,7 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
                         header.column.columnDef.header,
                         header.getContext()
                       )}
+
                       {header.column.getCanSort() && (
                         <span
                           onClick={header.column.getToggleSortingHandler()}
@@ -200,6 +210,7 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
                         </span>
                       )}
                     </div>
+
                     {header.column.getCanFilter() && (
                       <Filter column={header.column} />
                     )}
@@ -209,6 +220,7 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
             </tr>
           ))}
         </thead>
+
         <tbody>
           {table.getRowModel().rows.map((row) => (
             <tr key={row.id}>
@@ -229,12 +241,14 @@ function SearchResultLaporanKumulatifRisikoTinggi() {
           ))}
         </tbody>
       </Table>
+
       <div className="pagination">
         <Pagination table={table} />
       </div>
 
       <div className="functional-btns-container">
         <ExportButton onClick={handleExportLaporan} />
+
         <ImportButton disabled={true} />
       </div>
     </Container>
