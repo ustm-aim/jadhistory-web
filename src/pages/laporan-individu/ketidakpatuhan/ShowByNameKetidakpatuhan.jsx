@@ -8,6 +8,7 @@ import useLaporanIndividuStore from "../../../store/laporan-individu-store";
 import { FaFilePdf } from "react-icons/fa";
 import "../../../assets/styles/styles_laporan_individu.css";
 import axiosCustom from "../../../axios";
+import Swal from "sweetalert2";
 import * as FileSaver from "file-saver";
 import * as Papa from "papaparse";
 
@@ -35,9 +36,14 @@ export default function ShowByNameKetidakpatuhan() {
         const response = await axiosCustom.get(
           `laporan-individu/hasil-carian/ketidakpatuhan/${idKakitangan}`
         );
+
         setAudits(response.data);
       } catch (error) {
-        console.error("Failed to fetch audits:", error);
+        Swal.fire({
+          icon: "error",
+          title: "Gagal",
+          text: "Ralat dalam mengambil maklumat audit",
+        });
       }
     };
 
