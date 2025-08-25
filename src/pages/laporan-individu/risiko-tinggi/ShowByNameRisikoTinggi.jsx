@@ -8,6 +8,7 @@ import useLaporanIndividuStore from "../../../store/laporan-individu-store";
 import { FaFilePdf } from "react-icons/fa";
 import "../../../assets/styles/styles_laporan_individu.css";
 import axiosCustom from "../../../axios";
+import Swal from "sweetalert2";
 import * as FileSaver from "file-saver";
 import * as Papa from "papaparse";
 
@@ -38,7 +39,11 @@ export default function ShowByNameRisikoTinggi() {
 
         setRisikos(response.data);
       } catch (error) {
-        console.error("Failed to fetch risikos:", error);
+        Swal.fire({
+          icon: "error",
+          title: "Gagal",
+          text: "Ralat dalam mengambil maklumat risiko",
+        });
       }
     };
 
