@@ -39,9 +39,9 @@ export default function ResetPasswordIndex({ onClose }) {
       setStep("verifyCode"); // Move to the next step
     } catch (error) {
       Swal.fire({
+        icon: "error",
         title: "Gagal",
         text: error.response?.data?.error || "Ralat. Cuba sekali lagi.",
-        icon: "error",
       });
     }
   };
@@ -68,9 +68,9 @@ export default function ResetPasswordIndex({ onClose }) {
       setStep("resetPassword");
     } catch (error) {
       Swal.fire({
+        icon: "error",
         title: "Gagal",
         text: error.response?.data?.error || "Ralat. Cuba sekali lagi.",
-        icon: "error",
       });
     }
   };

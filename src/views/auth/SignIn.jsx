@@ -97,7 +97,7 @@ function SignIn() {
     } catch (error) {
       Swal.fire({
         icon: "error",
-        title: "Log masuk gagal",
+        title: "Gagal",
         text: error.response.data.error,
       });
     }

@@ -18,8 +18,8 @@ const useKriteriaKetidakpatuhanStore = create((set) => ({
       });
     } catch (error) {
       Swal.fire({
-        icon: "success",
-        title: "Berjaya",
+        icon: "error",
+        title: "Gagal",
         text: "Ralat dalam mengambil maklumat kriteria ketidakpatuhan",
       });
     }
@@ -42,8 +42,8 @@ const useKriteriaKetidakpatuhanStore = create((set) => ({
       }
     } catch (error) {
       Swal.fire({
-        icon: "success",
-        title: "Berjaya",
+        icon: "error",
+        title: "Gagal",
         text: "Ralat dalam mengambil maklumat aktiviti semakan",
       });
     }

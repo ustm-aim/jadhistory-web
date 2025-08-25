@@ -18,8 +18,8 @@ const useSkopKriteriaStore = create((set) => ({
       });
     } catch (error) {
       Swal.fire({
-        icon: "success",
-        title: "Berjaya",
+        icon: "error",
+        title: "Gagal",
         text: "Ralat dalam mengambil maklumat skop kriteria",
       });
     }
@@ -42,8 +42,8 @@ const useSkopKriteriaStore = create((set) => ({
       }
     } catch (error) {
       Swal.fire({
-        icon: "success",
-        title: "Berjaya",
+        icon: "error",
+        title: "Gagal",
         text: "Ralat dalam mengambil maklumat skop semakan",
       });
     }
