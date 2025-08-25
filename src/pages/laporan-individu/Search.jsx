@@ -39,19 +39,20 @@ function SearchUntukLaporanIndividu() {
       });
     } else {
       setValidationErrors(null);
+
       if (Object.keys(errors).length === 0) {
         try {
           const response = await axiosCustom.post('laporan-individu/carian-laporan-individu', {
             searchKakitanganInput: data.searchKakitanganInput
           });
+
           setSearchResults(response.data);
+          
           setLinkClicked(true);
         } catch (error) {
-          console.error('Error fetching search results', error);
           setValidationErrors({
             searchKakitanganInput: { message: "Ralat dalam mencari ID kakitangan" },
           });
-          console.error('Error fetching search results', error);
         }
       } else {
         setValidationErrors(errors);
