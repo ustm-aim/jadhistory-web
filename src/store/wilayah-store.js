@@ -11,11 +11,16 @@ const useWilayahStore = create((set) => ({
       const response = await axiosCustom.get(
         `tetapan-kriteria/wilayah`
       );
+
       set({
         wilayahs: response.data,
       });
     } catch (error) {
-      console.error("Ralat dalam mengambil maklumat wilayah:", error);
+      Swal.fire({
+        icon: "success",
+        title: "Berjaya",
+        text: "Ralat dalam mengambil maklumat wilayah",
+      });
     }
   },
 
@@ -33,7 +38,7 @@ const useWilayahStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Wilayah berjaya ditambah");
+
         handleCloseCreateWilayah();
       }
     } catch (error) {
@@ -64,8 +69,9 @@ const useWilayahStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Wilayah berjaya dikemaskini");
+        
         handleCloseEditWilayah();
+
         onUpdateSuccess();
       }
     } catch (error) {
