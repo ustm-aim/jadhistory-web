@@ -105,6 +105,7 @@ function SearchResultLaporanKetidakpatuhan() {
     // Map the filtered rows into the desired CSV format
     const csvData = filteredRows.map((row, index) => {
       const data = row.original; // Access the original data of the row
+      
       return {
         Bil: index + 1,
         "TARIKH MESYUARAT PENUTUP": data.tarikhAudit,
@@ -119,10 +120,17 @@ function SearchResultLaporanKetidakpatuhan() {
         "KRITERIA KETIDAKPATUHAN": data.kriteria_ketidakpatuhan?.namaKriteriaKetidakpatuhan,
         "ID KAKITANGAN": data.kakitangan?.idKakitangan,
         "NAMA KAKITANGAN": data.kakitangan?.namaKakitangan,
-        "JAWATAN KAKITANGAN": data.jawatanKakitangan,
+        "JAWATAN KAKITANGAN": data.jawatan?.namaJawatan,
         BAHAGIAN: data.bahagian?.namaBahagian,
         JABATAN: data.jabatan?.namaJabatan,
         UNIT: data.unit?.namaUnit,
+        CATATAN: data.catatanAudit,
+        "TARIKH SURAT DIKELUARKAN": (data?.audit_peringatans ?? [])
+          .map(p => p.tarikhSuratDikeluarkan)
+          .join("; "),
+        "PERINGKAT": (data?.audit_peringatans ?? [])
+          .map(p => p.peringkat)
+          .join("; "),
       };
     });
   
@@ -144,6 +152,7 @@ function SearchResultLaporanKetidakpatuhan() {
                 <Form.Label className="laporan-kumulatif-filter-header">
                   Tarikh Mula
                 </Form.Label>
+
                 <Form.Control
                   type="date"
                   value={startDate}
@@ -156,6 +165,7 @@ function SearchResultLaporanKetidakpatuhan() {
                 <Form.Label className="laporan-kumulatif-filter-header">
                   Tarikh Tamat
                 </Form.Label>
+
                 <Form.Control
                   type="date"
                   value={endDate}
@@ -166,12 +176,14 @@ function SearchResultLaporanKetidakpatuhan() {
           </Row>
         </Form>
       </div>
+
       <div className="dates-container">
         <p>
           Hasil Carian: {startDate ? startDate : "DD/MM/YYYY"} -{" "}
           {endDate ? endDate : "DD/MM/YYYY"}
         </p>
       </div>
+
       <Table responsive>
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -209,6 +221,7 @@ function SearchResultLaporanKetidakpatuhan() {
             </tr>
           ))}
         </thead>
+
         <tbody>
           {table.getRowModel().rows.map((row) => (
             <tr key={row.id}>
@@ -229,12 +242,14 @@ function SearchResultLaporanKetidakpatuhan() {
           ))}
         </tbody>
       </Table>
+
       <div className="pagination">
         <Pagination table={table} />
       </div>
 
       <div className="functional-btns-container">
         <ExportButton onClick={handleExportLaporan} />
+        
         <ImportButton disabled={true} />
       </div>
     </Container>
