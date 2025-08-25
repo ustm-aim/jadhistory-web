@@ -12,11 +12,16 @@ const useKriteriaKetidakpatuhanStore = create((set) => ({
       const response = await axiosCustom.get(
         `tetapan-kriteria/kriteria-ketidakpatuhan`
       );
+
       set({
         kriteriaKetidakpatuhans: response.data,
       });
     } catch (error) {
-      console.error("Ralat dalam mengambil maklumat kriteria ketidakpatuhan:", error);
+      Swal.fire({
+        icon: "success",
+        title: "Berjaya",
+        text: "Ralat dalam mengambil maklumat kriteria ketidakpatuhan",
+      });
     }
   },
 
@@ -34,11 +39,13 @@ const useKriteriaKetidakpatuhanStore = create((set) => ({
             label: aktivitiSemakan.namaAktivitiSemakan,
           })),
         });
-      } else {
-        console.log(response.data);
       }
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "success",
+        title: "Berjaya",
+        text: "Ralat dalam mengambil maklumat aktiviti semakan",
+      });
     }
   },
 
@@ -56,7 +63,6 @@ const useKriteriaKetidakpatuhanStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Kriteria ketidakpatuhan berjaya ditambah");
         handleCloseCreateKriteriaKetidakpatuhan();
       }
     } catch (error) {
@@ -82,8 +88,9 @@ const useKriteriaKetidakpatuhanStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Kriteria Ketidakpatuhan berjaya dikemaskini");
+
         handleCloseEditKriteriaKetidakpatuhan();
+
         onUpdateSuccess();
       }
     } catch (error) {
