@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import axiosCustom from "../axios";
 import { FaFileDownload } from "react-icons/fa";
+import Swal from "sweetalert2";
 
 const useLaporanKetidakpatuhanStore = create((set) => ({
     audits: [],
