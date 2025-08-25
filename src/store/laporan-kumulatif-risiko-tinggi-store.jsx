@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import axiosCustom from "../axios";
-import { FaFileDownload } from "react-icons/fa";
+import { FaFilePdf } from "react-icons/fa";
 import Swal from "sweetalert2";
 
 const useLaporanKumulatifRisikoTinggiStore = create((set) => ({
@@ -13,7 +13,7 @@ const useLaporanKumulatifRisikoTinggiStore = create((set) => ({
     },
     {
       header: "Tarikh Mesyuarat Penutup",
-      accessorKey: "tarikhAudit",
+      accessorKey: "tarikhRisiko",
     },
     {
       header: "Wilayah",
@@ -32,10 +32,6 @@ const useLaporanKumulatifRisikoTinggiStore = create((set) => ({
       accessorKey: "skop_semakan.namaSkopSemakan",
     },
     {
-      header: "Skop Kriteria",
-      accessorKey: "skop_kriteria.namaSkopKriteria",
-    },
-    {
       header: "ID Kakitangan",
       accessorKey: "kakitangan.idKakitangan",
     },
@@ -45,7 +41,7 @@ const useLaporanKumulatifRisikoTinggiStore = create((set) => ({
     },
     {
       header: "Jawatan Kakitangan",
-      accessorKey: "jawatanKakitangan",
+      accessorKey: "jawatan.namaJawatan",
     },
     {
       header: "Bahagian",
@@ -61,30 +57,88 @@ const useLaporanKumulatifRisikoTinggiStore = create((set) => ({
     },
     {
       header: "Penemuan/Perkara",
-      accessorKey: "catatanAudit",
+      accessorKey: "penemuanPerkara",
     },
     {
-      header: "Surat Dikeluarkan",
-      accessorKey: "catatanAudit",
+      header: "Tarikh Surat Dikeluarkan",
+      cell: ({ row }) => {
+        const peringatans = row.original.risiko_peringatans || [];
+
+        if (peringatans.length === 0) {
+          return "N/A";
+        }
+
+        return (
+          <div className="flex flex-col gap-1">
+            {peringatans.map((peringatan, index) => (
+              <div key={index}>
+                <span>[{index + 1}] </span>
+                {peringatan.tarikhSuratDikeluarkan || "N/A"}
+              </div>
+            ))}
+          </div>
+        );
+      },
     },
     {
       header: "Peringkat",
-      accessorKey: "catatanAudit",
+      cell: ({ row }) => {
+        const peringatans = row.original.risiko_peringatans || [];
+
+        if (peringatans.length === 0) {
+          return <div>N/A</div>;
+        }
+
+        return (
+          <div className="flex flex-col gap-1">
+            {peringatans.map((peringatan, index) => (
+              <div key={index} className="border-b border-gray-300 pb-1">
+                <span>[{ index + 1}] </span>
+
+                {peringatan.peringkat || "N/A"}
+              </div>
+            ))}
+          </div>
+        );
+      },
     },
     {
       header: "Notis Peringatan",
-      cell: ({ row }) => (
-        <>
-          <a 
-            href="/files/12345_Notis_Peringatan.pdf" 
-            className="file-download-link d-inline-flex align-items-center gap-2"
-            download
-          >
-            <FaFileDownload size={35} />
-            12345_Notis Peringatan.pdf
-          </a>
-        </>
-      ),
+      cell: ({ row }) => {
+        const files = row.original.risiko_peringatans || [];
+        const baseURL = "http://127.0.0.1:8000/storage";
+
+        if (files.length === 0) {
+          return <div>N/A</div>;
+        }
+
+        return (
+          <div className="flex flex-col gap-1">
+            {files.map((file, index) => (
+              <div key={index} className="border-b border-gray-300 pb-1">
+                <span>[{ index + 1}] </span>
+
+                {file.notisPeringatanPath ? (
+                  <a
+                    href={`${baseURL}/${file.notisPeringatanPath
+                      .replace(/^storage[\\/]/, "")
+                      .replace(/\\/g, "/")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-500 hover:underline"
+                  >
+                    <FaFilePdf size={30} /> <br></br>
+                    
+                    {file.notisPeringatanFile || "N/A"}
+                  </a>
+                ) : (
+                  <span>N/A</span>
+                )}
+              </div>
+            ))}
+          </div>
+        );
+      },
     },
   ],
 
@@ -92,7 +146,7 @@ const useLaporanKumulatifRisikoTinggiStore = create((set) => ({
   fetchAudits: async () => {
     try {
       const response = await axiosCustom.get(
-        `/laporan-kumulatif/laporan-individu`
+        `/laporan-kumulatif/risiko-tinggi`
       );
 
       set({
