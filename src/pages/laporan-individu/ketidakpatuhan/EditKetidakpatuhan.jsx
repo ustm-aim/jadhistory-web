@@ -178,11 +178,8 @@ function EditKetidakpatuhan() {
   useEffect(() => {
     const fetchAndFilterCawangans = async () => {
       if (audits?.wilayah?.id) {
-        console.log(
-          "Fetching and filtering cawangans for wilayahId:",
-          audits.wilayah.id
-        );
         await displayCawangans(); // Fetch Cawangan data
+
         filterCawangansByWilayah(audits.wilayah.id); // Filter based on Wilayah
       }
     };
@@ -194,12 +191,9 @@ function EditKetidakpatuhan() {
   useEffect(() => {
     const fetchAndFilterJabatans = async () => {
       if (audits?.bahagian?.id) {
-        console.log(
-          "Fetching and filtering cawangans for bahagianId:",
-          audits.bahagian.id
-        );
-        await displayJabatans(); // Fetch Jabatan data
-        filterJabatansByBahagian(audits.bahagian.id); // Filter based on Wilayah
+        await displayJabatans(); // Fetch jabatan data
+
+        filterJabatansByBahagian(audits.bahagian.id); // Filter based on wilayah
       }
     };
 
@@ -209,12 +203,9 @@ function EditKetidakpatuhan() {
   useEffect(() => {
     const fetchAndFilterUnits = async () => {
       if (audits?.jabatan?.id) {
-        console.log(
-          "Fetching and filtering cawangans for jabatanId:",
-          audits.jabatan.id
-        );
-        await displayUnits(); // Fetch Unit data
-        filterUnitsByJabatan(audits.jabatan.id); // Filter based on Wilayah
+        await displayUnits(); // Fetch unit data
+
+        filterUnitsByJabatan(audits.jabatan.id); // Filter based on wilayah
       }
     };
 
@@ -225,12 +216,9 @@ function EditKetidakpatuhan() {
   useEffect(() => {
     const fetchAndFilterSkopKriterias = async () => {
       if (audits?.skop_semakan?.id) {
-        console.log(
-          "Fetching and filtering skopKriterias for skopSemakanId:",
-          audits.skop_semakan.id
-        );
-        await displaySkopKriterias(); // Fetch Cawangan data
-        filterSkopKriteriasBySkopSemakan(audits.skop_semakan.id); // Filter based on Wilayah
+        await displaySkopKriterias(); // Fetch cawangan data
+
+        filterSkopKriteriasBySkopSemakan(audits.skop_semakan.id); // Filter based on wilayah
       }
     };
 
@@ -244,8 +232,8 @@ function EditKetidakpatuhan() {
   useEffect(() => {
     const fetchAndFilterAktivitiSemakans = async () => {
       if (audits?.skop_kriteria?.id) {
-        console.log("Fetching and filtering aktivitiSemakans for skopKriteriaId:", audits.skop_kriteria.id);
         await displayAktivitiSemakans(); // Fetch Cawangan data
+
         filterAktivitiSemakansBySkopKriteria(audits.skop_kriteria.id); // Filter based on Wilayah
       }
     };
@@ -256,9 +244,9 @@ function EditKetidakpatuhan() {
   useEffect(() => {
     const fetchAndFilterKriteriaKetidakpatuhans = async () => {
       if (audits?.aktiviti_semakan?.id) {
-        console.log("Fetching and filtering kriteriaKetidakpatuhans for aktivitiSemakanId:", audits.aktiviti_semakan.id);
-        await displayKriteriaKetidakpatuhans(); // Fetch Cawangan data
-        filterKriteriaKetidakpatuhansByAktivitiSemakan(audits.aktiviti_semakan.id); // Filter based on Wilayah
+        await displayKriteriaKetidakpatuhans(); // Fetch cawangan data
+
+        filterKriteriaKetidakpatuhansByAktivitiSemakan(audits.aktiviti_semakan.id); // Filter based on wilayah
       }
     };
 
@@ -332,7 +320,6 @@ function EditKetidakpatuhan() {
   const { handleEditLaporanIndividu } = useLaporanIndividuStore();
 
   const onSubmit = (data) => {
-    console.log('Clicked');
     handleEditLaporanIndividu(data, audits.id);
   };
 
