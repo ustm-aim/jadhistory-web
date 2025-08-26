@@ -24,7 +24,7 @@ export default function ShowByNameRisikoTinggi() {
   /* **************************** BACKEND ***********************************/
   /* ************************************************************************/
   // Delete risiko tinggi
-  const { handleDeleteLaporanIndividu } = useLaporanIndividuStore();
+  const { handleDeleteRisikoTinggi } = useLaporanIndividuStore();
 
   // Fetch risiko tinggi list
   useEffect(() => {
@@ -203,7 +203,7 @@ export default function ShowByNameRisikoTinggi() {
             </Link>
             
             <Button
-              onClick={() => handleDeleteLaporanIndividu(row.original.id)}
+              onClick={() => handleDeleteRisikoTinggi(row.original.id)}
               className="delete-btn"
             >
               Padam
@@ -213,7 +213,7 @@ export default function ShowByNameRisikoTinggi() {
       },
     ],
     [
-      handleDeleteLaporanIndividu,
+      handleDeleteRisikoTinggi,
       risikos.id,
       kakitangan?.namaKakitangan,
       kakitangan?.idKakitangan,
