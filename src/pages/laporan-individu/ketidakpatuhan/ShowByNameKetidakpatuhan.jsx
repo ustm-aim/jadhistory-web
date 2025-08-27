@@ -24,7 +24,7 @@ export default function ShowByNameKetidakpatuhan() {
   /* **************************** BACKEND ***********************************/
   /* ************************************************************************/
   // Delete ketidakpatuhan
-  const { handleDeleteLaporanIndividu } = useLaporanIndividuStore();
+  const { handleDeleteKetidakpatuhan } = useLaporanIndividuStore();
 
   // Fetch ketidakpatuhan list
   useEffect(() => {
@@ -223,7 +223,7 @@ export default function ShowByNameKetidakpatuhan() {
             </Link>
             
             <Button
-              onClick={() => handleDeleteLaporanIndividu(row.original.id)}
+              onClick={() => handleDeleteKetidakpatuhan(row.original.id)}
               className="delete-btn"
             >
               Padam
@@ -233,7 +233,7 @@ export default function ShowByNameKetidakpatuhan() {
       },
     ],
     [
-      handleDeleteLaporanIndividu,
+      handleDeleteKetidakpatuhan,
       audits.id,
       kakitangan?.namaKakitangan,
       kakitangan?.idKakitangan,
