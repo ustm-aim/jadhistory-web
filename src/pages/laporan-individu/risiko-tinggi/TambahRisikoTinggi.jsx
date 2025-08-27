@@ -24,7 +24,7 @@ function TambahRisikoTinggi() {
   // Notis peringatan sections
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "noticeInputs",
+    name: "notisPeringatan",
   });
 
   // Navigate to the previous page
