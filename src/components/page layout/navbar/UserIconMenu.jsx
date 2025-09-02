@@ -4,6 +4,7 @@ import { FaUserCircle } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import "../../../assets/styles/styles_layout.css";
 import axiosCustom from "../../../axios";
+import Swal from "sweetalert2";
 
 const UserIconMenu = ({ closeMobileNav }) => {
   // ----------- FE ------------
