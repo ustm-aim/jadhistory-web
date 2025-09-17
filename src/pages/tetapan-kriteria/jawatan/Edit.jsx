@@ -1,18 +1,19 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { Button, Modal, Form } from 'react-bootstrap'
 import useJawatanStore from "../../../store/jawatan-store"
 
 export default function EditJawatan({ jawatan, onUpdateSuccess }) {
     const [showEditJawatan, setShowEditJawatan] = useState(false);
+
     const handleCloseEditJawatan = () => setShowEditJawatan(false);
     const handleShowEditJawatan = () => setShowEditJawatan(true);
 
     const {
-            handleSubmit,
-            control,
-            reset,
-            formState: { errors },
+        handleSubmit,
+        control,
+        reset,
+        formState: { errors },
     } = useForm();
 
     const { updateJawatan } = useJawatanStore();
@@ -21,7 +22,7 @@ export default function EditJawatan({ jawatan, onUpdateSuccess }) {
         updateJawatan(jawatan.id, jawatanInput, handleCloseEditJawatan, onUpdateSuccess);
     };
 
-    // to reset the edit form data back to the existing data when modal is opened
+    // To reset the edit form data back to the existing data when modal is opened
     useEffect(() => {
         if (showEditJawatan) {
             reset({
@@ -40,15 +41,17 @@ export default function EditJawatan({ jawatan, onUpdateSuccess }) {
             backdrop='static'
             keyboard={false}
         >
-            <Modal.Header>
+            <Modal.Header closeButton>
                 <Modal.Title>Kemaskini Jawatan</Modal.Title>
             </Modal.Header>
+
             <Modal.Body>
                 <Form onSubmit={handleSubmit(onSubmit)}>
                     <Form.Group>
                         <Form.Label>
                             Nama Jawatan
                         </Form.Label>
+
                         <Controller
                             name='namaJawatan'
                             id='namaJawatan'
@@ -74,6 +77,7 @@ export default function EditJawatan({ jawatan, onUpdateSuccess }) {
                     </Form.Group>
                 </Form>
             </Modal.Body>
+            
             <Modal.Footer>
                 <Button className='edit-modal-btn' onClick={handleSubmit(onSubmit)}>Kemaskini</Button>
             </Modal.Footer>
