@@ -191,7 +191,7 @@ export default function ShowByNameRisikoTinggi() {
         cell: ({ row }) => (
           <>
             <Link
-              to="/edit-ketidakpatuhan"
+              to="/edit-risiko-tinggi"
               state={{
                 id: risikos.id,
                 namaKakitangan: kakitangan?.namaKakitangan,
