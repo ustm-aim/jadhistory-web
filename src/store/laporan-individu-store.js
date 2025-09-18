@@ -14,8 +14,8 @@ const useLaporanIndividuStore = create((set) => ({
   searchResults: null,
   setSearchResults: (results) => set({ searchResults: results }),
 
-  // Handle create kesalahan berulang
-  handleCreateKesalahanBerulang: async (data) => {
+  // Handle create ketidakpatuhan
+  handleCreateKetidapatuhan: async (data) => {
     const formData = new FormData();
 
     // Append notisPeringatan (file + extra fields)
@@ -39,7 +39,7 @@ const useLaporanIndividuStore = create((set) => ({
 
     try {
       const response = await axiosCustom.post(
-        "laporan-individu/kesalahan-berulang",
+        "laporan-individu/ketidakpatuhan",
         formData,
         {
           headers: {
@@ -55,7 +55,6 @@ const useLaporanIndividuStore = create((set) => ({
         text: response.data.success,
       });
     } catch (error) {
-      console.error(error.response?.data || error);
       Swal.fire({
         icon: "error",
         title: "Gagal",
@@ -64,13 +63,14 @@ const useLaporanIndividuStore = create((set) => ({
     }
   },
 
-  // handle
-  handleEditLaporanIndividu: async (laporanIndividuInput, auditsId) => {
+  // Handle edit ketidakpatuha
+  handleEditLaporanIndividu: async (laporanIndividuInput, auditId) => {
     try {
       const response = await axiosCustom.put(
-        `laporan-individu/ketidakpatuhan-kakitangan/${auditsId}`,
+        `laporan-individu/ketidakpatuhan/${auditId}`,
         laporanIndividuInput
       );
+      
       if (response.status === 200) {
         Swal.fire({
           icon: "success",
@@ -84,18 +84,117 @@ const useLaporanIndividuStore = create((set) => ({
         title: "Gagal",
         text: error.response.data.error
       });
-      console.log(error);
     }
   },
 
-  // handle
-  handleDeleteLaporanIndividu: async (auditId) => {
+  // Handle delete ketidakpatuhan
+  handleDeleteKetidakpatuhan: async (auditId) => {
     const confirmResult = await showConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       try {
         const response = await axiosCustom.delete(
-          `laporan-individu/ketidakpatuhan-kakitangan/${auditId}`
+          `laporan-individu/ketidakpatuhan/${auditId}`
+        );
+
+        if (response.status === 200) {
+          Swal.fire({
+            icon: "success",
+            title: "Berjaya",
+            text: response.data.success,
+          });
+        }
+      } catch (error) {
+        Swal.fire({
+          icon: "error",
+          title: "Gagal",
+          text: error.response.data.error,
+        });
+      }
+    }
+  },
+
+  // Handle create risiko tinggi
+  handleCreateRisikoTinggi: async (data) => {
+    const formData = new FormData();
+
+    // Append notisPeringatan (file + extra fields)
+    data.notisPeringatan?.forEach((item, i) => {
+      const fileList = item.notisPeringatan;
+
+      if (fileList && fileList.length > 0) {
+        formData.append(`notisPeringatan[${i}][notisPeringatanFile]`, fileList[0]);
+      }
+
+      formData.append(`notisPeringatan[${i}][tarikhSuratDikeluarkan]`, item.tarikhSuratDikeluarkan);
+      formData.append(`notisPeringatan[${i}][peringkat]`, item.peringkat);
+    });
+
+    // Append other fields
+    Object.entries(data).forEach(([key, value]) => {
+      if (key !== "notisPeringatan") {
+        formData.append(key, value);
+      }
+    });
+
+    try {
+      const response = await axiosCustom.post(
+        "laporan-individu/risiko-tinggi",
+        formData,
+        {
+          headers: {
+            // Override default to let browser set correct Content-Type with boundary
+            "Content-Type": undefined,
+          },
+        }
+      );
+
+      Swal.fire({
+        icon: "success",
+        title: "Berjaya",
+        text: response.data.success,
+      });
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response.data.error,
+      });
+    }
+  },
+
+  // Handle edit risiko tinggi
+  handleEditRisikoTinggi: async (laporanRisikoTinggiInput, risikoId) => {
+    try {
+      const response = await axiosCustom.put(
+        `laporan-individu/risiko-tinggi/${risikoId}`,
+        laporanRisikoTinggiInput
+      );
+
+      if (response.status === 200) {
+        Swal.fire({
+          icon: "success",
+          title: "Berjaya",
+          text: response.data.success,
+        });
+      }
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response.data.error
+      });
+    }
+  },
+
+  // handle delete risiko tinggi
+  handleDeleteRisikoTinggi: async (risikoId) => {
+    const confirmResult = await showConfirmationDialog();
+
+    if (confirmResult.isConfirmed) {
+      try {
+        const response = await axiosCustom.delete(
+          `laporan-individu/risiko-tinggi/${risikoId}`
         );
 
         if (response.status === 200) {
