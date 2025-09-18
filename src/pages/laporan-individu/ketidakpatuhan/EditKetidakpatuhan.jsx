@@ -12,12 +12,18 @@ function EditKetidakpatuhan() {
   /* *************************** FRONTEND ***********************************/
   /* ************************************************************************/
 
+  // Display staff info
+  const location = useLocation();
+  const { namaKakitangan, idKakitangan, audits } = location.state || {};
+  console.log(audits);
+
   // Form validation
   const {
     handleSubmit,
     control,
     formState: { errors },
     setValue,
+    reset
   } = useForm();
 
   // Notis peringatan inputs sections
@@ -32,10 +38,6 @@ function EditKetidakpatuhan() {
   const handleCancel = () => {
     navigate(-1);
   };
-
-  // Display staff info
-  const location = useLocation();
-  const { namaKakitangan, idKakitangan, audits } = location.state || {};
 
   /* ************************************************************************/
   /* **************************** BACKEND ***********************************/
@@ -254,31 +256,78 @@ function EditKetidakpatuhan() {
   }, [audits?.aktiviti_semakan?.id, displayKriteriaKetidakpatuhans, filterKriteriaKetidakpatuhansByAktivitiSemakan]);
 
   // Fetch dependent options for `Cawangans` when `audits.wilayah?.id` changes
+  // useEffect(() => {
+  //   if (audits) {
+  //     // Lokasi: Wilayah and Cawangan
+  //     setValue("wilayahId", audits.wilayah?.id);
+  //     setValue("cawanganId", audits.cawangan?.id);
+
+  //     // Maklumat Kakitangan Terperinci: Jawatan Kakitangan, Bahagian, Jabatan, Unit
+  //     setValue("jawatanId", audits.jawatan?.id);
+  //     // setValue("jawatanKakitangan", audits.jawatanKakitangan);
+  //     setValue("bahagianId", audits.bahagian?.id);
+  //     setValue("jabatanId", audits.jabatan?.id);
+  //     setValue("unitId", audits.unit?.id);
+
+  //     // Perincian Audit: Tarikh Audit, Jenis Audit, Skop Semakan, Skop Kriteria, Aktiviti Semakan, Kriteria Ketidakpatuhan, Tahap Risiko, Kesalahan Berulang, Catatan Audit
+  //     setValue("tarikhAudit", audits.tarikhAudit);
+  //     setValue("jenisAuditId", audits.jenis_audit?.id);
+  //     setValue("skopSemakanId", audits.skop_semakan?.id);
+  //     setValue("skopKriteriaId", audits.skop_kriteria?.id);
+  //     setValue("aktivitiSemakanId", audits.aktiviti_semakan?.id);
+  //     setValue("kriteriaKetidakpatuhanId", audits.kriteria_ketidakpatuhan?.id);
+  //     setValue("tahapRisikoAudit", audits.tahapRisikoAudit);
+  //     setValue("kesalahanBerulang", audits.kesalahanBerulang);
+  //     setValue("catatanAudit", audits.catatanAudit);
+
+  //     // Seed Notis Peringatan sections
+
+  //     reset({
+  //       notisPeringatanInputs: audits.audit_peringatans?.map((notisPeringatan) => ({
+  //         tarikhSuratDikeluarkan: notisPeringatan.tarikhSuratDikeluarkan || "",
+  //         peringkat: notisPeringatan.peringkat || "",
+  //         notisPeringatan: [],
+  //         existingFile: {
+  //           fileUrl: notisPeringatan.fileUrl,
+  //           notisPeringatanFile: notisPeringatan.notisPeringatanFile,
+  //         },
+  //       })) || [],
+  //     });
+  //   }
+  // }, [audits, setValue, reset]);
+
   useEffect(() => {
     if (audits) {
-      // Lokasi: Wilayah and Cawangan
-      setValue("wilayahId", audits.wilayah?.id);
-      setValue("cawanganId", audits.cawangan?.id);
-
-      // Maklumat Kakitangan Terperinci: Jawatan Kakitangan, Bahagian, Jabatan, Unit
-      setValue("jawatanId", audits.jawatan?.id);
-      // setValue("jawatanKakitangan", audits.jawatanKakitangan);
-      setValue("bahagianId", audits.bahagian?.id);
-      setValue("jabatanId", audits.jabatan?.id);
-      setValue("unitId", audits.unit?.id);
-
-      // Perincian Audit: Tarikh Audit, Jenis Audit, Skop Semakan, Skop Kriteria, Aktiviti Semakan, Kriteria Ketidakpatuhan, Tahap Risiko, Kesalahan Berulang, Catatan Audit
-      setValue("tarikhAudit", audits.tarikhAudit);
-      setValue("jenisAuditId", audits.jenis_audit?.id);
-      setValue("skopSemakanId", audits.skop_semakan?.id);
-      setValue("skopKriteriaId", audits.skop_kriteria?.id);
-      setValue("aktivitiSemakanId", audits.aktiviti_semakan?.id);
-      setValue("kriteriaKetidakpatuhanId", audits.kriteria_ketidakpatuhan?.id);
-      setValue("tahapRisikoAudit", audits.tahapRisikoAudit);
-      setValue("kesalahanBerulang", audits.kesalahanBerulang);
-      setValue("catatanAudit", audits.catatanAudit);
+      reset({
+        wilayahId: audits.wilayah?.id || "",
+        cawanganId: audits.cawangan?.id || "",
+        jawatanId: audits.jawatan?.id || "",
+        bahagianId: audits.bahagian?.id || "",
+        jabatanId: audits.jabatan?.id || "",
+        unitId: audits.unit?.id || "",
+        tarikhAudit: audits.tarikhAudit || "",
+        jenisAuditId: audits.jenis_audit?.id || "",
+        skopSemakanId: audits.skop_semakan?.id || "",
+        skopKriteriaId: audits.skop_kriteria?.id || "",
+        aktivitiSemakanId: audits.aktiviti_semakan?.id || "",
+        kriteriaKetidakpatuhanId: audits.kriteria_ketidakpatuhan?.id || "",
+        tahapRisikoAudit: audits.tahapRisikoAudit || "",
+        kesalahanBerulang: audits.kesalahanBerulang || "",
+        catatanAudit: audits.catatanAudit || "",
+        
+        // Array field
+        notisPeringatanInputs: audits.audit_peringatans?.map((notisPeringatan) => ({
+          tarikhSuratDikeluarkan: notisPeringatan.tarikhSuratDikeluarkan || "",
+          peringkat: notisPeringatan.peringkat || "",
+          notisPeringatan: [],
+          existingFile: {
+            fileUrl: notisPeringatan.fileUrl,
+            notisPeringatanFile: notisPeringatan.notisPeringatanFile,
+          },
+        })) || [],
+      });
     }
-  }, [audits, setValue]);
+  }, [audits, reset]);
 
   const handleWilayahChange = (e) => {
     const selectedWilayahId = e.target.value;
@@ -1034,6 +1083,7 @@ function EditKetidakpatuhan() {
                       control={control}
                       remove={remove}
                       errors={errors}
+                      existingData={audits?.audit_peringatans?.[index]}
                     />
                   </Col>
                 </Row>
