@@ -12,18 +12,24 @@ function EditRisikoTinggi() {
   /* *************************** FRONTEND ***********************************/
   /* ************************************************************************/
 
+  // Display staff info
+  const location = useLocation();
+  const { namaKakitangan, idKakitangan, risikos } = location.state || {};
+  console.log(risikos);
+
   // Form validation
   const {
     handleSubmit,
     control,
     formState: { errors },
     setValue,
+    reset
   } = useForm();
 
   // Notis peringatan inputs sections
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "noticeInputs",
+    name: "notisPeringatanInputs",
   });
 
   // Navigate to the previous page
@@ -32,10 +38,6 @@ function EditRisikoTinggi() {
   const handleCancel = () => {
     navigate(-1);
   };
-
-  // Display staff info
-  const location = useLocation();
-  const { namaKakitangan, idKakitangan, audits } = location.state || {};
 
   /* ************************************************************************/
   /* **************************** BACKEND ***********************************/
@@ -179,108 +181,115 @@ function EditRisikoTinggi() {
   // Wilayah and Cawangan
   useEffect(() => {
     const fetchAndFilterCawangans = async () => {
-      if (audits?.wilayah?.id) {
+      if (risikos?.wilayah?.id) {
         await displayCawangans(); // Fetch cawangan data
 
-        filterCawangansByWilayah(audits.wilayah.id); // Filter based on wilayah
+        filterCawangansByWilayah(risikos.wilayah.id); // Filter based on wilayah
       }
     };
 
     fetchAndFilterCawangans();
-  }, [audits?.wilayah?.id, displayCawangans, filterCawangansByWilayah]);
+  }, [risikos?.wilayah?.id, displayCawangans, filterCawangansByWilayah]);
 
   // Bahagian, Jabatan and Unit
   useEffect(() => {
     const fetchAndFilterJabatans = async () => {
-      if (audits?.bahagian?.id) {
+      if (risikos?.bahagian?.id) {
         await displayJabatans(); // Fetch jabatan data
 
-        filterJabatansByBahagian(audits.bahagian.id); // Filter based on wilayah
+        filterJabatansByBahagian(risikos.bahagian.id); // Filter based on wilayah
       }
     };
 
     fetchAndFilterJabatans();
-  }, [audits?.bahagian?.id, displayJabatans, filterJabatansByBahagian]);
+  }, [risikos?.bahagian?.id, displayJabatans, filterJabatansByBahagian]);
 
   useEffect(() => {
     const fetchAndFilterUnits = async () => {
-      if (audits?.jabatan?.id) {
+      if (risikos?.jabatan?.id) {
         await displayUnits(); // Fetch unit data
 
-        filterUnitsByJabatan(audits.jabatan.id); // Filter based on wilayah
+        filterUnitsByJabatan(risikos.jabatan.id); // Filter based on wilayah
       }
     };
 
     fetchAndFilterUnits();
-  }, [audits?.jabatan?.id, displayUnits, filterUnitsByJabatan]);
+  }, [risikos?.jabatan?.id, displayUnits, filterUnitsByJabatan]);
 
   // Skop Semakan, Skop Kriteria, Aktiviti Semakan, Kriteria Ketidakpatuhan
-  useEffect(() => {
-    const fetchAndFilterSkopKriterias = async () => {
-      if (audits?.skop_semakan?.id) {
-        await displaySkopKriterias(); // Fetch cawangan data
+  // useEffect(() => {
+  //   const fetchAndFilterSkopKriterias = async () => {
+  //     if (risikos?.skop_semakan?.id) {
+  //       await displaySkopKriterias(); // Fetch cawangan data
 
-        filterSkopKriteriasBySkopSemakan(audits.skop_semakan.id); // Filter based on wilayah
-      }
-    };
+  //       filterSkopKriteriasBySkopSemakan(riskos.skop_semakan.id); // Filter based on wilayah
+  //     }
+  //   };
 
-    fetchAndFilterSkopKriterias();
-  }, [
-    audits?.skop_semakan?.id,
-    displaySkopKriterias,
-    filterSkopKriteriasBySkopSemakan,
-  ]);
+  //   fetchAndFilterSkopKriterias();
+  // }, [
+  //   risikos?.skop_semakan?.id,
+  //   displaySkopKriterias,
+  //   filterSkopKriteriasBySkopSemakan,
+  // ]);
 
   useEffect(() => {
     const fetchAndFilterAktivitiSemakans = async () => {
-      if (audits?.skop_kriteria?.id) {
+      if (risikos?.skop_kriteria?.id) {
         await displayAktivitiSemakans(); // Fetch cawangan data
         
-        filterAktivitiSemakansBySkopKriteria(audits.skop_kriteria.id); // Filter based on wilayah
+        filterAktivitiSemakansBySkopKriteria(risikos.skop_kriteria.id); // Filter based on wilayah
       }
     };
 
     fetchAndFilterAktivitiSemakans();
-  }, [audits?.skop_kriteria?.id, displayAktivitiSemakans, filterAktivitiSemakansBySkopKriteria]);
+  }, [risikos?.skop_kriteria?.id, displayAktivitiSemakans, filterAktivitiSemakansBySkopKriteria]);
 
   useEffect(() => {
     const fetchAndFilterKriteriaKetidakpatuhans = async () => {
-      if (audits?.aktiviti_semakan?.id) {
+      if (risikos?.aktiviti_semakan?.id) {
         await displayKriteriaKetidakpatuhans(); // Fetch cawangan data
 
-        filterKriteriaKetidakpatuhansByAktivitiSemakan(audits.aktiviti_semakan.id); // Filter based on Wilayah
+        filterKriteriaKetidakpatuhansByAktivitiSemakan(risikos.aktiviti_semakan.id); // Filter based on Wilayah
       }
     };
 
     fetchAndFilterKriteriaKetidakpatuhans();
-  }, [audits?.aktiviti_semakan?.id, displayKriteriaKetidakpatuhans, filterKriteriaKetidakpatuhansByAktivitiSemakan]);
+  }, [risikos?.aktiviti_semakan?.id, displayKriteriaKetidakpatuhans, filterKriteriaKetidakpatuhansByAktivitiSemakan]);
 
   // Fetch dependent options for `Cawangans` when `audits.wilayah?.id` changes
   useEffect(() => {
-    if (audits) {
-      // Lokasi: Wilayah and Cawangan
-      setValue("wilayahId", audits.wilayah?.id);
-      setValue("cawanganId", audits.cawangan?.id);
+    if (risikos) {
+      reset({
+        wilayahId: risikos.wilayah?.id || "",
+        cawanganId: risikos.cawangan?.id || "",
+        jawatanId: risikos.jawatan?.id || "",
+        bahagianId: risikos.bahagian?.id || "",
+        jabatanId: risikos.jabatan?.id || "",
+        unitId: risikos.unit?.id || "",
+        tarikhRisiko: risikos.tarikhRisiko || "",
+        jenisAuditId: risikos.jenis_audit?.id || "",
+        skopSemakanId: risikos.skop_semakan?.id || "",
+        skopKriteriaId: risikos.skop_kriteria?.id || "",
+        aktivitiSemakanId: risikos.aktiviti_semakan?.id || "",
+        kriteriaKetidakpatuhanId: risikos.kriteria_ketidakpatuhan?.id || "",
+        tahapRisikoAudit: risikos.tahapRisikoAudit || "",
+        kesalahanBerulang: risikos.kesalahanBerulang || "",
+        penemuanPerkara: risikos.penemuanPerkara || "",
 
-      // Maklumat Kakitangan Terperinci: Jawatan Kakitangan, Bahagian, Jabatan, Unit
-      setValue("jawatanId", audits.jawatan?.id);
-      // setValue("jawatanKakitangan", audits.jawatanKakitangan);
-      setValue("bahagianId", audits.bahagian?.id);
-      setValue("jabatanId", audits.jabatan?.id);
-      setValue("unitId", audits.unit?.id);
-
-      // Perincian Audit: Tarikh Audit, Jenis Audit, Skop Semakan, Skop Kriteria, Aktiviti Semakan, Kriteria Ketidakpatuhan, Tahap Risiko, Kesalahan Berulang, Catatan Audit
-      setValue("tarikhAudit", audits.tarikhAudit);
-      setValue("jenisAuditId", audits.jenis_audit?.id);
-      setValue("skopSemakanId", audits.skop_semakan?.id);
-      setValue("skopKriteriaId", audits.skop_kriteria?.id);
-      setValue("aktivitiSemakanId", audits.aktiviti_semakan?.id);
-      setValue("kriteriaKetidakpatuhanId", audits.kriteria_ketidakpatuhan?.id);
-      setValue("tahapRisikoAudit", audits.tahapRisikoAudit);
-      setValue("kesalahanBerulang", audits.kesalahanBerulang);
-      setValue("catatanAudit", audits.catatanAudit);
+        // Array field
+        notisPeringatanInputs: risikos.risiko_peringatans?.map((notisPeringatan) => ({
+          tarikhSuratDikeluarkan: notisPeringatan.tarikhSuratDikeluarkan || "",
+          peringkat: notisPeringatan.peringkat || "",
+          notisPeringatan: [],
+          existingFile: {
+            fileUrl: notisPeringatan.fileUrl,
+            notisPeringatanFile: notisPeringatan.notisPeringatanFile,
+          },
+        })) || [],
+      });
     }
-  }, [audits, setValue]);
+  }, [risikos, setValue, reset]);
 
   const handleWilayahChange = (e) => {
     const selectedWilayahId = e.target.value;
@@ -307,11 +316,11 @@ function EditRisikoTinggi() {
   };
 
   // Handle edit of ketidakpatuhan kakitangan
-  const { handleEditLaporanIndividu } = useLaporanIndividuStore();
+  const { handleEditRisikoTinggi } = useLaporanIndividuStore();
 
 
   const onSubmit = (data) => {
-    handleEditLaporanIndividu(data, audits.id);
+    handleEditRisikoTinggi(data, risikos.id);
   };
 
   return (
@@ -619,7 +628,7 @@ function EditRisikoTinggi() {
                     <Form.Label>Tarikh Mesyuarat Penutup</Form.Label>
 
                     <Controller
-                      name="tarikhAudit"
+                      name="tarikhRisiko"
                       control={control}
                       defaultValue=""
                       rules={{
@@ -631,11 +640,11 @@ function EditRisikoTinggi() {
                             type="date"
                             placeholder="Tarikh audit"
                             {...field}
-                            isInvalid={!!errors.tarikhAudit}
+                            isInvalid={!!errors.tarikhRisiko}
                           />
                           <Form.Control.Feedback type="invalid">
-                            {errors.tarikhAudit &&
-                              errors.tarikhAudit.message}
+                            {errors.tarikhRisiko &&
+                              errors.tarikhRisiko.message}
                           </Form.Control.Feedback>
                         </>
                       )}
@@ -741,14 +750,14 @@ function EditRisikoTinggi() {
                   <Form.Label>Penemuan/Perkara</Form.Label>
 
                   <Controller
-                    name="catatanAudit"
+                    name="penemuanPerkara"
                     control={control}
                     defaultValue=""
                     render={({ field }) => (
                       <>
                         <Form.Control
                           as="textarea"
-                          placeholder="Catatan audit"
+                          placeholder="Penemuan / Perkara"
                           {...field}
                         />
                       </>
@@ -766,6 +775,7 @@ function EditRisikoTinggi() {
                       control={control}
                       remove={remove}
                       errors={errors}
+                      existingData={risikos?.risiko_peringatans?.[index]}
                     />
                   </Col>
                 </Row>
