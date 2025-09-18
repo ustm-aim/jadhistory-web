@@ -3,10 +3,10 @@
 /*****************************************************/
 
 .laporan-individu-search-container {
-    border-radius: 10px;
-    padding-top: 10px;
-    background-color: var(--darkgray);
-  }
+  border-radius: 10px;
+  padding-top: 10px;
+  background-color: var(--darkgray);
+}
 
 .laporan-individu-search-btn {
   width: 100%;
@@ -26,7 +26,6 @@
     padding-left: 0;
   }
 }
-
 
 /********************************************************/
 /********************** INDEX ***************************/
@@ -53,10 +52,17 @@
   margin-right: 5px;
 }
 
+/* Need to be styled back */
+.back-btn-container {
+  margin-top: 10rem;
+  text-align: right;
+}
+
 /********************************************************/
 /********************** INDEX ***************************/
-/*******************SEARCH RESULT ***********************/
-/***************TABLE KETIDAKPATUHAN ********************/
+/****************** SEARCH RESULT ***********************/
+/************ TABLE REPEATED MISDEMEANOUR ***************/
+/****************** TABLE HIGH RISK *********************/
 /********************************************************/
 
 .searchbar-m {
@@ -72,7 +78,7 @@
   text-align: left;
 }
 
-.to-page-tambah-ketidakpatuhan-btn {
+.to-page-tambah-ketidakpatuhan-btn, .to-page-tambah-risiko-tinggi-btn {
   width: 100%;
   font-family: "Open Sans", sans-serif;
   font-size: 1.25em;
@@ -102,19 +108,32 @@
 }
 
 
-/***********************************************************/
-/************** TAMBAH KETIDAKPATUHAN PAGE ****************/
-/************** EDIT KETIDAKPATUHAN PAGE ****************/
-/*******************************************************/
+/*****************************************************************/
+/*********** TAMBAH REPEATED MISDEMEANOUR PAGE *******************/
+/************ EDIT REPEATED MISDEMEANOUR PAGE ********************/
+/****************** TAMBAH HIGH RISK PAGE ************************/
+/****************** EDIT HIGH RISK PAGE *************************/
+/*****************************************************************/
 
-.tambah-ketidakpatuhan-form-container, .edit-ketidakpatuhan-form-container {
+.dashed-border {
+  border: 2px dashed #eceaea; /* Optional: use your desired color */
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tambah-ketidakpatuhan-form-container, 
+.edit-ketidakpatuhan-form-container,
+.tambah-risiko-tinggi-form-container,
+.edit-risiko-tinggi-form-container {
   background-color: var(--white);
   width: 98%;
   margin: 20px auto 0 auto;
   border-radius: 10px;
   padding: 20px;
 }
- 
+
 .maklumat-terperinci-container, 
 .audit-terperinci-container {
   margin-top: 30px;
@@ -124,19 +143,23 @@
   margin-top: 10px;
 }
 
-.tambah-ketidakpatuhan-actions, .edit-ketidakpatuhan-actions {
+.tambah-ketidakpatuhan-actions, 
+.edit-ketidakpatuhan-actions,
+.tambah-risiko-tinggi-actions,
+.edit-risiko-tinggi-actions
+ {
   display: flex;
   justify-content: flex-end;
   margin-top: 10px;
 }
 
-.tambah-ketidakpatuhan-btn {
+.tambah-ketidakpatuhan-btn, .tambah-risiko-tinggi-btn  {
   font-weight: 700;
   border-color: var(--darkblue);
   background-color: var(--darkblue);
 }
 
-.edit-ketidakpatuhan-btn {
+.edit-ketidakpatuhan-btn, .edit-risiko-tinggi-btn {
   font-weight: 700;
   border-color: var(--edit_yellow);
   background-color: var(--edit_yellow);
@@ -148,6 +171,4 @@
   background-color: var(--lightgray);
   margin-left: 4px;
 }
-
-
       
