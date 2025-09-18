@@ -15,7 +15,6 @@ function EditKetidakpatuhan() {
   // Display staff info
   const location = useLocation();
   const { namaKakitangan, idKakitangan, audits } = location.state || {};
-  console.log(audits);
 
   // Form validation
   const {
