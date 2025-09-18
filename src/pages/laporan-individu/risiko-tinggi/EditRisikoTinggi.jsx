@@ -15,7 +15,6 @@ function EditRisikoTinggi() {
   // Display staff info
   const location = useLocation();
   const { namaKakitangan, idKakitangan, risikos } = location.state || {};
-  console.log(risikos);
 
   // Form validation
   const {
