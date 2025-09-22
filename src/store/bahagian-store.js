@@ -11,11 +11,16 @@ const useBahagianStore = create((set) => ({
       const response = await axiosCustom.get(
         `tetapan-kriteria/bahagian`
       );
+
       set({
         bahagians: response.data,
       });
     } catch (error) {
-      console.error("Ralat dalam mengambil maklumat bahagian:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat bahagian",
+      });
     }
   },
 
@@ -33,7 +38,7 @@ const useBahagianStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success, // Access the message from the backend response
         });
-        console.log("Bahagian berjaya ditambah");
+
         handleCloseCreateBahagian();
       }
     } catch (error) {
@@ -64,8 +69,9 @@ const useBahagianStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Bahagian berjaya dikemaskini");
+
         handleCloseEditBahagian();
+
         onUpdateSuccess();
       }
     } catch (error) {

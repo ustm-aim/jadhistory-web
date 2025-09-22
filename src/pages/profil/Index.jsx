@@ -3,6 +3,7 @@ import { BsPersonCircle } from "react-icons/bs";
 import ProfilTabs from "./ProfilTabs";
 import "../../assets/styles/styles_profile.css";
 import axiosCustom from "../../axios";
+import Swal from "sweetalert2";
 
 function Profile() {
   // ----------- BE ------------
@@ -11,17 +12,15 @@ function Profile() {
 
   const showUserInfo = useCallback(async () => {
     try {
-      const response = await axiosCustom.get('user');
+      const response = await axiosCustom.get("user");
 
-      if (response.status >= 200 && response.status < 300) {
-        setUserInfo(response.data);
-      }
-      else {
-        console.log(response);
-      }
-    }
-    catch {
-      console.log(error);
+      setUserInfo(response.data);
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response?.data?.error,
+      });
     }
   }, []);
 

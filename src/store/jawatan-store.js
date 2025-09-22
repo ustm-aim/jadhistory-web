@@ -11,11 +11,16 @@ const useJawatanStore = create((set) => ({
             const response = await axiosCustom.get(
                 `tetapan-kriteria/jawatan`
             );
+
             set({
                 jawatans: response.data,
             });
         } catch (error) {
-            console.error('Ralat dalam mengambil maklumat jawatan:', error);
+            Swal.fire({
+            icon: "error",
+            title: "Gagal",
+            text: "Ralat dalam mengambil maklumat jawatan:",
+            });
         }
     },
 
@@ -33,7 +38,7 @@ const useJawatanStore = create((set) => ({
                     title: 'Berjaya',
                     text: response.data.success,
                 });
-                console.log('Jawatan berjaya ditambah');
+
                 handleCloseCreateJawatan();
             }
         } catch (error) {
@@ -64,8 +69,9 @@ const useJawatanStore = create((set) => ({
                     title: 'Berjaya',
                     text: response.data.success,
                 });
-                console.log('Jawatan berjaya dikemaskini');
+                
                 handleCloseEditJawatan();
+                
                 onUpdateSuccess();
             }
         } catch (error) {

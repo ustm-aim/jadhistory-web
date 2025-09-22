@@ -8,11 +8,13 @@ import Swal from "sweetalert2";
 export default function ResetPasswordIndex({ onClose }) {
   const [step, setStep] = useState("verifyEmail"); // Keeps track of the current step
   const [email, setEmail] = useState(""); // State to hold the email
+  
   const [resetToken, setResetToken] = useState(""); // State to hold the reset token
   const [verificationCode, setVerificationCode] = useState("");
 
   const handleClose = () => {
-    setStep("verifyEmail"); // reset the flow
+    setStep("verifyEmail"); // Reset the flow
+
     onClose();
   };
 
@@ -24,6 +26,7 @@ export default function ResetPasswordIndex({ onClose }) {
       });
 
       setEmail(data.emelAuditor); // Store email in state
+      
       setResetToken(response.data.resetToken); // Store reset token in state
 
       Swal.fire({
@@ -35,11 +38,10 @@ export default function ResetPasswordIndex({ onClose }) {
 
       setStep("verifyCode"); // Move to the next step
     } catch (error) {
-      console.error("Error verifying email:", error.response?.data);
       Swal.fire({
+        icon: "error",
         title: "Gagal",
         text: error.response?.data?.error || "Ralat. Cuba sekali lagi.",
-        icon: "error",
       });
     }
   };
@@ -65,11 +67,10 @@ export default function ResetPasswordIndex({ onClose }) {
       // Move to the reset password step
       setStep("resetPassword");
     } catch (error) {
-      console.error("Error verifying code:", error.response?.data);
       Swal.fire({
+        icon: "error",
         title: "Gagal",
         text: error.response?.data?.error || "Ralat. Cuba sekali lagi.",
-        icon: "error",
       });
     }
   };
@@ -91,10 +92,10 @@ export default function ResetPasswordIndex({ onClose }) {
             "Kata laluan berjaya diset semula. Log masuk dengan kata laluan baharu",
           text: response.data.success,
         });
+
         onClose();
       }
     } catch (error) {
-      console.error("Error details:", error.response?.data);
       Swal.fire({
         icon: "error",
         title: "Set semula kata laluan gagal",
@@ -110,6 +111,7 @@ export default function ResetPasswordIndex({ onClose }) {
       {step === "verifyEmail" && (
         <VerifyEmail onClose={handleClose} onSubmit={handleEmailSubmit} />
       )}
+
       {step === "verifyCode" && (
         <VerifyCode
           onClose={handleClose}
@@ -118,6 +120,7 @@ export default function ResetPasswordIndex({ onClose }) {
           }}
         />
       )}
+      
       {step === "resetPassword" && (
         <ResetPassword
           onClose={handleClose}

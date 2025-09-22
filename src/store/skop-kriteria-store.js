@@ -12,11 +12,16 @@ const useSkopKriteriaStore = create((set) => ({
       const response = await axiosCustom.get(
         `tetapan-kriteria/skop-kriteria`
       );
+
       set({
         skopKriterias: response.data,
       });
     } catch (error) {
-      console.error("Ralat dalam mengambil maklumat skop kriteria:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat skop kriteria",
+      });
     }
   },
 
@@ -34,11 +39,13 @@ const useSkopKriteriaStore = create((set) => ({
             label: skopSemakan.namaSkopSemakan,
           })),
         });
-      } else {
-        console.log(response.data);
       }
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat skop semakan",
+      });
     }
   },
 
@@ -56,7 +63,7 @@ const useSkopKriteriaStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Skop kriteria berjaya ditambah");
+        
         handleCloseCreateSkopKriteria();
       }
     } catch (error) {
@@ -82,8 +89,9 @@ const useSkopKriteriaStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Skop kriteria berjaya dikemaskini");
+        
         handleCloseEditSkopKriteria();
+        
         onUpdateSuccess();
       }
     } catch (error) {

@@ -12,12 +12,18 @@ const useAktivitiSemakanStore = create((set) => ({
       const response = await axiosCustom.get(
         `tetapan-kriteria/aktiviti-semakan`
       );
+
       set({
         aktivitiSemakans: response.data,
       });
+
       return response.data.data;
     } catch (error) {
-      console.error("Ralat dalam mengambil maklumat aktiviti semakan:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat aktiviti semakan",
+      });
     }
   },
 
@@ -35,11 +41,13 @@ const useAktivitiSemakanStore = create((set) => ({
             label: skopKriteria.namaSkopKriteria,
           })),
         });
-      } else {
-        console.log(response.data);
       }
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat skop kriteria",
+      });
     }
   },
 
@@ -57,7 +65,7 @@ const useAktivitiSemakanStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Aktiviti semakan berjaya ditambah");
+
         handleCloseCreateAktivitiSemakan();
       }
     } catch (error) {
@@ -83,8 +91,9 @@ const useAktivitiSemakanStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Aktiviti semakan berjaya dikemaskini");
+
         handleCloseEditAktivitiSemakan();
+        
         onUpdateSuccess();
       }
     } catch (error) {

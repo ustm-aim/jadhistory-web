@@ -3,30 +3,36 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Layout from "./components/page layout/Layout";
+import NotFound from "./pages/http-request/NotFound";
+
 import SignIn from "./views/auth/SignIn";
 import SignUp from "./views/auth/SignUp";
-import NotFound from "./pages/http request/NotFound";
 import Profile from "./pages/profil/Index";
 import Dashboard from "./pages/dashboard/Index";
-import LaporanIndividu from "./pages/laporan individu/Index";
-import ShowByName from "./pages/laporan individu/ShowByName";
-import TambahKetidakpatuhan from "./pages/laporan individu/TambahKetidakpatuhan";
-import EditKetidakpatuhan from "./pages/laporan individu/EditKetidakpatuhan";
-import LaporanKumulatif from "./pages/laporan kumulatif/Index";
-import IndexKriteriaKetidakpatuhan from "./pages/tetapan kriteria/Kriteria Ketidakpatuhan/Index";
-import IndexKakitangan from "./pages/tetapan kriteria/Kakitangan/Index";
-import IndexJawatan from "./pages/tetapan kriteria/Jawatan/Index";
-import IndexJenisAudit from "./pages/tetapan kriteria/JenisAudit/Index";
-import IndexAktivitSemakan from "./pages/tetapan kriteria/AktivitiSemakan/Index";
-import IndexSkopKriteria from "./pages/tetapan kriteria/SkopKriteria/Index";
-import IndexSkopSemakan from "./pages/tetapan kriteria/SkopSemakan/Index";
-import IndexBahagian from "./pages/tetapan kriteria/Bahagian/Index";
-import IndexJabatan from "./pages/tetapan kriteria/Jabatan/Index";
-import IndexUnit from "./pages/tetapan kriteria/Unit/Index";
-import IndexWilayah from "./pages/tetapan kriteria/Wilayah/Index";
-import IndexCawangan from "./pages/tetapan kriteria/Cawangan/Index";
-import IndexTetapanPengguna from "./pages/tetapan pengguna/Index";
-import ListStaff from "./pages/profil/UserDetails";
+import IndexTetapanPengguna from "./pages/tetapan-pengguna/Index";
+
+import LaporanIndividu from "./pages/laporan-individu/Index";
+import ShowByName from "./pages/laporan-individu/ShowByName";
+import TambahKetidakpatuhan from "./pages/laporan-individu/ketidakpatuhan/TambahKetidakpatuhan";
+import EditKetidakpatuhan from "./pages/laporan-individu/ketidakpatuhan/EditKetidakpatuhan";
+import TambahRisikoTinggi from "./pages/laporan-individu/risiko-tinggi/TambahRisikoTinggi";
+import EditRisikoTinggi from "./pages/laporan-individu/risiko-tinggi/EditRisikoTinggi";
+
+import LaporanKetidakpatuhan from "./pages/laporan-kumulatif/ketidakpatuhan/Index";
+import LaporanRisikoTinggi from "./pages/laporan-kumulatif/risiko-tinggi/Index";
+
+import IndexKakitangan from "./pages/tetapan-kriteria/kakitangan/Index";
+import IndexJawatan from "./pages/tetapan-kriteria/jawatan/Index";
+import IndexWilayah from "./pages/tetapan-kriteria/wilayah/Index";
+import IndexCawangan from "./pages/tetapan-kriteria/cawangan/Index";
+import IndexBahagian from "./pages/tetapan-kriteria/bahagian/Index";
+import IndexJabatan from "./pages/tetapan-kriteria/jabatan/Index";
+import IndexUnit from "./pages/tetapan-kriteria/unit/Index";
+import IndexJenisAudit from "./pages/tetapan-kriteria/jenis-audit/Index";
+import IndexSkopSemakan from "./pages/tetapan-kriteria/skop-semakan/Index";
+import IndexSkopKriteria from "./pages/tetapan-kriteria/skop-kriteria/Index";
+import IndexAktivitSemakan from "./pages/tetapan-kriteria/aktiviti-semakan/Index";
+import IndexKriteriaKetidakpatuhan from "./pages/tetapan-kriteria/kriteria-ketidakpatuhan/Index";
 
 function App() {
   return (
@@ -37,17 +43,19 @@ function App() {
           <Route index element={<SignIn />} />
           <Route path="/sign-up" element={<SignUp />} />
 
-          {/* ROUTE PROFIL */}
+          {/* ROUTE USER PROFILE */}
           <Route path="/" element={<Layout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profil" element={<Profile />} />
 
-            {/* ROUTE PELAPORAN */}
+            {/* ROUTE INDIVIDUAL REPORT */}
             <Route
               path="/laporan-individu/hasil-carian"
               element={<ShowByName />}
             />
-            <Route path="/laporan-individu" element={<LaporanIndividu />} />
+             <Route path="/laporan-individu" element={<LaporanIndividu />} />
+
+            {/* Non-compliance report */}
             <Route
               path="/tambah-ketidakpatuhan"
               element={<TambahKetidakpatuhan />}
@@ -56,37 +64,52 @@ function App() {
               path="/edit-ketidakpatuhan"
               element={<EditKetidakpatuhan />}
             />
-
-            {/* ROUTE LAPORAN */}
-            <Route path="/laporan-kumulatif" element={<LaporanKumulatif />} />
-
-            {/* TETAPAN SELENGGARA AUDIT */}
+            
+            {/* High risk report */}
             <Route
-              path="/kriteria-ketidakpatuhan"
-              element={<IndexKriteriaKetidakpatuhan />}
+              path="/tambah-risiko-tinggi"
+              element={<TambahRisikoTinggi />}
             />
-            <Route path="/kakitangan" element={<IndexKakitangan />} />
-            <Route path="/jenis-audit" element={<IndexJenisAudit />} />
-            <Route path="/aktiviti-semakan" element={<IndexAktivitSemakan />} />
-            <Route path="/skop-kriteria" element={<IndexSkopKriteria />} />
-            <Route path="/skop-semakan" element={<IndexSkopSemakan />} />
+            <Route
+              path="/edit-risiko-tinggi"
+              element={<EditRisikoTinggi />}
+            />
 
-            {/* TETAPAN JAWATAN */}
-            <Route path="/jawatan" element={<IndexJawatan/>} />
-            <Route path="/bahagian" element={<IndexBahagian />} />
-            <Route path="/jabatan" element={<IndexJabatan />} />
-            <Route path="/unit" element={<IndexUnit />} />
+            {/* ROUTE CUMULATIVE REPORT */}
+            <Route 
+              path="/laporan-ketidakpatuhan" 
+              element={<LaporanKetidakpatuhan />} 
+            />
+            <Route 
+              path="/laporan-risiko-tinggi" 
+              element={<LaporanRisikoTinggi />} 
+            />
 
-            {/* TETAPAN LOKASI WILAYAH & CAWANGAN */}
-            <Route path="/wilayah" element={<IndexWilayah />} />
-            <Route path="/cawangan" element={<IndexCawangan />} />
-
-            {/*  TETAPAN PENGGUNA ROUTE */}
+            {/* ROUTE USER SETTING */}
             <Route
               path="/tetapan-pengguna"
               element={<IndexTetapanPengguna />}
             />
-            <Route path="/listStaff" element={<ListStaff />} />
+
+            {/* ROUTE CRITERIA SETTING */}
+            <Route path="/kakitangan" element={<IndexKakitangan />} />
+            <Route path="/jawatan" element={<IndexJawatan/>} />
+
+            <Route path="/wilayah" element={<IndexWilayah />} />
+            <Route path="/cawangan" element={<IndexCawangan />} />
+
+            <Route path="/bahagian" element={<IndexBahagian />} />
+            <Route path="/jabatan" element={<IndexJabatan />} />
+            <Route path="/unit" element={<IndexUnit />} />
+
+            <Route path="/jenis-audit" element={<IndexJenisAudit />} />
+            <Route path="/skop-semakan" element={<IndexSkopSemakan />} />
+            <Route path="/skop-kriteria" element={<IndexSkopKriteria />} />
+            <Route path="/aktiviti-semakan" element={<IndexAktivitSemakan />} />
+            <Route
+              path="/kriteria-ketidakpatuhan"
+              element={<IndexKriteriaKetidakpatuhan />}
+            />
           </Route>
 
           <Route path="*" element={<NotFound />} />

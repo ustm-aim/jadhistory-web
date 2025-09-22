@@ -12,11 +12,16 @@ const useUnitStore = create((set) => ({
       const response = await axiosCustom.get(
         `tetapan-kriteria/unit`
       );
+
       set({
         units: response.data,
       });
     } catch (error) {
-      console.error("Ralat dalam mengambil maklumat unit:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat unit",
+      });
     }
   },
 
@@ -34,11 +39,13 @@ const useUnitStore = create((set) => ({
             label: jabatan.namaJabatan,
           })),
         });
-      } else {
-        console.log(response.data);
       }
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat jabatan",
+      });
     }
   },
 
@@ -56,7 +63,7 @@ const useUnitStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Unit berjaya ditambah");
+        
         handleCloseCreateUnit();
       }
     } catch (error) {
@@ -82,8 +89,9 @@ const useUnitStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success,
         });
-        console.log("Unit berjaya dikemaskini");
+        
         handleCloseEditUnit();
+
         onUpdateSuccess();
       }
     } catch (error) {

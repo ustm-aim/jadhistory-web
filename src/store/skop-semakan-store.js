@@ -11,12 +11,17 @@ const useSkopSemakanStore = create((set) => ({
       const response = await axiosCustom.get(
         `tetapan-kriteria/skop-semakan`
       );
+
       set({
         skopSemakans: response.data,
       });
 
     } catch (error) {
-      console.error("Ralat dalam mengambil maklumat skopSemakan:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Ralat dalam mengambil maklumat skop semakan",
+      });
     }
   },
 
@@ -34,7 +39,7 @@ const useSkopSemakanStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success, 
         });
-        console.log("SkopSemakan berjaya ditambah");
+        
         handleCloseCreateSkopSemakan();
       }
     } catch (error) {
@@ -65,8 +70,9 @@ const useSkopSemakanStore = create((set) => ({
           title: "Berjaya",
           text: response.data.success, 
         });
-        console.log("SkopSemakan berjaya dikemaskini");
+        
         handleCloseEditSkopSemakan();
+
         onUpdateSuccess();
       }
     } catch (error) {

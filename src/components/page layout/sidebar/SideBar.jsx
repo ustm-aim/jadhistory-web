@@ -3,16 +3,18 @@ import { useNavigate } from "react-router-dom";
 import { NavDropdown, ListGroup } from "react-bootstrap";
 import { NavLink } from "react-router-dom";
 import SideBarMenu from "./SideBarMenu";
-import SubSideBar from "./SubSideBar";
-import { FaSignOutAlt } from "react-icons/fa";
+import SubSideBarTetapanKriteria from "./subsidebar/SubSideBarTetapanKriteria";
+import SubSideBarLaporanKumulatif from "./subsidebar/SubSidebarLaporanKumulatif";
 import "../../../assets/styles/styles_layout.css";
 import axiosCustom from "../../../axios";
+import Swal from "sweetalert2";
 
 function SideBar({ onNavLinkClick }) {
   const [isSideBarOpen, setSideBarOpen] = useState(true);
 
   // Handle the display of the sub-sidebar
   const [isTetapanKriteriaHovered, setIsTetapanKriteriaHovered] = useState(false);
+  const [isLaporanKumulatifHovered, setIsLaporanKumulatifHovered] = useState(false);
 
   const toggleSideBar = () => {
     setSideBarOpen(!isSideBarOpen);
@@ -33,10 +35,16 @@ function SideBar({ onNavLinkClick }) {
   }, []);
 
   // To handle the dropdown of the sub-sidebar when on mobile
-  const [isNavDropdownOpen, setNavDropdownOpen] = useState(false);
+  const [isNavDropdownOpenLaporanKumulatif, setNavDropdownOpenLaporanKumulatif] = useState(false);
 
-  const toggleNavDropdown = () => {
-    setNavDropdownOpen(!isNavDropdownOpen);
+  const toggleNavDropdownLaporanKumulatif = () => {
+    setNavDropdownOpenLaporanKumulatif(!isNavDropdownOpenLaporanKumulatif);
+  };
+
+  const [isNavDropdownOpenTetapanKriteria, setNavDropdownOpenTetapanKriteria] = useState(false);
+
+  const toggleNavDropdownTetapanKriteria = () => {
+    setNavDropdownOpenTetapanKriteria(!isNavDropdownOpenTetapanKriteria);
   };
 
   const handleNavLinkClick = () => {
@@ -48,11 +56,14 @@ function SideBar({ onNavLinkClick }) {
   const fetchUserData = async () => {
     try {
       const response = await axiosCustom.get(`user`);
-      if (response.status === 200) {
-        setUser(response.data);
-      }
+
+      setUser(response.data);
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response?.data?.error,
+      });
     }
   };
 
@@ -71,17 +82,25 @@ function SideBar({ onNavLinkClick }) {
 
   const handleSignOut = async () => {
     try {
-      const response = await axiosCustom.post(`auth/sign-out`);
-      if (response.status === 200) {
-        localStorage.removeItem("token");
-        navigate("/");
-      } else {
-        console.log(response.data);
-      }
+      const response = await axiosCustom.post("auth/sign-out");
+
+      localStorage.removeItem("token");
+      navigate("/");
+
+      Swal.fire({
+        icon: "success",
+        title: "Berjaya",
+        text: response.data.success,
+      });
     } catch (error) {
-      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response?.data?.error || "Ralat semasa log keluar.",
+      });
     }
   };
+
 
   return (
     <div
@@ -95,6 +114,8 @@ function SideBar({ onNavLinkClick }) {
             key={index}
             className={`list-group-item ${
               item.path === "/kriteria-ketidakpatuhan" ? "tetapan-kriteria" : ""
+            } ${
+              item.path === "/laporan-ketidakpatuhan" ? "laporan-kumulatif" : ""
             }`}
             onMouseEnter={() => {
               if (
@@ -104,6 +125,13 @@ function SideBar({ onNavLinkClick }) {
               ) {
                 setIsTetapanKriteriaHovered(true);
               }
+              if (
+                !isMobileView &&
+                item.path === "/laporan-ketidakpatuhan" &&
+                isSideBarOpen
+              ) {
+                setIsLaporanKumulatifHovered(true);
+              }
             }}
             onMouseLeave={() => {
               if (
@@ -112,6 +140,13 @@ function SideBar({ onNavLinkClick }) {
                 isSideBarOpen
               ) {
                 setIsTetapanKriteriaHovered(false);
+              }
+              if (
+                !isMobileView &&
+                item.path === "/laporan-ketidakpatuhan" &&
+                isSideBarOpen
+              ) {
+                setIsLaporanKumulatifHovered(false);
               }
             }}
           >
@@ -132,6 +167,26 @@ function SideBar({ onNavLinkClick }) {
                       item.icon
                     )}
                   </div>
+                ) : item.path === "/laporan-ketidakpatuhan" && isMobileView ? (
+                  <NavDropdown
+                    title={
+                      isSideBarOpen || isMobileView ? (
+                        <>
+                          <span>{item.icon}</span>
+                          <span>{item.title}</span>
+                        </>
+                      ) : (
+                        item.icon
+                      )
+                    }
+                    id="basic-nav-dropdown"
+                    show={isNavDropdownOpenLaporanKumulatif}
+                    onClick={toggleNavDropdownLaporanKumulatif}
+                  >
+                    <NavDropdown.Item onClick={handleNavLinkClick}>
+                      <SubSideBarLaporanKumulatif />
+                    </NavDropdown.Item>
+                  </NavDropdown>
                 ) : item.path === "/kriteria-ketidakpatuhan" && isMobileView ? (
                   <NavDropdown
                     title={
@@ -145,11 +200,11 @@ function SideBar({ onNavLinkClick }) {
                       )
                     }
                     id="basic-nav-dropdown"
-                    show={isNavDropdownOpen}
-                    onClick={toggleNavDropdown}
+                    show={isNavDropdownOpenTetapanKriteria}
+                    onClick={toggleNavDropdownTetapanKriteria}
                   >
                     <NavDropdown.Item onClick={handleNavLinkClick}>
-                      <SubSideBar />
+                      <SubSideBarTetapanKriteria />
                     </NavDropdown.Item>
                   </NavDropdown>
                 ) : (
@@ -170,11 +225,20 @@ function SideBar({ onNavLinkClick }) {
                 )}
               </div>
               {/* Display the SubSideBar if hovered and conditions are met */}
+              {/* Subsidebar Laporan Kumulatif */}
+              {isLaporanKumulatifHovered &&
+                item.path === "/laporan-ketidakpatuhan" &&
+                !isMobileView &&
+                isSideBarOpen && (
+                  <SubSideBarLaporanKumulatif />
+                )}
+
+              {/* Subsidebar Tetapan Kriteria */}
               {isTetapanKriteriaHovered &&
                 item.path === "/kriteria-ketidakpatuhan" &&
                 !isMobileView &&
                 isSideBarOpen && (
-                  <SubSideBar />
+                  <SubSideBarTetapanKriteria />
                 )}
             </div>
           </ListGroup.Item>

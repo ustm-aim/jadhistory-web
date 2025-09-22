@@ -40,25 +40,16 @@ function SignUp() {
       if (response.status >= 200 && response.status < 300) {
         Swal.fire({
           icon: "success",
-          title: "Permohonan akses diterima. Log masuk selepas diberi akses.",
-          text: response.data.success,
+          title: "Berjaya",
+          text: "Permohonan akses diterima. Log masuk selepas diberi akses.",
         });
-      } else {
-        console.log("Unexpected response status:", response.status);
-        console.log("Response data:", response.data);
       }
     } catch (error) {
       Swal.fire({
         icon: "error",
-        title: "Permohonan akses gagal",
-        text: error.response.data.error,
+        title: "Gagal",
+        text: "Permohonan akses gagal",
       });
-
-      if (error.response) {
-        console.log("Server response status:", error.response.status);
-        console.log("Server response data:", error.response.data);
-      }
-      console.log("Error:", error);
     }
   };
 
