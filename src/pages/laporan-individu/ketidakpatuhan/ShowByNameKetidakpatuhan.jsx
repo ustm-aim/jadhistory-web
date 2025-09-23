@@ -87,7 +87,7 @@ export default function ShowByNameKetidakpatuhan() {
       },
       {
         header: "Jawatan",
-        accessorKey: "jawatan.namaJawatan",
+        accessorFn: (row) => row.jawatan?.namaJawatan ?? row.jawatanKakitangan,
       },
       {
         header: "Bahagian",

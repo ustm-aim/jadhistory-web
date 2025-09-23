@@ -64,7 +64,7 @@ const useLaporanKetidakpatuhanStore = create((set) => ({
     },
     {
       header: "Jawatan Kakitangan",
-      accessorKey: "jawatan.namaJawatan",
+      accessorFn: (row) => row.jawatan?.namaJawatan ?? row.jawatanKakitangan,
     },
     {
       header: "Bahagian",

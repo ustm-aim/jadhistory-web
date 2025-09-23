@@ -120,7 +120,7 @@ function SearchResultLaporanKetidakpatuhan() {
         "KRITERIA KETIDAKPATUHAN": data.kriteria_ketidakpatuhan?.namaKriteriaKetidakpatuhan,
         "ID KAKITANGAN": data.kakitangan?.idKakitangan,
         "NAMA KAKITANGAN": data.kakitangan?.namaKakitangan,
-        "JAWATAN KAKITANGAN": data.jawatan?.namaJawatan,
+        "JAWATAN KAKITANGAN": data.jawatan?.namaJawatan ?? data.jawatanKakitangan, 
         BAHAGIAN: data.bahagian?.namaBahagian,
         JABATAN: data.jabatan?.namaJabatan,
         UNIT: data.unit?.namaUnit,
