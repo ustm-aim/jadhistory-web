@@ -4,7 +4,7 @@ import CreateKriteriaKetidakpatuhan from "./Create";
 import EditKriteriaKetidakpatuhan from "./Edit";
 import SearchKriteriaKetidakpatuhan from "./Search";
 import TableComponent from "../../../components/TableComponent";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import useKriteriaKetidakpatuhanStore from "../../../store/kriteria-ketidakpatuhan-store";
@@ -30,7 +30,7 @@ function ShowKriteriaKetidakpatuhanList() {
 
   // HANDLE DELETE OF KRITERIA KETIDAKPATUHAN
   const handleDeleteKriteriaKetidakpatuhan = useCallback(async (kriteriaKetidakpatuhanId) => {
-    const confirmResult = await showConfirmationDialog();
+    const confirmResult = await ShowConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       await deleteKriteriaKetidakpatuhan(kriteriaKetidakpatuhanId);

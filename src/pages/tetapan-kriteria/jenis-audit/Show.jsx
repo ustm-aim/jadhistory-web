@@ -4,7 +4,7 @@ import CreateJenisAudit from "./Create";
 import EditJenisAudit from "./Edit";
 import SearchJenisAudit from "./Search";
 import TableComponent from "../../../components/TableComponent";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import useJenisAuditStore from "../../../store/jenis-audit-store";

@@ -4,7 +4,7 @@ import CreateKakitangan from "./Create";
 import EditKakitangan from "./Edit";
 import SearchKakitangan from "./Search";
 import TableComponent from "../../../components/TableComponent";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import useKakitanganStore from "../../../store/kakitangan-store";
@@ -22,7 +22,7 @@ function ShowKakitanganList() {
 
   // HANDLE DELETE OF KAKITANGAN
   const handleDeleteKakitangan = useCallback(async (kakitanganId) => {
-      const confirmResult = await showConfirmationDialog();
+      const confirmResult = await ShowConfirmationDialog();
 
       if (confirmResult.isConfirmed) {
         await deleteKakitangan(kakitanganId);

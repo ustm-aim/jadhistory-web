@@ -3,7 +3,7 @@ import { Row, Button, Container } from "react-bootstrap";
 import CreateCawangan from "./Create";
 import EditCawangan from "./Edit";
 import SearchCawangan from "./Search";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import useCawanganStore from "../../../store/cawangan-store";

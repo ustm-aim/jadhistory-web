@@ -4,7 +4,7 @@ import CreateUnit from "./Create";
 import EditUnit from "./Edit";
 import SearchUnit from "./Search";
 import TableComponent from "../../../components/TableComponent";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import Pagination from "../../../components/page layout/Pagination";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
@@ -30,7 +30,7 @@ function ShowUnitList() {
 
   // HANDLE DELETE OF UNIT
   const handleDeleteUnit = useCallback(async (unitId) => {
-    const confirmResult = await showConfirmationDialog();
+    const confirmResult = await ShowConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       await deleteUnit(unitId);

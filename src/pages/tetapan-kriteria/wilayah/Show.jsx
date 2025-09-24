@@ -4,7 +4,7 @@ import CreateWilayah from "./Create";
 import EditWilayah from "./Edit";
 import SearchWilayah from "./Search";
 import TableComponent from "../../../components/TableComponent";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import useWilayahStore from "../../../store/wilayah-store";
@@ -23,7 +23,7 @@ function ShowWilayahList() {
   // HANDLE DELETE OF WILAYAH
   const handleDeleteWilayah = useCallback(
     async (wilayahId) => {
-      const confirmResult = await showConfirmationDialog();
+      const confirmResult = await ShowConfirmationDialog();
 
       if (confirmResult.isConfirmed) {
         await deleteWilayah(wilayahId);

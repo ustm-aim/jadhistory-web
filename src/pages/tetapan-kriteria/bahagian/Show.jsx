@@ -4,7 +4,7 @@ import CreateBahagian from "./Create";
 import EditBahagian from "./Edit";
 import SearchBahagian from "./Search";
 import TableComponent from "../../../components/TableComponent";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import useBahagianStore from "../../../store/bahagian-store";
@@ -22,7 +22,7 @@ function ShowBahagianList() {
 
   // HANDLE DELETE OF BAHAGIAN
   const handleDeleteBahagian = useCallback(async (bahagianId) => {
-    const confirmResult = await showConfirmationDialog();
+    const confirmResult = await ShowConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       await deleteBahagian(bahagianId);

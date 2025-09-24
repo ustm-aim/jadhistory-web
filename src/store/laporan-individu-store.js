@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import showConfirmationDialog from "../pages/tetapan-kriteria/showConfirmationDialog";
+import ShowConfirmationDialog from "../pages/tetapan-kriteria/ShowConfirmationDialog";
 import axiosCustom from "../axios";
 import Swal from "sweetalert2";
 
@@ -89,7 +89,7 @@ const useLaporanIndividuStore = create((set) => ({
 
   // Handle delete ketidakpatuhan
   handleDeleteKetidakpatuhan: async (auditId) => {
-    const confirmResult = await showConfirmationDialog();
+    const confirmResult = await ShowConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       try {
@@ -189,7 +189,7 @@ const useLaporanIndividuStore = create((set) => ({
 
   // handle delete risiko tinggi
   handleDeleteRisikoTinggi: async (risikoId) => {
-    const confirmResult = await showConfirmationDialog();
+    const confirmResult = await ShowConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       try {

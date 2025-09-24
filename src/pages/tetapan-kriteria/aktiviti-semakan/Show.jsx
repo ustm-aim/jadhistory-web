@@ -4,7 +4,7 @@ import CreateAktivitiSemakan from "./Create";
 import EditAktivitiSemakan from "./Edit";
 import SearchAktivitiSemakan from "./Search";
 import TableComponent from "../../../components/TableComponent";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import Pagination from "../../../components/page layout/Pagination";
@@ -30,7 +30,7 @@ function ShowAktivitiSemakanList() {
 
   // HANDLE DELETE OF AKTIVITI SEMAKAN
   const handleDeleteAktivitiSemakan = useCallback(async (aktivitiSemakanId) => {
-    const confirmResult = await showConfirmationDialog();
+    const confirmResult = await ShowConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       await deleteAktivitiSemakan(aktivitiSemakanId);

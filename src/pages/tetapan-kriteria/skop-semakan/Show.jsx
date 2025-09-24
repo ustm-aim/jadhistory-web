@@ -4,7 +4,7 @@ import CreateSkopSemakan from "./Create";
 import EditSkopSemakan from "./Edit";
 import SearchSkopSemakan from "./Search";
 import TableComponent from "../../../components/TableComponent";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import Pagination from "../../../components/page layout/Pagination";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
@@ -23,7 +23,7 @@ function ShowSkopSemakanList() {
 
   // HANDLE DELETE OF SKOP SEMAKAN
   const handleDeleteSkopSemakan = useCallback( async (skopSemakanId) => {
-    const confirmResult = await showConfirmationDialog();
+    const confirmResult = await ShowConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       await deleteSkopSemakan(skopSemakanId);

@@ -4,7 +4,7 @@ import CreateJabatan from "./Create";
 import EditJabatan from "./Edit";
 import SearchJabatan from "./Search";
 import TableComponent from "../../../components/TableComponent";
-import showConfirmationDialog from "../showConfirmationDialog";
+import ShowConfirmationDialog from "../ShowConfirmationDialog";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
 import useJabatanStore from "../../../store/jabatan-store";
@@ -29,7 +29,7 @@ function Show() {
 
   // HANDLE DELETE OF JABATAN
   const handleDeleteJabatan = useCallback(async (jabatanId) => {
-    const confirmResult = await showConfirmationDialog();
+    const confirmResult = await ShowConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       await deleteJabatan(jabatanId);

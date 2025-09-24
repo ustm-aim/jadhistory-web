@@ -1,6 +1,6 @@
 import Swal from "sweetalert2";
 
-const showConfirmationDialog = async () => {
+const ShowConfirmationDialog = async () => {
   return await Swal.fire({
     title: "Adakah anda pasti?",
     text: "Data yang dipadam tidak boleh dikembalikan!",
@@ -13,4 +13,4 @@ const showConfirmationDialog = async () => {
   });
 };
 
-export default showConfirmationDialog;
+export default ShowConfirmationDialog;

@@ -4,7 +4,7 @@ import CreateJawatan from './Create'
 import EditJawatan from './Edit'
 import SearchJawatan from './Search'
 import TableComponent from '../../../components/TableComponent'
-import showConfirmationDialog from '../showConfirmationDialog'
+import ShowConfirmationDialog from '../ShowConfirmationDialog'
 import ExportButton from '../../../components/functional-buttons/ExportBtn'
 import ImportButton from '../../../components/functional-buttons/ImportBtn'
 import useJawatanStore from "../../../store/jawatan-store"
@@ -21,7 +21,7 @@ export default function ShowJawatanList() {
 
   // handle delete of jawatan
   const handleDeleteJawatan = useCallback(async (jawatanId) => {
-    const confirmResult = await showConfirmationDialog();
+    const confirmResult = await ShowConfirmationDialog();
 
     if (confirmResult.isConfirmed) {
       await deleteJawatan(jawatanId);
