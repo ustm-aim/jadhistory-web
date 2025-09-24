@@ -51,7 +51,6 @@ export default function SearchByName() {
 
   const onFilterChange = (value) => {
     setFilterValue(value);
-    setFiltering(value);
   };
 
   return (
