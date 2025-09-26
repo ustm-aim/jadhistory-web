@@ -64,11 +64,11 @@ const useLaporanIndividuStore = create((set) => ({
   },
 
   // Handle edit ketidakpatuha
-  handleEditLaporanIndividu: async (laporanIndividuInput, auditId) => {
+  handleEditLaporanIndividu: async (auditId, auditInput) => {
     try {
       const response = await axiosCustom.put(
         `laporan-individu/ketidakpatuhan/${auditId}`,
-        laporanIndividuInput
+        auditInput
       );
       
       if (response.status === 200) {

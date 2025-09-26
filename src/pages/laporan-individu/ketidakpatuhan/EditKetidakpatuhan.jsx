@@ -367,8 +367,8 @@ function EditKetidakpatuhan() {
   // Handle edit of ketidakpatuhan kakitangan
   const { handleEditLaporanIndividu } = useLaporanIndividuStore();
 
-  const onSubmit = (data) => {
-    handleEditLaporanIndividu(data, audits.id);
+  const onSubmit = (auditInput) => {
+    handleEditLaporanIndividu(audits.id, auditInput);
   };
 
   return (
