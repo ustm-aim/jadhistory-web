@@ -942,83 +942,73 @@ function EditKetidakpatuhan() {
                 </Form.Group>
               </Row>
 
-              <Row>
-                <Form.Group>
-                  <Form.Label>Tahap Risiko</Form.Label>
+                {/* Tahap risiko */}
+                <Row>
+                  <Form.Group>
+                    <Form.Label>Tahap Risiko</Form.Label>
 
-                  <div>
-                    <Row className="radio-edit-ketidakpatuhan">
-                      <Col>
-                        <Controller
-                          name="tahapRisikoAudit"
-                          control={control}
-                          rules={{ required: true }}
-                          render={({ field }) => (
+                    <Controller
+                      name="tahapRisikoAudit"
+                      control={control}
+                      rules={{ required: "Sila pilih tahap risiko" }}
+                      render={({ field }) => (
+                        <Row className="radio-tambah-ketidakpatuhan">
+                          <Col>
                             <Form.Check
                               {...field}
                               type="radio"
                               label="Tinggi"
                               value="TINGGI"
-                              id="radioHigh"
+                              id="radioTinggi"
                               checked={field.value === "TINGGI"}
                             />
-                          )}
-                        />
-                      </Col>
-                      <Col>
-                        <Controller
-                          name="tahapRisikoAudit"
-                          control={control}
-                          rules={{ required: true }}
-                          render={({ field }) => (
+                          </Col>
+
+                          <Col>
                             <Form.Check
                               {...field}
                               type="radio"
                               label="Sederhana"
                               value="SEDERHANA"
-                              id="radioMid"
+                              id="radioSederhana"
                               checked={field.value === "SEDERHANA"}
                             />
-                          )}
-                        />
-                      </Col>
-                      <Col>
-                        <Controller
-                          name="tahapRisikoAudit"
-                          control={control}
-                          rules={{ required: true }}
-                          render={({ field }) => (
+                          </Col>
+
+                          <Col>
                             <Form.Check
                               {...field}
                               type="radio"
                               label="Rendah"
                               value="RENDAH"
-                              id="radioLow"
+                              id="radioRendah"
                               checked={field.value === "RENDAH"}
                             />
-                          )}
-                        />
-                      </Col>
-                    </Row>
+                          </Col>
+                        </Row>
+                      )}
+                    />
+
                     {errors.tahapRisikoAudit && (
-                      <p>Tahap Risiko diperlukan</p>
+                      <span className="error-message">
+                        {errors.tahapRisikoAudit.message}
+                      </span>
                     )}
-                  </div>
-                </Form.Group>
-              </Row>
+                  </Form.Group>
+                </Row>
 
-              <Row>
-                <Form.Group>
-                  <Form.Label>Kesalahan Berulang</Form.Label>
+                {/* Kesalahan berulang */}
+                <Row>
+                  <Form.Group>
+                    <Form.Label>Kesalahan Berulang</Form.Label>
 
-                  <div>
-                    <Row className="radio-ketidakpatuhan">
-                      <Col>
-                        <Controller
-                          name="kesalahanBerulang"
-                          control={control}
-                          rules={{ required: true }}
-                          render={({ field }) => (
+                    <Controller
+                      name="kesalahanBerulang"
+                      control={control}
+                      rules={{ required: "Sila pilih kesalahan berulang" }}
+                      render={({ field }) => (
+                        <Row className="radio-tambah-ketidakpatuhan">
+                          <Col>
                             <Form.Check
                               {...field}
                               type="radio"
@@ -1027,15 +1017,9 @@ function EditKetidakpatuhan() {
                               id="radioYa"
                               checked={field.value === "YA"}
                             />
-                          )}
-                        />
-                      </Col>
-                      <Col>
-                        <Controller
-                          name="kesalahanBerulang"
-                          control={control}
-                          rules={{ required: true }}
-                          render={({ field }) => (
+                          </Col>
+
+                          <Col>
                             <Form.Check
                               {...field}
                               type="radio"
@@ -1044,13 +1028,18 @@ function EditKetidakpatuhan() {
                               id="radioTidak"
                               checked={field.value === "TIDAK"}
                             />
-                          )}
-                        />
-                      </Col>
-                    </Row>
-                  </div>
-                </Form.Group>
-              </Row>
+                          </Col>
+                        </Row>
+                      )}
+                    />
+
+                    {errors.kesalahanBerulang && (
+                      <span className="error-message">
+                        {errors.kesalahanBerulang.message}
+                      </span>
+                    )}
+                  </Form.Group>
+                </Row>
 
               <Row>
                 <Form.Group>
