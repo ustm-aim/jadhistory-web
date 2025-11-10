@@ -106,7 +106,7 @@ const useLaporanKumulatifRisikoTinggiStore = create((set) => ({
       header: "Notis Peringatan",
       cell: ({ row }) => {
         const files = row.original.risiko_peringatans || [];
-        const baseURL = "http://127.0.0.1:8000/storage";
+          const baseURL = "http://jad1.aim.gov.my/storage";
 
         if (files.length === 0) {
           return <div>N/A</div>;

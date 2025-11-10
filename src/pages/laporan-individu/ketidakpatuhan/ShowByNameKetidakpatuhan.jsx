@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { Row, Col, Form, Button, Container } from "react-bootstrap";
+import { Row, Col, Form, Button, ButtonGroup, Dropdown, Container } from "react-bootstrap";
 import TableComponent from "../../../components/TableComponent";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
@@ -172,7 +172,7 @@ export default function ShowByNameKetidakpatuhan() {
         header: "Notis Peringatan",
         cell: ({ row }) => {
           const files = row.original.audit_peringatans || [];
-          const baseURL = "http://127.0.0.1:8000/storage";
+          const baseURL = "http://jad1.aim.gov.my/storage";
 
           if (files.length === 0) {
             return <div>N/A</div>;
@@ -210,18 +210,40 @@ export default function ShowByNameKetidakpatuhan() {
         header: "Tindakan",
         cell: ({ row }) => (
           <>
-            <Link
-              to="/edit-ketidakpatuhan"
-              state={{
-                id: audits.id,
-                namaKakitangan: kakitangan?.namaKakitangan,
-                idKakitangan: kakitangan?.idKakitangan,
-                audits: row.original,
-              }}
-            >
-              <Button className="edit-ketidakpatuhan-btn">Edit</Button>
-            </Link>
-            
+            <Dropdown className="edit-dropdown">
+              <Dropdown.Toggle className="edit-ketidakpatuhan-btn">
+                Edit
+              </Dropdown.Toggle>
+
+              <Dropdown.Menu className="edit-dropdown-menu">
+                <Dropdown.Item
+                  as={Link}
+                  to="/edit-ketidakpatuhan"
+                  state={{
+                    id: audits.id,
+                    namaKakitangan: kakitangan?.namaKakitangan,
+                    idKakitangan: kakitangan?.idKakitangan,
+                    audits: row.original,
+                  }}
+                >
+                  Ketidakpatuhan
+                </Dropdown.Item>
+
+                <Dropdown.Item
+                  as={Link}
+                  to="/edit-ketidakpatuhan-notis-peringatan"
+                  state={{
+                    id: audits.id,
+                    namaKakitangan: kakitangan?.namaKakitangan,
+                    idKakitangan: kakitangan?.idKakitangan,
+                    audits: row.original,
+                  }}
+                >
+                  Notis Peringatan
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>
+
             <Button
               onClick={() => handleDeleteKetidakpatuhan(row.original.id)}
               className="delete-btn"
