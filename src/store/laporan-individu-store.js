@@ -63,6 +63,55 @@ const useLaporanIndividuStore = create((set) => ({
     }
   },
 
+  // Handle create ketidakpatuhan
+  handleCreateKetidapatuhanNotisPeringatan: async (auditId, data) => {
+    const formData = new FormData();
+
+    // Append notisPeringatan (file + extra fields)
+    data.notisPeringatan?.forEach((item, i) => {
+      const fileList = item.notisPeringatan;
+
+      if (fileList && fileList.length > 0) {
+        formData.append(`notisPeringatan[${i}][notisPeringatanFile]`, fileList[0]);
+      }
+
+      formData.append(`notisPeringatan[${i}][tarikhSuratDikeluarkan]`, item.tarikhSuratDikeluarkan);
+      formData.append(`notisPeringatan[${i}][peringkat]`, item.peringkat);
+    });
+
+    // Append other fields
+    Object.entries(data).forEach(([key, value]) => {
+      if (key !== "notisPeringatan") {
+        formData.append(key, value);
+      }
+    });
+
+    try {
+      const response = await axiosCustom.post(
+        `laporan-individu/ketidakpatuhan/${auditId}/notis-peringatan`,
+        formData,
+        {
+          headers: {
+            // Override default to let browser set correct Content-Type with boundary
+            "Content-Type": undefined,
+          },
+        }
+      );
+
+      Swal.fire({
+        icon: "success",
+        title: "Berjaya",
+        text: response.data.success,
+      });
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response.data.error,
+      });
+    }
+  },
+
   // Handle edit ketidakpatuha
   handleEditLaporanIndividu: async (auditId, auditInput) => {
     try {
@@ -95,6 +144,33 @@ const useLaporanIndividuStore = create((set) => ({
       try {
         const response = await axiosCustom.delete(
           `laporan-individu/ketidakpatuhan/${auditId}`
+        );
+
+        if (response.status === 200) {
+          Swal.fire({
+            icon: "success",
+            title: "Berjaya",
+            text: response.data.success,
+          });
+        }
+      } catch (error) {
+        Swal.fire({
+          icon: "error",
+          title: "Gagal",
+          text: error.response.data.error,
+        });
+      }
+    }
+  },
+
+  // Handle delete ketidakpatuhan notis peringatan
+  handleDeleteKetidakpatuhanNotisPeringatan: async (auditPeringatanId) => {
+    const confirmResult = await ShowConfirmationDialog();
+
+    if (confirmResult.isConfirmed) {
+      try {
+        const response = await axiosCustom.delete(
+          `laporan-individu/ketidakpatuhan/notis-peringatan/${auditPeringatanId}`
         );
 
         if (response.status === 200) {
