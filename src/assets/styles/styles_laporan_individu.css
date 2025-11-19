@@ -135,7 +135,8 @@
 }
 
 .maklumat-terperinci-container, 
-.audit-terperinci-container {
+.audit-terperinci-container,
+.notis-peringatan-baharu {
   margin-top: 30px;
 }
 
