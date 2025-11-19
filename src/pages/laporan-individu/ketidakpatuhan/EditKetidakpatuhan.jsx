@@ -942,104 +942,104 @@ function EditKetidakpatuhan() {
                 </Form.Group>
               </Row>
 
-                {/* Tahap risiko */}
-                <Row>
-                  <Form.Group>
-                    <Form.Label>Tahap Risiko</Form.Label>
+              {/* Tahap risiko */}
+              <Row>
+                <Form.Group>
+                  <Form.Label>Tahap Risiko</Form.Label>
 
-                    <Controller
-                      name="tahapRisikoAudit"
-                      control={control}
-                      rules={{ required: "Sila pilih tahap risiko" }}
-                      render={({ field }) => (
-                        <Row className="radio-tambah-ketidakpatuhan">
-                          <Col>
-                            <Form.Check
-                              {...field}
-                              type="radio"
-                              label="Tinggi"
-                              value="TINGGI"
-                              id="radioTinggi"
-                              checked={field.value === "TINGGI"}
-                            />
-                          </Col>
+                  <Controller
+                    name="tahapRisikoAudit"
+                    control={control}
+                    rules={{ required: "Sila pilih tahap risiko" }}
+                    render={({ field }) => (
+                      <Row className="radio-tambah-ketidakpatuhan">
+                        <Col>
+                          <Form.Check
+                            {...field}
+                            type="radio"
+                            label="Tinggi"
+                            value="TINGGI"
+                            id="radioTinggi"
+                            checked={field.value === "TINGGI"}
+                          />
+                        </Col>
 
-                          <Col>
-                            <Form.Check
-                              {...field}
-                              type="radio"
-                              label="Sederhana"
-                              value="SEDERHANA"
-                              id="radioSederhana"
-                              checked={field.value === "SEDERHANA"}
-                            />
-                          </Col>
+                        <Col>
+                          <Form.Check
+                            {...field}
+                            type="radio"
+                            label="Sederhana"
+                            value="SEDERHANA"
+                            id="radioSederhana"
+                            checked={field.value === "SEDERHANA"}
+                          />
+                        </Col>
 
-                          <Col>
-                            <Form.Check
-                              {...field}
-                              type="radio"
-                              label="Rendah"
-                              value="RENDAH"
-                              id="radioRendah"
-                              checked={field.value === "RENDAH"}
-                            />
-                          </Col>
-                        </Row>
-                      )}
-                    />
-
-                    {errors.tahapRisikoAudit && (
-                      <span className="error-message">
-                        {errors.tahapRisikoAudit.message}
-                      </span>
+                        <Col>
+                          <Form.Check
+                            {...field}
+                            type="radio"
+                            label="Rendah"
+                            value="RENDAH"
+                            id="radioRendah"
+                            checked={field.value === "RENDAH"}
+                          />
+                        </Col>
+                      </Row>
                     )}
-                  </Form.Group>
-                </Row>
+                  />
 
-                {/* Kesalahan berulang */}
-                <Row>
-                  <Form.Group>
-                    <Form.Label>Kesalahan Berulang</Form.Label>
+                  {errors.tahapRisikoAudit && (
+                    <span className="error-message">
+                      {errors.tahapRisikoAudit.message}
+                    </span>
+                  )}
+                </Form.Group>
+              </Row>
 
-                    <Controller
-                      name="kesalahanBerulang"
-                      control={control}
-                      rules={{ required: "Sila pilih kesalahan berulang" }}
-                      render={({ field }) => (
-                        <Row className="radio-tambah-ketidakpatuhan">
-                          <Col>
-                            <Form.Check
-                              {...field}
-                              type="radio"
-                              label="Ya"
-                              value="YA"
-                              id="radioYa"
-                              checked={field.value === "YA"}
-                            />
-                          </Col>
+              {/* Kesalahan berulang */}
+              <Row>
+                <Form.Group>
+                  <Form.Label>Kesalahan Berulang</Form.Label>
 
-                          <Col>
-                            <Form.Check
-                              {...field}
-                              type="radio"
-                              label="Tidak"
-                              value="TIDAK"
-                              id="radioTidak"
-                              checked={field.value === "TIDAK"}
-                            />
-                          </Col>
-                        </Row>
-                      )}
-                    />
+                  <Controller
+                    name="kesalahanBerulang"
+                    control={control}
+                    rules={{ required: "Sila pilih kesalahan berulang" }}
+                    render={({ field }) => (
+                      <Row className="radio-tambah-ketidakpatuhan">
+                        <Col>
+                          <Form.Check
+                            {...field}
+                            type="radio"
+                            label="Ya"
+                            value="YA"
+                            id="radioYa"
+                            checked={field.value === "YA"}
+                          />
+                        </Col>
 
-                    {errors.kesalahanBerulang && (
-                      <span className="error-message">
-                        {errors.kesalahanBerulang.message}
-                      </span>
+                        <Col>
+                          <Form.Check
+                            {...field}
+                            type="radio"
+                            label="Tidak"
+                            value="TIDAK"
+                            id="radioTidak"
+                            checked={field.value === "TIDAK"}
+                          />
+                        </Col>
+                      </Row>
                     )}
-                  </Form.Group>
-                </Row>
+                  />
+
+                  {errors.kesalahanBerulang && (
+                    <span className="error-message">
+                      {errors.kesalahanBerulang.message}
+                    </span>
+                  )}
+                </Form.Group>
+              </Row>
 
               <Row>
                 <Form.Group>
@@ -1060,62 +1060,6 @@ function EditKetidakpatuhan() {
                     )}
                   />
                 </Form.Group>
-              </Row>
-
-              {/* Dynamic Notis Peringatan Sections */}
-              {fields.map((field, index) => (
-                <Row key={field.id} className="mb-3">
-                  <Col>
-                    <NotisPeringatanSectionComponent
-                      index={index}
-                      control={control}
-                      remove={remove}
-                      errors={errors}
-                      existingData={audits?.audit_peringatans?.[index]}
-                    />
-                  </Col>
-                </Row>
-              ))}
-
-              {/* Instructional Label (if no notice yet) */}
-              {fields.length === 0 && (
-                <Row>
-                  <Col>
-                    <div className="mt-4 mb-2 text-muted">
-                      **Sekiranya anda ingin menambah <strong>Notis Peringatan</strong>, sila klik butang <strong>"+ Tambah Notis"</strong> di bawah.
-                      Maksimum <strong>5 notis</strong> dibenarkan.
-                    </div>
-                  </Col>
-                </Row>
-              )}
-
-              {/* Warning when max is reached */}
-              {fields.length >= 5 && (
-                <Row>
-                  <Col>
-                    <div className="mb-2 text-muted">
-                      Maksimum 5 notis peringatan sahaja dibenarkan.
-                    </div>
-                  </Col>
-                </Row>
-              )}
-
-              {/* Add Button */}
-              <Row>
-                <Col>
-                  <Button
-                    type="button"
-                    className="my-2"
-                    onClick={() => {
-                      if (fields.length < 5) {
-                        append({ notisPeringatan: [], peringkat: "" });
-                      }
-                    }}
-                    disabled={fields.length >= 5}
-                  >
-                    + Tambah Notis
-                  </Button>
-                </Col>
               </Row>
             </div>
 
