@@ -53,8 +53,17 @@ export const NotisPeringatanSectionComponent = ({
                 <Form.Control type="date" {...field} disabled={isExisting} />
               )}
             />
+
+        {!isExisting &&
+          errors.notisPeringatan?.[index]?.tarikhSuratDikeluarkan && (
+            <span className="error-message">
+              {errors.notisPeringatan[index].tarikhSuratDikeluarkan.message}
+            </span>
+          )}
+
           </Form.Group>
         </Col>
+
         <Col>
           <Form.Group className="mb-3">
             <Form.Label>{`Peringkat ${index + 1}`}</Form.Label>
@@ -72,6 +81,13 @@ export const NotisPeringatanSectionComponent = ({
                 </Form.Select>
               )}
             />
+
+            {!isExisting &&
+              errors.notisPeringatan?.[index]?.peringkat && (
+                <span className="error-message">
+                  {errors.notisPeringatan[index].peringkat.message}
+                </span>
+              )}
           </Form.Group>
         </Col>
       </Row>
