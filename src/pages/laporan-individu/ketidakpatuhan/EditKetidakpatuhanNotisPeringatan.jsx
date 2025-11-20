@@ -5,14 +5,19 @@ import { Container, Row, Col, Form, Button, Table } from "react-bootstrap";
 import useLaporanIndividuStore from "../../../store/laporan-individu-store";
 import { NotisPeringatanSectionComponent } from "../../../components/NotisPeringatanSectionComponent";
 import "../../../assets/styles/styles_laporan_individu.css";
+import Swal from "sweetalert2";
 
 function EditKetidakpatuhanNotisPeringatan() {
   const location = useLocation();
   const { audits } = location.state || {};
+
   const navigate = useNavigate();
 
-  const { handleEditLaporanIndividu, handleCreateKetidapatuhanNotisPeringatan, handleDeleteKetidakpatuhanNotisPeringatan } =
-    useLaporanIndividuStore();
+  const { 
+    handleEditLaporanIndividu, 
+    handleCreateKetidapatuhanNotisPeringatan, 
+    handleDeleteKetidakpatuhanNotisPeringatan 
+  } = useLaporanIndividuStore();
 
   const {
     handleSubmit,
@@ -47,19 +52,33 @@ function EditKetidakpatuhanNotisPeringatan() {
     }
   }, [audits, reset]);
 
-  const onSubmitCreateNotisPeringatan = (data) => {
-    console.log(data);
-    handleCreateKetidapatuhanNotisPeringatan(audits.id, { notisPeringatan: data.notisPeringatan });
-  };
+  const handleCancel = () => navigate(-1);
+
+  const existingFields = fields.filter((_, i) => audits?.audit_peringatans?.[i]);
+  const newFields = fields.filter((_, i) => !audits?.audit_peringatans?.[i]);
 
   const onSubmitDeleteNotisPeringatan = (data) => {
     handleEditLaporanIndividu(audits.id, { notisPeringatan: data.notisPeringatan });
   };
 
-  const handleCancel = () => navigate(-1);
+  const onSubmitCreateNotisPeringatan = (data) => {
+    // Filter only the new fields (without existingFile)
+    const newNotices = data.notisPeringatan.filter(
+      (item) => !item.existingFile && item.notisPeringatan?.length > 0
+    );
 
-  const existingFields = fields.filter((_, i) => audits?.audit_peringatans?.[i]);
-  const newFields = fields.filter((_, i) => !audits?.audit_peringatans?.[i]);
+    if (newNotices.length === 0) {
+      Swal.fire({
+        icon: "info",
+        title: "Tiada Notis Baharu",
+        text: "Tiada notis peringatan baharu",
+      });     
+      
+      return;
+    }
+
+    handleCreateKetidapatuhanNotisPeringatan(audits.id, { notisPeringatan: newNotices });
+  };
 
   return (
     <>
@@ -72,8 +91,6 @@ function EditKetidakpatuhanNotisPeringatan() {
       <div className="edit-ketidakpatuhan-form-container">
         <Container>
           <Form onSubmit={handleSubmit(onSubmitDeleteNotisPeringatan)}>
-
-            {/* Existing Notices */}
             <div>
               <h4>Senarai Notis Peringatan Sedia Ada</h4>
               <hr />
@@ -136,7 +153,6 @@ function EditKetidakpatuhanNotisPeringatan() {
       <div className="edit-ketidakpatuhan-form-container">
         <Container>
           <Form onSubmit={handleSubmit(onSubmitCreateNotisPeringatan)}>
-            {/* New Notices */}
             <div className="notis-peringatan-baharu mt-4">
               <h4>Notis Peringatan Baharu</h4>
               <hr />
