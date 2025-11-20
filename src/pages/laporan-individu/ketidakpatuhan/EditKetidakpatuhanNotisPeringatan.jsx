@@ -78,7 +78,7 @@ function EditKetidakpatuhanNotisPeringatan() {
               <h4>Senarai Notis Peringatan Sedia Ada</h4>
               <hr />
 
-              <Table>
+              <Table responsive>
                 <thead>
                   <tr>
                     <th>Bil.</th>
