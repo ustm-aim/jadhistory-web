@@ -14,6 +14,7 @@ const useLaporanIndividuStore = create((set) => ({
   searchResults: null,
   setSearchResults: (results) => set({ searchResults: results }),
 
+  // Ketidakpatuhan
   // Handle create ketidakpatuhan
   handleCreateKetidapatuhan: async (data) => {
     const formData = new FormData();
@@ -112,7 +113,7 @@ const useLaporanIndividuStore = create((set) => ({
     }
   },
 
-  // Handle edit ketidakpatuha
+  // Handle edit ketidakpatuhan
   handleEditLaporanIndividu: async (auditId, auditInput) => {
     try {
       const response = await axiosCustom.put(
@@ -190,6 +191,7 @@ const useLaporanIndividuStore = create((set) => ({
     }
   },
 
+  // Risiko Tinggi
   // Handle create risiko tinggi
   handleCreateRisikoTinggi: async (data) => {
     const formData = new FormData();
@@ -216,6 +218,55 @@ const useLaporanIndividuStore = create((set) => ({
     try {
       const response = await axiosCustom.post(
         "laporan-individu/risiko-tinggi",
+        formData,
+        {
+          headers: {
+            // Override default to let browser set correct Content-Type with boundary
+            "Content-Type": undefined,
+          },
+        }
+      );
+
+      Swal.fire({
+        icon: "success",
+        title: "Berjaya",
+        text: response.data.success,
+      });
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: error.response.data.error,
+      });
+    }
+  },
+
+  // Handle create risiko tinggi notis peringatan
+  handleCreateRisikoTinggiNotisPeringatan: async (risikoId, data) => {
+    const formData = new FormData();
+
+    // Append notisPeringatan (file + extra fields)
+    data.notisPeringatan?.forEach((item, i) => {
+      const fileList = item.notisPeringatan;
+
+      if (fileList && fileList.length > 0) {
+        formData.append(`notisPeringatan[${i}][notisPeringatanFile]`, fileList[0]);
+      }
+
+      formData.append(`notisPeringatan[${i}][tarikhSuratDikeluarkan]`, item.tarikhSuratDikeluarkan);
+      formData.append(`notisPeringatan[${i}][peringkat]`, item.peringkat);
+    });
+
+    // Append other fields
+    Object.entries(data).forEach(([key, value]) => {
+      if (key !== "notisPeringatan") {
+        formData.append(key, value);
+      }
+    });
+
+    try {
+      const response = await axiosCustom.post(
+        `laporan-individu/risiko-tinggi/${risikoId}/notis-peringatan`,
         formData,
         {
           headers: {
@@ -271,6 +322,33 @@ const useLaporanIndividuStore = create((set) => ({
       try {
         const response = await axiosCustom.delete(
           `laporan-individu/risiko-tinggi/${risikoId}`
+        );
+
+        if (response.status === 200) {
+          Swal.fire({
+            icon: "success",
+            title: "Berjaya",
+            text: response.data.success,
+          });
+        }
+      } catch (error) {
+        Swal.fire({
+          icon: "error",
+          title: "Gagal",
+          text: error.response.data.error,
+        });
+      }
+    }
+  },
+
+  // Handle delete risiko tinggi notis peringatan
+  handleDeleteRisikoTinggiNotisPeringatan: async (auditPeringatanId) => {
+    const confirmResult = await ShowConfirmationDialog();
+
+    if (confirmResult.isConfirmed) {
+      try {
+        const response = await axiosCustom.delete(
+          `laporan-individu/risiko-tinggi/notis-peringatan/${auditPeringatanId}`
         );
 
         if (response.status === 200) {
