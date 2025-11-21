@@ -18,6 +18,7 @@ import EditKetidakpatuhan from "./pages/laporan-individu/ketidakpatuhan/EditKeti
 import EditKetidakpatuhanNotisPeringatan from "./pages/laporan-individu/ketidakpatuhan/EditKetidakpatuhanNotisPeringatan";
 import TambahRisikoTinggi from "./pages/laporan-individu/risiko-tinggi/TambahRisikoTinggi";
 import EditRisikoTinggi from "./pages/laporan-individu/risiko-tinggi/EditRisikoTinggi";
+import EditRisikoTinggiNotisPeringatan from "./pages/laporan-individu/risiko-tinggi/EditRisikoTinggiNotisPeringatan";
 
 import LaporanKetidakpatuhan from "./pages/laporan-kumulatif/ketidakpatuhan/Index";
 import LaporanRisikoTinggi from "./pages/laporan-kumulatif/risiko-tinggi/Index";
@@ -54,7 +55,7 @@ function App() {
               path="/laporan-individu/hasil-carian"
               element={<ShowByName />}
             />
-             <Route path="/laporan-individu" element={<LaporanIndividu />} />
+            <Route path="/laporan-individu" element={<LaporanIndividu />} />
 
             {/* Non-compliance report */}
             <Route
@@ -78,6 +79,10 @@ function App() {
             <Route
               path="/edit-risiko-tinggi"
               element={<EditRisikoTinggi />}
+            />
+            <Route
+              path="/edit-risiko-tinggi-notis-peringatan"
+              element={<EditRisikoTinggiNotisPeringatan />}
             />
 
             {/* ROUTE CUMULATIVE REPORT */}
