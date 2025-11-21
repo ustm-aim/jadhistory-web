@@ -764,62 +764,6 @@ function EditRisikoTinggi() {
                   />
                 </Form.Group>
               </Row>
-
-              {/* Dynamic Notis Peringatan Sections */}
-              {fields.map((field, index) => (
-                <Row key={field.id} className="mb-3">
-                  <Col>
-                    <NotisPeringatanSectionComponent
-                      index={index}
-                      control={control}
-                      remove={remove}
-                      errors={errors}
-                      existingData={risikos?.risiko_peringatans?.[index]}
-                    />
-                  </Col>
-                </Row>
-              ))}
-
-              {/* Instructional Label (if no notice yet) */}
-              {fields.length === 0 && (
-                <Row>
-                  <Col>
-                    <div className="mt-4 mb-2 text-muted">
-                      **Sekiranya anda ingin menambah <strong>Notis Peringatan</strong>, sila klik butang <strong>"+ Tambah Notis"</strong> di bawah.
-                      Maksimum <strong>5 notis</strong> dibenarkan.
-                    </div>
-                  </Col>
-                </Row>
-              )}
-
-              {/* Warning when max is reached */}
-              {fields.length >= 5 && (
-                <Row>
-                  <Col>
-                    <div className="mb-2 text-muted">
-                      Maksimum 5 notis peringatan sahaja dibenarkan.
-                    </div>
-                  </Col>
-                </Row>
-              )}
-
-              {/* Add Button */}
-              <Row>
-                <Col>
-                  <Button
-                    type="button"
-                    className="my-2"
-                    onClick={() => {
-                      if (fields.length < 5) {
-                        append({ notisPeringatan: [], peringkat: "" });
-                      }
-                    }}
-                    disabled={fields.length >= 5}
-                  >
-                    + Tambah Notis
-                  </Button>
-                </Col>
-              </Row>
             </div>
 
             <div className="edit-risiko-tinggi-actions">
