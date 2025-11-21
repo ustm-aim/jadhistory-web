@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { Row, Col, Form, Button, Container } from "react-bootstrap";
+import { Row, Col, Form, Button, Dropdown, Container } from "react-bootstrap";
 import TableComponent from "../../../components/TableComponent";
 import ExportButton from "../../../components/functional-buttons/ExportBtn";
 import ImportButton from "../../../components/functional-buttons/ImportBtn";
@@ -190,20 +190,42 @@ export default function ShowByNameRisikoTinggi() {
         header: "Tindakan",
         cell: ({ row }) => (
           <>
-            <Link
-              to="/edit-risiko-tinggi"
-              state={{
-                id: risikos.id,
-                namaKakitangan: kakitangan?.namaKakitangan,
-                idKakitangan: kakitangan?.idKakitangan,
-                risikos: row.original,
-              }}
-            >
-              <Button className="edit-ketidakpatuhan-btn">Edit</Button>
-            </Link>
-            
+            <Dropdown className="edit-dropdown">
+              <Dropdown.Toggle className="edit-ketidakpatuhan-btn">
+                Edit
+              </Dropdown.Toggle>
+
+              <Dropdown.Menu className="edit-dropdown-menu">
+                <Dropdown.Item
+                  as={Link}
+                  to="/edit-risiko-tinggi"
+                  state={{
+                    id: risikos.id,
+                    namaKakitangan: kakitangan?.namaKakitangan,
+                    idKakitangan: kakitangan?.idKakitangan,
+                    risikos: row.original,
+                  }}
+                >
+                  Risiko Tinggi
+                </Dropdown.Item>
+
+                <Dropdown.Item
+                  as={Link}
+                  to="/edit-risiko-tinggi-notis-peringatan"
+                  state={{
+                    id: risikos.id,
+                    namaKakitangan: kakitangan?.namaKakitangan,
+                    idKakitangan: kakitangan?.idKakitangan,
+                    risikos: row.original,
+                  }}
+                >
+                  Notis Peringatan
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>
+
             <Button
-              onClick={() => handleDeleteRisikoTinggi(row.original.id)}
+              onClick={() => handleDeleteKetidakpatuhan(row.original.id)}
               className="delete-btn"
             >
               Padam
